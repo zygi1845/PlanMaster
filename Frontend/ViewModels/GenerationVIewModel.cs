@@ -6,6 +6,12 @@ using System.Windows.Input;
 using System.Diagnostics;
 using System.IO;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Frontend.Services;
 
 namespace Frontend.ViewModels
 {
@@ -19,6 +25,8 @@ namespace Frontend.ViewModels
         public int ClassCount => _model.ClassCount;
         public int ClassTypeCount => _model.ClassTypeCount;
 
+        public bool IsNotGenerating => !_isGenerating;
+
         public bool IsGenerating
         {
             get => _isGenerating;
@@ -26,6 +34,7 @@ namespace Frontend.ViewModels
             {
                 _isGenerating = value;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(IsNotGenerating));
             }
         }
 
@@ -42,6 +51,7 @@ namespace Frontend.ViewModels
             {
                 Debug.WriteLine("GenerationViewModel: Konstruktor START");
                 _model.LoadData();
+                LoadSchoolConfig();
                 Debug.WriteLine($"GenerationViewModel: LoadData OK - Teachers={TeacherCount}, Rooms={RoomCount}");
             }
             catch (Exception ex)
@@ -62,130 +72,190 @@ namespace Frontend.ViewModels
             }
         }
 
-        public void GenerateTimetable(Action<bool, string> callback)
-        {
-            IsGenerating = true;
+        // ---------------- typ szkoły i źródło danych ----------------
 
+        public class SchoolTypeOption
+        {
+            public string Key { get; set; }
+            public string Name { get; set; }
+            public string Description { get; set; }
+        }
+
+        public List<SchoolTypeOption> SchoolTypes { get; } = new List<SchoolTypeOption>
+        {
+            new SchoolTypeOption { Key = "sp", Name = "Szkoła podstawowa", Description = "max 8 lekcji dziennie (klasy sportowe 10), bez okienek dla uczniów" },
+            new SchoolTypeOption { Key = "lo", Name = "Liceum", Description = "max 8 lekcji dziennie (klasy sportowe 10), grupy językowe, WF, informatyka" },
+            new SchoolTypeOption { Key = "technikum", Name = "Technikum", Description = "do 10 lekcji dziennie, zajęcia praktyczne w blokach 2–3 h, grupy do 16 osób" },
+            new SchoolTypeOption { Key = "uczelnia", Name = "Studia stacjonarne", Description = "zajęcia W/C/L/P w blokach 2×45 min, tydzień A/B, pensum roczne" },
+            new SchoolTypeOption { Key = "zaoczne", Name = "Studia zaoczne", Description = "zjazdy czw–nd, czw/pt 16:00–20:50, niedziela do 13:15" },
+        };
+
+        private string _selectedSchoolType = "lo";
+        public string SelectedSchoolType
+        {
+            get => _selectedSchoolType;
+            set
+            {
+                _selectedSchoolType = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(SchoolTypeDescription));
+                SaveSchoolConfig();
+            }
+        }
+
+        public string SchoolTypeDescription =>
+            SchoolTypes.Find(t => t.Key == _selectedSchoolType)?.Description ?? "";
+
+        private int _timeLimit = 120;
+        public int TimeLimit
+        {
+            get => _timeLimit;
+            set { _timeLimit = Math.Max(10, value); OnPropertyChanged(); }
+        }
+
+        private string _importFile;
+        /// <summary>Plik z danymi w formacie szkolny-kreator (ScheduleRequest). Pusty = dane z okienek aplikacji.</summary>
+        public string ImportFile
+        {
+            get => _importFile;
+            set
+            {
+                _importFile = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(DataSourceDescription));
+            }
+        }
+
+        public string DataSourceDescription => string.IsNullOrEmpty(_importFile)
+            ? "Źródło danych: dane wprowadzone w aplikacji"
+            : $"Źródło danych: {Path.GetFileName(_importFile)}";
+
+        private void LoadSchoolConfig()
+        {
             try
             {
-                Debug.WriteLine("GenerateTimetable: START");
-                
-                // Znajdź katalog Inzynierka
-                string currentPath = AppDomain.CurrentDomain.BaseDirectory;
-                DirectoryInfo dir = new DirectoryInfo(currentPath);
-                
-                Debug.WriteLine($"Początkowa ścieżka: {currentPath}");
-                
-                while (dir != null && dir.Name != "Inzynierka")
-                {
-                    dir = dir.Parent;
-                }
-
-                if (dir == null)
-                {
-                    Debug.WriteLine("BŁĄD: Nie znaleziono katalogu Inzynierka");
-                    callback(false, "Nie znaleziono katalogu Inzynierka!");
-                    IsGenerating = false;
-                    return;
-                }
-
-                Debug.WriteLine($"Znaleziono katalog Inzynierka: {dir.FullName}");
-
-                string pythonScriptPath = Path.Combine(dir.FullName, "Backend", "algotithm", "main.py");
-                string workingDirectory = Path.Combine(dir.FullName, "Backend", "algotithm");
-
-                Debug.WriteLine($"Ścieżka do main.py: {pythonScriptPath}");
-                Debug.WriteLine($"Working directory: {workingDirectory}");
-
-                if (!File.Exists(pythonScriptPath))
-                {
-                    Debug.WriteLine($"BŁĄD: Plik main.py nie istnieje");
-                    callback(false, $"Nie znaleziono pliku main.py w:\n{pythonScriptPath}");
-                    IsGenerating = false;
-                    return;
-                }
-
-                // Uruchom Python
-                ProcessStartInfo startInfo = new ProcessStartInfo
-                {
-                    FileName = "python",
-                    Arguments = $"\"{pythonScriptPath}\"",
-                    WorkingDirectory = workingDirectory,
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true,
-                    UseShellExecute = false,
-                    CreateNoWindow = true
-                };
-
-                Debug.WriteLine("Uruchamiam proces Python...");
-
-                using (Process process = new Process { StartInfo = startInfo })
-                {
-                    process.OutputDataReceived += (sender, e) =>
-                    {
-                        if (!string.IsNullOrEmpty(e.Data))
-                        {
-                            Debug.WriteLine($"Python: {e.Data}");
-                        }
-                    };
-
-                    process.ErrorDataReceived += (sender, e) =>
-                    {
-                        if (!string.IsNullOrEmpty(e.Data))
-                        {
-                            Debug.WriteLine($"Python ERROR: {e.Data}");
-                        }
-                    };
-
-                    process.Start();
-                    process.BeginOutputReadLine();
-                    process.BeginErrorReadLine();
-
-                    // Czekaj maksymalnie 5 minut
-                    bool finished = process.WaitForExit(300000); // 5 min timeout
-
-                    Debug.WriteLine($"Proces zakończony: {finished}");
-
-                    if (finished)
-                    {
-                        // Sprawdź czy pliki zostały utworzone
-                        string plansPath = Path.Combine(workingDirectory, "plany");
-                        string file1 = Path.Combine(plansPath, "class_schedules.json");
-                        string file2 = Path.Combine(plansPath, "teacher_schedules.json");
-                        string file3 = Path.Combine(plansPath, "room_schedules.json");
-
-                        Debug.WriteLine($"Sprawdzam pliki:");
-                        Debug.WriteLine($"  - {file1} : {File.Exists(file1)}");
-                        Debug.WriteLine($"  - {file2} : {File.Exists(file2)}");
-                        Debug.WriteLine($"  - {file3} : {File.Exists(file3)}");
-                        
-                        bool allFilesExist = File.Exists(file1) && File.Exists(file2) && File.Exists(file3);
-
-                        if (allFilesExist)
-                        {
-                            callback(true, "Plan wygenerowany pomyślnie!");
-                        }
-                        else
-                        {
-                            callback(false, $"Algorytm zakończył się, ale nie utworzył wszystkich plików.\nSzukano w: {plansPath}");
-                        }
-                    }
-                    else
-                    {
-                        process.Kill();
-                        callback(false, "Generowanie przekroczyło limit czasu (5 minut).");
-                    }
-                }
+                string path = Path.Combine(Sciezki.KatalogDanych(), "school_config.json");
+                if (!File.Exists(path)) return;
+                using var doc = JsonDocument.Parse(File.ReadAllText(path));
+                if (doc.RootElement.TryGetProperty("TypSzkoly", out var typ) && typ.GetString() is string t
+                    && SchoolTypes.Exists(x => x.Key == t))
+                    _selectedSchoolType = t;
+                if (doc.RootElement.TryGetProperty("LimitCzasu", out var lim) && lim.TryGetInt32(out int l))
+                    _timeLimit = l;
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"BŁĄD w GenerateTimetable: {ex.Message}");
-                Debug.WriteLine($"Stack: {ex.StackTrace}");
-                callback(false, $"Błąd uruchamiania algorytmu:\n{ex.Message}\n\nUpewnij się, że Python jest zainstalowany.");
+                Debug.WriteLine($"Błąd school_config.json: {ex.Message}");
             }
-            finally
+        }
+
+        private void SaveSchoolConfig()
+        {
+            try
             {
-                IsGenerating = false;
+                string path = Path.Combine(Sciezki.KatalogDanych(), "school_config.json");
+                var config = new Dictionary<string, object>();
+                if (File.Exists(path))
+                {
+                    var existing = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(File.ReadAllText(path));
+                    if (existing != null)
+                        foreach (var kv in existing) config[kv.Key] = kv.Value;
+                }
+                config["TypSzkoly"] = _selectedSchoolType;
+                config["LimitCzasu"] = _timeLimit;
+                File.WriteAllText(path, JsonSerializer.Serialize(config, new JsonSerializerOptions { WriteIndented = true }));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Nie udało się zapisać school_config.json: {ex.Message}");
+            }
+        }
+
+        // ---------------- generowanie ----------------
+
+        /// <summary>Uruchamia silnik (Backend/silnik) w tle; callback dostaje wynik w wątku roboczym.</summary>
+        public void GenerateTimetable(Action<bool, string> callback)
+        {
+            if (IsGenerating) return;
+            IsGenerating = true;
+            SaveSchoolConfig();
+            string typ = _selectedSchoolType;
+            string import = _importFile;
+            int limit = _timeLimit;
+            Task.Run(() =>
+            {
+                try
+                {
+                    RunEngine(typ, import, limit, callback);
+                }
+                catch (Exception ex)
+                {
+                    callback(false, $"Błąd uruchamiania algorytmu:\n{ex.Message}\n\nUpewnij się, że Python 3.10+ jest zainstalowany.");
+                }
+                finally
+                {
+                    IsGenerating = false;
+                }
+            });
+        }
+
+        private void RunEngine(string typ, string import, int limit, Action<bool, string> callback)
+        {
+            var root = Sciezki.KatalogGlowny();
+            if (root == null)
+            {
+                callback(false, "Nie znaleziono katalogu projektu (z plikiem Inzynierka.sln).");
+                return;
+            }
+            string backend = Path.Combine(root.FullName, "Backend");
+            string plansPath = Sciezki.KatalogPlanow();
+            string input = string.IsNullOrEmpty(import) ? Sciezki.KatalogDanych() : import;
+
+            var output = new StringBuilder();
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = "python",
+                Arguments = $"-m silnik --wejscie \"{input}\" --typ {typ} --wyjscie \"{plansPath}\" --czas {limit}",
+                WorkingDirectory = backend,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            startInfo.Environment["PYTHONIOENCODING"] = "utf-8";
+            startInfo.StandardOutputEncoding = Encoding.UTF8;
+            startInfo.StandardErrorEncoding = Encoding.UTF8;
+            Debug.WriteLine($"python {startInfo.Arguments} (w {backend})");
+
+            using var process = new Process { StartInfo = startInfo };
+            process.OutputDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); Debug.WriteLine($"Python: {e.Data}"); } };
+            process.ErrorDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); Debug.WriteLine($"Python ERROR: {e.Data}"); } };
+            process.Start();
+            process.BeginOutputReadLine();
+            process.BeginErrorReadLine();
+
+            if (!process.WaitForExit((limit + 120) * 1000))
+            {
+                process.Kill(true);
+                callback(false, $"Generowanie przekroczyło limit czasu ({limit + 120} s).");
+                return;
+            }
+            process.WaitForExit();
+
+            string log;
+            lock (output) log = output.ToString();
+            string tail = string.Join("\n", log.Split('\n').Where(l => l.StartsWith("Naruszenia") || l.StartsWith("Kara") || l.StartsWith("Ostrzeżenie")).Take(8));
+            bool filesOk = File.Exists(Path.Combine(plansPath, "class_schedules.json"));
+
+            if (process.ExitCode == 0 && filesOk)
+                callback(true, $"Plan wygenerowany pomyślnie ({UkladPlanu.NazwaTypu(typ)}).\n\n{tail}");
+            else if (process.ExitCode == 2 && filesOk)
+                callback(true, $"Plan wygenerowany, ale zostały naruszenia ograniczeń twardych – zobacz zakładkę Błędy.\n\n{tail}");
+            else
+            {
+                var lines = log.Split('\n');
+                string last = string.Join("\n", lines.Skip(Math.Max(0, lines.Length - 15)));
+                callback(false, $"Algorytm zakończył się błędem (kod {process.ExitCode}).\n\n{last}");
             }
         }
 

@@ -28,6 +28,19 @@ namespace Frontend.Models
             }
         }
 
+        private bool sportowa;
+
+        /// <summary>Klasa sportowa (SP/LO): dzienny limit lekcji 10 zamiast 8.</summary>
+        public bool Sportowa
+        {
+            get => sportowa;
+            set
+            {
+                sportowa = value;
+                OnPropertyChanged();
+            }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void OnPropertyChanged([CallerMemberName] string propertyName = null)

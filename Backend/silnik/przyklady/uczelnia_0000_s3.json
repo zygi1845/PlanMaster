@@ -1,0 +1,9517 @@
+{
+ "mode": "uni_fulltime",
+ "timeGrid": {
+  "days": [
+   "Pn",
+   "Wt",
+   "Sr",
+   "Cz",
+   "Pt"
+  ],
+  "slots": [
+   {
+    "start": "08:00",
+    "end": "08:45"
+   },
+   {
+    "start": "08:45",
+    "end": "09:30"
+   },
+   {
+    "start": "09:45",
+    "end": "10:30"
+   },
+   {
+    "start": "10:30",
+    "end": "11:15"
+   },
+   {
+    "start": "11:30",
+    "end": "12:15"
+   },
+   {
+    "start": "12:15",
+    "end": "13:00"
+   },
+   {
+    "start": "13:15",
+    "end": "14:00"
+   },
+   {
+    "start": "14:00",
+    "end": "14:45"
+   },
+   {
+    "start": "15:00",
+    "end": "15:45"
+   },
+   {
+    "start": "15:45",
+    "end": "16:30"
+   },
+   {
+    "start": "16:45",
+    "end": "17:30"
+   },
+   {
+    "start": "17:30",
+    "end": "18:15"
+   },
+   {
+    "start": "18:30",
+    "end": "19:15"
+   },
+   {
+    "start": "19:15",
+    "end": "20:00"
+   }
+  ]
+ },
+ "teachers": [
+  {
+   "id": 1,
+   "firstName": "Grzegorz",
+   "lastName": "Piotrowski",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     3,
+     1,
+     5,
+     3,
+     4,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     5,
+     2,
+     5,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     3,
+     4,
+     5,
+     5,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     3,
+     4,
+     3
+    ],
+    [
+     3,
+     4,
+     5,
+     4,
+     3,
+     4,
+     4,
+     4,
+     5,
+     4,
+     5,
+     3,
+     4,
+     5
+    ],
+    [
+     4,
+     4,
+     5,
+     4,
+     4,
+     4,
+     5,
+     3,
+     5,
+     5,
+     5,
+     5,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "programowanie"
+   ],
+   "pensum": 6.0,
+   "employment": 0.85,
+   "role": "teacher",
+   "academicTitle": "profesor",
+   "annualPensum": 180,
+   "secondSchool": false
+  },
+  {
+   "id": 2,
+   "firstName": "Krzysztof",
+   "lastName": "Wróblewski",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     5,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     1,
+     1,
+     3,
+     4,
+     3,
+     3,
+     4,
+     5,
+     4,
+     5,
+     5
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     2,
+     3,
+     3,
+     2,
+     3,
+     4,
+     5,
+     4,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     5,
+     5,
+     3,
+     3,
+     2,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     4,
+     4,
+     1,
+     4,
+     3,
+     3,
+     3,
+     3,
+     5,
+     5,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "programowanie"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 3,
+   "firstName": "Sylwia",
+   "lastName": "Sikora",
+   "availability": [
+    [
+     3,
+     3,
+     4,
+     3,
+     5,
+     3,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     3,
+     4,
+     4,
+     4,
+     5,
+     4,
+     1,
+     3,
+     4,
+     3,
+     3,
+     4
+    ],
+    [
+     4,
+     3,
+     5,
+     4,
+     5,
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     2,
+     3,
+     3,
+     5,
+     3,
+     4,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "programowanie"
+   ],
+   "pensum": 8.0,
+   "employment": 0.4,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": true
+  },
+  {
+   "id": 4,
+   "firstName": "Anna",
+   "lastName": "Bąk",
+   "availability": [
+    [
+     5,
+     4,
+     5,
+     4,
+     3,
+     2,
+     5,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     4
+    ],
+    [
+     0,
+     0,
+     4,
+     5,
+     3,
+     3,
+     5,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     3
+    ],
+    [
+     2,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     0,
+     0,
+     0,
+     0,
+     3,
+     4,
+     4,
+     5,
+     3,
+     4,
+     5,
+     4
+    ],
+    [
+     5,
+     4,
+     4,
+     3,
+     5,
+     5,
+     3,
+     3,
+     2,
+     5,
+     5,
+     3,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "allowed",
+   "compactDays": true,
+   "qualifications": [
+    "programowanie"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 5,
+   "firstName": "Sylwia",
+   "lastName": "Pawlak",
+   "availability": [
+    [
+     5,
+     5,
+     5,
+     4,
+     4,
+     2,
+     3,
+     3,
+     2,
+     3,
+     3,
+     2,
+     1,
+     1
+    ],
+    [
+     4,
+     4,
+     5,
+     4,
+     4,
+     2,
+     3,
+     3,
+     3,
+     3,
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     5,
+     5,
+     5,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     5,
+     5,
+     1,
+     3,
+     3,
+     4,
+     2,
+     3,
+     2,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "programowanie"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 6,
+   "firstName": "Rafał",
+   "lastName": "Mazur",
+   "availability": [
+    [
+     4,
+     4,
+     4,
+     4,
+     2,
+     3,
+     5,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     5,
+     5,
+     5,
+     4,
+     2,
+     3,
+     3,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     2,
+     4,
+     2,
+     3,
+     4,
+     5,
+     4,
+     4,
+     4,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     1,
+     5,
+     1,
+     2,
+     5,
+     3,
+     3,
+     4,
+     4,
+     3,
+     3,
+     4,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "programowanie"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 7,
+   "firstName": "Beata",
+   "lastName": "Nowakowska",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     3,
+     2,
+     3,
+     3,
+     4,
+     3,
+     4,
+     4,
+     4,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     2,
+     3,
+     2,
+     3,
+     3,
+     3,
+     3,
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     4,
+     2,
+     5,
+     5,
+     3,
+     4,
+     3,
+     4,
+     4,
+     4
+    ],
+    [
+     2,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4,
+     5,
+     4,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": true,
+   "qualifications": [
+    "elektronika"
+   ],
+   "pensum": 8.0,
+   "employment": 0.6,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": true
+  },
+  {
+   "id": 8,
+   "firstName": "Jacek",
+   "lastName": "Wójcik",
+   "availability": [
+    [
+     2,
+     1,
+     4,
+     5,
+     5,
+     5,
+     3,
+     3,
+     3,
+     5,
+     4,
+     5,
+     5,
+     5
+    ],
+    [
+     4,
+     4,
+     1,
+     2,
+     2,
+     3,
+     2,
+     3,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     1,
+     5,
+     4,
+     2,
+     3,
+     3,
+     2,
+     3,
+     5,
+     4,
+     3,
+     5,
+     4
+    ],
+    [
+     1,
+     1,
+     3,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "elektronika"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 9,
+   "firstName": "Grażyna",
+   "lastName": "Kozłowska",
+   "availability": [
+    [
+     1,
+     5,
+     1,
+     1,
+     3,
+     4,
+     3,
+     2,
+     3,
+     4,
+     2,
+     3,
+     4,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     2,
+     1,
+     4,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     3,
+     4,
+     5,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "elektronika"
+   ],
+   "pensum": 8.0,
+   "employment": 0.9,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 10,
+   "firstName": "Krzysztof",
+   "lastName": "Jankowski",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     5,
+     5,
+     4,
+     4,
+     4,
+     2,
+     3,
+     2,
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     0,
+     0,
+     0,
+     4,
+     4,
+     5,
+     4,
+     3,
+     5,
+     5,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     5,
+     4,
+     4,
+     5,
+     4,
+     4,
+     5,
+     3,
+     5
+    ],
+    [
+     4,
+     2,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     4,
+     3,
+     4,
+     5,
+     5,
+     3
+    ],
+    [
+     5,
+     2,
+     2,
+     5,
+     2,
+     5,
+     4,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "elektronika"
+   ],
+   "pensum": 8.0,
+   "employment": 0.75,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 11,
+   "firstName": "Sylwia",
+   "lastName": "Wróbel",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     3,
+     4,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "systemy"
+   ],
+   "pensum": 8.0,
+   "employment": 0.75,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 12,
+   "firstName": "Andrzej",
+   "lastName": "Szewczyk",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     5,
+     5,
+     2,
+     3,
+     4,
+     4,
+     5,
+     2,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     5,
+     4,
+     3,
+     3,
+     3,
+     5,
+     4
+    ],
+    [
+     5,
+     5,
+     1,
+     2,
+     5,
+     4,
+     4,
+     3,
+     3,
+     5,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     5,
+     3,
+     3,
+     5,
+     3,
+     5,
+     5,
+     3,
+     4,
+     3,
+     5,
+     4,
+     5,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     4,
+     4,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "systemy"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 13,
+   "firstName": "Paulina",
+   "lastName": "Michalska",
+   "availability": [
+    [
+     5,
+     5,
+     0,
+     3,
+     4,
+     3,
+     2,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     3,
+     5,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     4,
+     2,
+     3,
+     2,
+     2,
+     1
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     4,
+     4,
+     5,
+     1,
+     3,
+     3,
+     3,
+     2,
+     1,
+     2,
+     1,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "systemy"
+   ],
+   "pensum": 8.0,
+   "employment": 0.75,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 14,
+   "firstName": "Paweł",
+   "lastName": "Jasiński",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     5,
+     5,
+     3,
+     4,
+     3,
+     5,
+     5,
+     5,
+     4,
+     5,
+     3
+    ],
+    [
+     2,
+     3,
+     2,
+     5,
+     1,
+     5,
+     4,
+     3,
+     4,
+     3,
+     4,
+     0,
+     3,
+     5
+    ],
+    [
+     0,
+     4,
+     5,
+     4,
+     5,
+     3,
+     5,
+     3,
+     4,
+     4,
+     4,
+     3,
+     4,
+     3
+    ],
+    [
+     1,
+     5,
+     0,
+     0,
+     0,
+     0,
+     4,
+     5,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     3,
+     3,
+     4,
+     4,
+     5,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "systemy"
+   ],
+   "pensum": 8.0,
+   "employment": 0.9,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 15,
+   "firstName": "Grażyna",
+   "lastName": "Dudek",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     5,
+     4,
+     3,
+     3,
+     2,
+     3,
+     3,
+     5,
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     4,
+     5,
+     3,
+     4,
+     5,
+     5,
+     5,
+     3,
+     4,
+     5,
+     4,
+     3,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     4,
+     4,
+     4,
+     2,
+     3,
+     4,
+     4,
+     3,
+     4,
+     4,
+     3,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "inzynieria_oprogramowania"
+   ],
+   "pensum": 12.0,
+   "employment": 0.65,
+   "role": "teacher",
+   "academicTitle": "wykladowca",
+   "annualPensum": 360,
+   "secondSchool": false
+  },
+  {
+   "id": 16,
+   "firstName": "Mateusz",
+   "lastName": "Górski",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     5,
+     5,
+     1,
+     5,
+     5,
+     4,
+     5,
+     5,
+     4,
+     5,
+     3,
+     3,
+     4
+    ],
+    [
+     4,
+     4,
+     3,
+     4,
+     3,
+     4,
+     3,
+     3,
+     3,
+     3,
+     5,
+     3,
+     4,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     4,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "inzynieria_oprogramowania"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 17,
+   "firstName": "Justyna",
+   "lastName": "Michalak",
+   "availability": [
+    [
+     3,
+     3,
+     3,
+     4,
+     5,
+     3,
+     4,
+     5,
+     4,
+     2,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     5,
+     5,
+     4,
+     4,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     1,
+     4,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     2,
+     4,
+     3,
+     4,
+     4,
+     4,
+     5,
+     3,
+     4,
+     4,
+     5,
+     4,
+     4
+    ],
+    [
+     5,
+     4,
+     4,
+     4,
+     3,
+     4,
+     4,
+     5,
+     5,
+     4,
+     3,
+     4,
+     4,
+     3
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": true,
+   "qualifications": [
+    "inzynieria_oprogramowania"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 18,
+   "firstName": "Mariusz",
+   "lastName": "Sadowski",
+   "availability": [
+    [
+     4,
+     5,
+     4,
+     5,
+     4,
+     4,
+     4,
+     4,
+     5,
+     4,
+     5,
+     0,
+     4,
+     4
+    ],
+    [
+     0,
+     4,
+     4,
+     4,
+     2,
+     5,
+     3,
+     4,
+     3,
+     4,
+     4,
+     4,
+     3,
+     3
+    ],
+    [
+     4,
+     5,
+     5,
+     4,
+     5,
+     4,
+     4,
+     4,
+     5,
+     4,
+     3,
+     5,
+     4,
+     4
+    ],
+    [
+     0,
+     4,
+     4,
+     3,
+     5,
+     3,
+     4,
+     5,
+     2,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "matematyka"
+   ],
+   "pensum": 6.0,
+   "employment": 0.65,
+   "role": "teacher",
+   "academicTitle": "profesor",
+   "annualPensum": 180,
+   "secondSchool": false
+  },
+  {
+   "id": 19,
+   "firstName": "Urszula",
+   "lastName": "Wójcik",
+   "availability": [
+    [
+     4,
+     2,
+     1,
+     5,
+     4,
+     5,
+     3,
+     3,
+     5,
+     3,
+     4,
+     5,
+     3,
+     3
+    ],
+    [
+     1,
+     4,
+     5,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     4,
+     4,
+     4,
+     5,
+     3
+    ],
+    [
+     4,
+     5,
+     1,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     4,
+     0,
+     0,
+     4,
+     3,
+     4,
+     4,
+     3,
+     3,
+     5,
+     5,
+     4,
+     3
+    ],
+    [
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     2,
+     4,
+     4,
+     4,
+     3,
+     2,
+     4,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "matematyka"
+   ],
+   "pensum": 12.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "wykladowca",
+   "annualPensum": 360,
+   "secondSchool": false
+  },
+  {
+   "id": 20,
+   "firstName": "Kamil",
+   "lastName": "Olszewski",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     5,
+     3,
+     3,
+     3,
+     2,
+     2,
+     3,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     5,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     4,
+     5,
+     4,
+     5,
+     5,
+     3,
+     3,
+     3,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     3,
+     2,
+     1,
+     2,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "matematyka"
+   ],
+   "pensum": 6.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "profesor",
+   "annualPensum": 180,
+   "secondSchool": false
+  },
+  {
+   "id": 21,
+   "firstName": "Ewa",
+   "lastName": "Malinowska",
+   "availability": [
+    [
+     0,
+     0,
+     5,
+     4,
+     5,
+     3,
+     4,
+     4,
+     5,
+     4,
+     5,
+     4,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     4,
+     5,
+     5,
+     2,
+     4,
+     5,
+     5,
+     4,
+     5,
+     4
+    ],
+    [
+     1,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     4,
+     5,
+     4,
+     3,
+     4,
+     5,
+     3,
+     4,
+     3,
+     0,
+     0,
+     5
+    ],
+    [
+     5,
+     3,
+     5,
+     5,
+     5,
+     3,
+     4,
+     4,
+     4,
+     5,
+     4,
+     5,
+     3,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "lektor_ang"
+   ],
+   "pensum": 18.0,
+   "employment": 0.2,
+   "role": "teacher",
+   "academicTitle": "lektor",
+   "annualPensum": 540,
+   "secondSchool": false
+  },
+  {
+   "id": 22,
+   "firstName": "Marek",
+   "lastName": "Nowicki",
+   "availability": [
+    [
+     5,
+     4,
+     2,
+     3,
+     5,
+     4,
+     5,
+     2,
+     3,
+     5,
+     3,
+     4,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     4,
+     5,
+     0,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     5,
+     0,
+     0,
+     3,
+     3,
+     3,
+     4,
+     5,
+     4,
+     4,
+     3
+    ],
+    [
+     5,
+     2,
+     4,
+     4,
+     3,
+     4,
+     3,
+     5,
+     5,
+     5,
+     5,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     3,
+     4,
+     4,
+     4,
+     3,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "informatyka"
+   ],
+   "pensum": 8.0,
+   "employment": 0.9,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 23,
+   "firstName": "Aleksandra",
+   "lastName": "Górska",
+   "availability": [
+    [
+     4,
+     5,
+     4,
+     5,
+     1,
+     4,
+     5,
+     3,
+     4,
+     4,
+     4,
+     5,
+     2,
+     4
+    ],
+    [
+     5,
+     4,
+     5,
+     2,
+     4,
+     4,
+     4,
+     3,
+     5,
+     3,
+     3,
+     4,
+     4,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     5
+    ],
+    [
+     4,
+     3,
+     5,
+     4,
+     3,
+     3,
+     4,
+     5,
+     5,
+     3,
+     4,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "informatyka"
+   ],
+   "pensum": 8.0,
+   "employment": 0.75,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 24,
+   "firstName": "Justyna",
+   "lastName": "Baran",
+   "availability": [
+    [
+     5,
+     5,
+     2,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     1,
+     2,
+     2,
+     5,
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     4
+    ],
+    [
+     0,
+     0,
+     2,
+     4,
+     0,
+     0,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    [
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     2,
+     3,
+     4,
+     4,
+     4,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "sieci"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 25,
+   "firstName": "Elżbieta",
+   "lastName": "Sikora",
+   "availability": [
+    [
+     5,
+     4,
+     2,
+     3,
+     5,
+     5,
+     4,
+     4,
+     3,
+     4,
+     4,
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     2,
+     5,
+     3,
+     5,
+     3,
+     5,
+     4,
+     5,
+     3,
+     4,
+     4,
+     2,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     5,
+     4,
+     5,
+     5,
+     4,
+     4,
+     5,
+     3,
+     0,
+     4,
+     5,
+     5
+    ],
+    [
+     4,
+     1,
+     5,
+     5,
+     3,
+     5,
+     3,
+     4,
+     5,
+     4,
+     4,
+     4,
+     5,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "sieci"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 26,
+   "firstName": "Łukasz",
+   "lastName": "Marciniak",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     4,
+     5,
+     4,
+     3,
+     5,
+     4,
+     3,
+     3,
+     5,
+     5,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     4,
+     2,
+     4,
+     5,
+     2,
+     3,
+     3,
+     3,
+     5,
+     5,
+     3,
+     4,
+     5
+    ],
+    [
+     5,
+     4,
+     0,
+     4,
+     4,
+     5,
+     5,
+     3,
+     3,
+     4,
+     3,
+     5,
+     4,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "bazy_danych"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 27,
+   "firstName": "Magdalena",
+   "lastName": "Pawlak",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     2,
+     2,
+     3,
+     1,
+     1
+    ],
+    [
+     4,
+     4,
+     4,
+     1,
+     5,
+     2,
+     3,
+     3,
+     3,
+     2,
+     3,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     1,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "bazy_danych"
+   ],
+   "pensum": 8.0,
+   "employment": 0.75,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 28,
+   "firstName": "Joanna",
+   "lastName": "Tomaszewska",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     3,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     4,
+     3,
+     3,
+     4,
+     5,
+     3,
+     5,
+     4,
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     4,
+     2,
+     5,
+     4,
+     4,
+     4,
+     2,
+     4,
+     5,
+     3,
+     4,
+     4,
+     4
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     4,
+     4,
+     2,
+     5,
+     4,
+     0
+    ],
+    [
+     5,
+     5,
+     0,
+     0,
+     4,
+     3,
+     4,
+     3,
+     3,
+     4,
+     3,
+     4,
+     5,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "bezpieczenstwo"
+   ],
+   "pensum": 8.0,
+   "employment": 0.9,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 29,
+   "firstName": "Iwona",
+   "lastName": "Pawłowska",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     3,
+     3
+    ],
+    [
+     4,
+     3,
+     4,
+     5,
+     5,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     3,
+     4,
+     0
+    ],
+    [
+     5,
+     3,
+     5,
+     3,
+     2,
+     3,
+     4,
+     3,
+     5,
+     4,
+     5,
+     3,
+     4,
+     3
+    ],
+    [
+     3,
+     4,
+     5,
+     5,
+     3,
+     5,
+     4,
+     5,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "bezpieczenstwo"
+   ],
+   "pensum": 8.0,
+   "employment": 0.5,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": true
+  },
+  {
+   "id": 30,
+   "firstName": "Andrzej",
+   "lastName": "Michalak",
+   "availability": [
+    [
+     3,
+     5,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     5,
+     2,
+     5,
+     4,
+     4,
+     4,
+     3,
+     4,
+     5,
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     4,
+     1,
+     5,
+     3,
+     3,
+     3,
+     4,
+     5,
+     3,
+     5,
+     4,
+     4
+    ],
+    [
+     4,
+     2,
+     0,
+     3,
+     3,
+     4,
+     3,
+     3,
+     5,
+     3,
+     3,
+     4,
+     4,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "grafika"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 31,
+   "firstName": "Elżbieta",
+   "lastName": "Tomaszewska",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     4,
+     3,
+     3,
+     5,
+     3,
+     5,
+     3,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     5,
+     4,
+     5,
+     5,
+     5,
+     4,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     2,
+     5,
+     4,
+     4,
+     5,
+     5,
+     0,
+     0,
+     5,
+     4,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "ai"
+   ],
+   "pensum": 8.0,
+   "employment": 0.6,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 32,
+   "firstName": "Dariusz",
+   "lastName": "Wróbel",
+   "availability": [
+    [
+     0,
+     1,
+     1,
+     5,
+     2,
+     3,
+     3,
+     4,
+     2,
+     4,
+     5,
+     4,
+     5,
+     5
+    ],
+    [
+     1,
+     4,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5,
+     4,
+     4
+    ],
+    [
+     1,
+     5,
+     1,
+     2,
+     2,
+     3,
+     3,
+     2,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     4,
+     5,
+     0,
+     0,
+     4,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     4,
+     2,
+     5,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "allowed",
+   "compactDays": false,
+   "qualifications": [
+    "ai"
+   ],
+   "pensum": 8.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 33,
+   "firstName": "Paulina",
+   "lastName": "Kwiatkowska",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     4,
+     4,
+     3,
+     4,
+     5,
+     4,
+     3,
+     2,
+     3,
+     3,
+     5,
+     5,
+     5
+    ],
+    [
+     2,
+     4,
+     0,
+     5,
+     3,
+     4,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     5,
+     4,
+     3,
+     5,
+     4,
+     4,
+     5,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     3,
+     0,
+     4,
+     4,
+     5,
+     5,
+     5,
+     3,
+     3,
+     3,
+     4,
+     0,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "lektor_niemiecki"
+   ],
+   "pensum": 18.0,
+   "employment": 0.2,
+   "role": "teacher",
+   "academicTitle": "lektor",
+   "annualPensum": 540,
+   "secondSchool": false
+  },
+  {
+   "id": 34,
+   "firstName": "Rafał",
+   "lastName": "Dudek",
+   "availability": [
+    [
+     5,
+     5,
+     5,
+     5,
+     4,
+     3,
+     3,
+     2,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     3,
+     2,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     2,
+     5,
+     4,
+     3,
+     3,
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     4,
+     4,
+     3,
+     4,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "lektor_hiszpanski"
+   ],
+   "pensum": 18.0,
+   "employment": 0.2,
+   "role": "teacher",
+   "academicTitle": "lektor",
+   "annualPensum": 540,
+   "secondSchool": false
+  },
+  {
+   "id": 35,
+   "firstName": "Michał",
+   "lastName": "Nowakowski",
+   "availability": [
+    [
+     3,
+     2,
+     2,
+     4,
+     5,
+     3,
+     3,
+     5,
+     3,
+     3,
+     5,
+     5,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     4,
+     5,
+     4,
+     4,
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "wf"
+   ],
+   "pensum": 12.0,
+   "employment": 0.15,
+   "role": "teacher",
+   "academicTitle": "wykladowca",
+   "annualPensum": 360,
+   "secondSchool": false
+  },
+  {
+   "id": 36,
+   "firstName": "Piotr",
+   "lastName": "Marciniak",
+   "availability": [
+    [
+     3,
+     5,
+     3,
+     4,
+     3,
+     4,
+     4,
+     3,
+     3,
+     4,
+     5,
+     4,
+     3,
+     5
+    ],
+    [
+     2,
+     4,
+     4,
+     4,
+     5,
+     4,
+     4,
+     2,
+     3,
+     5,
+     4,
+     4,
+     5,
+     3
+    ],
+    [
+     3,
+     4,
+     2,
+     5,
+     4,
+     3,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     4,
+     4,
+     4,
+     4,
+     5,
+     3,
+     4,
+     3,
+     4,
+     4,
+     3,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "prawo"
+   ],
+   "pensum": 8.0,
+   "employment": 0.1,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 37,
+   "firstName": "Ewa",
+   "lastName": "Sadowska",
+   "availability": [
+    [
+     4,
+     5,
+     3,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     0
+    ],
+    [
+     4,
+     5,
+     4,
+     4,
+     4,
+     2,
+     4,
+     3,
+     3,
+     2,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     2,
+     5,
+     4,
+     3,
+     4,
+     4,
+     2,
+     3,
+     4,
+     2,
+     3,
+     2,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "lektor_ang"
+   ],
+   "pensum": 18.0,
+   "employment": 0.2,
+   "role": "teacher",
+   "academicTitle": "lektor",
+   "annualPensum": 540,
+   "secondSchool": false
+  },
+  {
+   "id": 38,
+   "firstName": "Maria",
+   "lastName": "Kamińska",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     3,
+     5,
+     3,
+     5,
+     4,
+     5,
+     3,
+     4
+    ],
+    [
+     5,
+     4,
+     3,
+     2,
+     3,
+     5,
+     3,
+     4,
+     4,
+     3,
+     3,
+     5,
+     4,
+     4
+    ],
+    [
+     4,
+     4,
+     5,
+     4,
+     3,
+     5,
+     5,
+     4,
+     4,
+     3,
+     3,
+     4,
+     4,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     4,
+     4,
+     4,
+     4,
+     3,
+     5,
+     5,
+     5,
+     4,
+     2,
+     3,
+     3,
+     4
+    ]
+   ],
+   "gapMode": "allowed",
+   "compactDays": true,
+   "qualifications": [
+    "lektor_ang"
+   ],
+   "pensum": 18.0,
+   "employment": 0.2,
+   "role": "teacher",
+   "academicTitle": "lektor",
+   "annualPensum": 540,
+   "secondSchool": false
+  },
+  {
+   "id": 39,
+   "firstName": "Beata",
+   "lastName": "Nowakowska",
+   "availability": [
+    [
+     0,
+     0,
+     3,
+     2,
+     2,
+     4,
+     4,
+     3,
+     3,
+     4,
+     5,
+     4,
+     5,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     2,
+     1,
+     2,
+     2,
+     5,
+     5,
+     3,
+     4,
+     3,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     4,
+     2,
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5,
+     4,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "elektronika"
+   ],
+   "pensum": 8.0,
+   "employment": 0.25,
+   "role": "teacher",
+   "academicTitle": "profesor_uczelni",
+   "annualPensum": 240,
+   "secondSchool": true
+  },
+  {
+   "id": 40,
+   "firstName": "Dariusz",
+   "lastName": "Wiśniewski",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     3,
+     4,
+     3,
+     2,
+     3,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     4,
+     4,
+     3,
+     4,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    [
+     5,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     4,
+     2,
+     3,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "lektor_ang"
+   ],
+   "pensum": 18.0,
+   "employment": 0.2,
+   "role": "teacher",
+   "academicTitle": "lektor",
+   "annualPensum": 540,
+   "secondSchool": false
+  },
+  {
+   "id": 41,
+   "firstName": "Jakub",
+   "lastName": "Marciniak",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     5,
+     2,
+     3,
+     2,
+     3,
+     2,
+     2,
+     2,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     4,
+     4,
+     4,
+     4,
+     2,
+     3,
+     4,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     4,
+     5,
+     4,
+     5,
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     3,
+     1,
+     1
+    ],
+    [
+     3,
+     4,
+     4,
+     4,
+     4,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "lektor_ang"
+   ],
+   "pensum": 18.0,
+   "employment": 0.1,
+   "role": "teacher",
+   "academicTitle": "lektor",
+   "annualPensum": 540,
+   "secondSchool": false
+  },
+  {
+   "id": 42,
+   "firstName": "Marcin",
+   "lastName": "Duda",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     5,
+     5,
+     4,
+     3,
+     3,
+     3,
+     5
+    ],
+    [
+     5,
+     3,
+     5,
+     5,
+     3,
+     5,
+     5,
+     5,
+     2,
+     4,
+     0,
+     2,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     5,
+     5,
+     0,
+     0,
+     0,
+     4,
+     5,
+     5,
+     4,
+     5,
+     0,
+     0
+    ],
+    [
+     3,
+     4,
+     4,
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     4,
+     4,
+     4,
+     5,
+     3
+    ],
+    [
+     4,
+     4,
+     4,
+     2,
+     5,
+     3,
+     5,
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "informatyka"
+   ],
+   "pensum": 8.0,
+   "employment": 0.75,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 43,
+   "firstName": "Teresa",
+   "lastName": "Górska",
+   "availability": [
+    [
+     4,
+     5,
+     5,
+     5,
+     4,
+     5,
+     4,
+     4,
+     0,
+     0,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     5,
+     4,
+     3,
+     4,
+     5,
+     3,
+     3,
+     3,
+     4,
+     3,
+     5,
+     5,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     4,
+     4,
+     2,
+     4,
+     4,
+     4,
+     5,
+     4,
+     5,
+     3,
+     4,
+     4,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "bazy_danych"
+   ],
+   "pensum": 8.0,
+   "employment": 0.25,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 44,
+   "firstName": "Justyna",
+   "lastName": "Król",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     4,
+     5,
+     5,
+     3,
+     3,
+     4,
+     3
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     4,
+     3,
+     3,
+     5,
+     3,
+     4,
+     4,
+     5,
+     4,
+     3
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     3,
+     5,
+     3,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     3,
+     5,
+     4,
+     4,
+     4,
+     3,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "lektor_ang"
+   ],
+   "pensum": 18.0,
+   "employment": 0.2,
+   "role": "teacher",
+   "academicTitle": "lektor",
+   "annualPensum": 540,
+   "secondSchool": false
+  },
+  {
+   "id": 45,
+   "firstName": "Katarzyna",
+   "lastName": "Nowak",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     3,
+     4,
+     3,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     5,
+     4,
+     4,
+     4,
+     2,
+     3,
+     2,
+     3,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     3,
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     5,
+     5,
+     4,
+     4,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "sieci"
+   ],
+   "pensum": 8.0,
+   "employment": 0.25,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 46,
+   "firstName": "Monika",
+   "lastName": "Chmielewska",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     3,
+     3,
+     2,
+     3,
+     2,
+     2,
+     3,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     1,
+     4,
+     3,
+     3,
+     2,
+     3,
+     3,
+     1,
+     1
+    ],
+    [
+     4,
+     5,
+     4,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     4,
+     2,
+     3,
+     3,
+     2,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "allowed",
+   "compactDays": false,
+   "qualifications": [
+    "bezpieczenstwo"
+   ],
+   "pensum": 8.0,
+   "employment": 0.25,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 47,
+   "firstName": "Justyna",
+   "lastName": "Dudek",
+   "availability": [
+    [
+     3,
+     4,
+     5,
+     2,
+     5,
+     4,
+     5,
+     4,
+     4,
+     4,
+     3,
+     3,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     3,
+     3,
+     4,
+     2,
+     5,
+     3,
+     5,
+     3,
+     4,
+     3,
+     4,
+     4,
+     3
+    ],
+    [
+     3,
+     4,
+     5,
+     3,
+     4,
+     3,
+     5,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     4,
+     4,
+     5,
+     3,
+     4,
+     4,
+     4,
+     3,
+     4,
+     4,
+     5,
+     3
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "programowanie"
+   ],
+   "pensum": 8.0,
+   "employment": 0.5,
+   "role": "teacher",
+   "academicTitle": "asystent",
+   "annualPensum": 240,
+   "secondSchool": false
+  },
+  {
+   "id": 48,
+   "firstName": "Urszula",
+   "lastName": "Jabłońska",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     3,
+     3,
+     4,
+     3,
+     2,
+     3,
+     2,
+     2,
+     1
+    ],
+    [
+     4,
+     5,
+     5,
+     4,
+     4,
+     3,
+     4,
+     2,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     5,
+     4,
+     4,
+     2,
+     3,
+     3,
+     3,
+     2,
+     3,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     4,
+     3,
+     4,
+     3,
+     3,
+     1,
+     3,
+     3,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "grafika"
+   ],
+   "pensum": 8.0,
+   "employment": 0.1,
+   "role": "teacher",
+   "academicTitle": "adiunkt",
+   "annualPensum": 240,
+   "secondSchool": false
+  }
+ ],
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Sala ćwiczeniowa 1",
+   "capacity": 44,
+   "type": "cwiczeniowa",
+   "building": "B",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 2,
+   "name": "Sala lektoratowa 1",
+   "capacity": 20,
+   "type": "jezykowa",
+   "building": "A",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 3,
+   "name": "Laboratorium komputerowe 1",
+   "capacity": 18,
+   "type": "laboratorium",
+   "building": "A",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 4,
+   "name": "Laboratorium komputerowe 2",
+   "capacity": 16,
+   "type": "laboratorium",
+   "building": "A",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 5,
+   "name": "Laboratorium komputerowe 3",
+   "capacity": 16,
+   "type": "laboratorium",
+   "building": "A",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 6,
+   "name": "Laboratorium komputerowe 4",
+   "capacity": 16,
+   "type": "laboratorium",
+   "building": "A",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 7,
+   "name": "Laboratorium komputerowe 5",
+   "capacity": 16,
+   "type": "laboratorium",
+   "building": "A",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 8,
+   "name": "Laboratorium komputerowe 6",
+   "capacity": 18,
+   "type": "laboratorium",
+   "building": "A",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 9,
+   "name": "Sala gimnastyczna 1",
+   "capacity": 390,
+   "type": "sala_gimnastyczna",
+   "building": "A",
+   "availability": null,
+   "maxGroups": 3
+  },
+  {
+   "id": 10,
+   "name": "Aula 1",
+   "capacity": 130,
+   "type": "wykladowa",
+   "building": "A",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 11,
+   "name": "Sala lektoratowa 2",
+   "capacity": 18,
+   "type": "jezykowa",
+   "building": "A",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 12,
+   "name": "Sala lektoratowa 3",
+   "capacity": 18,
+   "type": "jezykowa",
+   "building": "B",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 13,
+   "name": "Sala lektoratowa 4",
+   "capacity": 18,
+   "type": "jezykowa",
+   "building": "B",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 14,
+   "name": "Sala lektoratowa 5",
+   "capacity": 18,
+   "type": "jezykowa",
+   "building": "A",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 15,
+   "name": "Sala lektoratowa 6",
+   "capacity": 18,
+   "type": "jezykowa",
+   "building": "A",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 16,
+   "name": "Sala lektoratowa 7",
+   "capacity": 18,
+   "type": "jezykowa",
+   "building": "A",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 17,
+   "name": "Sala lektoratowa 8",
+   "capacity": 18,
+   "type": "jezykowa",
+   "building": "B",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  }
+ ],
+ "subjects": [
+  {
+   "id": 1,
+   "name": "Systemy operacyjne",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 2,
+   "name": "Ochrona własności intelektualnej",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 3,
+   "name": "Matematyka dyskretna",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 4,
+   "name": "Algebra liniowa",
+   "difficulty": 5,
+   "dailyLimit": 2
+  },
+  {
+   "id": 5,
+   "name": "Wstęp do informatyki",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 6,
+   "name": "Technika cyfrowa",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 7,
+   "name": "Podstawy programowania",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 8,
+   "name": "Wychowanie fizyczne",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 9,
+   "name": "Lektorat ang",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 10,
+   "name": "Lektorat niemiecki",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 11,
+   "name": "Lektorat hiszpanski",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 12,
+   "name": "Rachunek prawdopodobieństwa",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 13,
+   "name": "Architektura komputerów",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 14,
+   "name": "Programowanie obiektowe",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 15,
+   "name": "Sieci komputerowe",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 16,
+   "name": "Bazy danych",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 17,
+   "name": "Bezpieczeństwo systemów",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 18,
+   "name": "Aplikacje internetowe",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 19,
+   "name": "Grafika komputerowa",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 20,
+   "name": "Projekt zespołowy",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 21,
+   "name": "Uczenie maszynowe",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 22,
+   "name": "Systemy rozproszone",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 23,
+   "name": "Seminarium dyplomowe",
+   "difficulty": 3,
+   "dailyLimit": 2
+  }
+ ],
+ "courses": [
+  {
+   "id": 1,
+   "subjectId": 1,
+   "teacherId": 14,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 2,
+   "subjectId": 1,
+   "teacherId": 12,
+   "groupId": 11,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 3,
+   "subjectId": 1,
+   "teacherId": 11,
+   "groupId": 12,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 4,
+   "subjectId": 1,
+   "teacherId": 14,
+   "groupId": 13,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 5,
+   "subjectId": 1,
+   "teacherId": 11,
+   "groupId": 14,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 6,
+   "subjectId": 1,
+   "teacherId": 14,
+   "groupId": 15,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 7,
+   "subjectId": 1,
+   "teacherId": 11,
+   "groupId": 16,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 8,
+   "subjectId": 1,
+   "teacherId": 12,
+   "groupId": 17,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 9,
+   "subjectId": 1,
+   "teacherId": 14,
+   "groupId": 18,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 10,
+   "subjectId": 1,
+   "teacherId": 12,
+   "groupId": 19,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 11,
+   "subjectId": 2,
+   "teacherId": 36,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 12,
+   "subjectId": 3,
+   "teacherId": 20,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 13,
+   "subjectId": 3,
+   "teacherId": 19,
+   "groupId": 20,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 14,
+   "subjectId": 3,
+   "teacherId": 19,
+   "groupId": 21,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 15,
+   "subjectId": 3,
+   "teacherId": 19,
+   "groupId": 22,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 16,
+   "subjectId": 3,
+   "teacherId": 19,
+   "groupId": 23,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 17,
+   "subjectId": 4,
+   "teacherId": 18,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 18,
+   "subjectId": 4,
+   "teacherId": 19,
+   "groupId": 20,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 19,
+   "subjectId": 4,
+   "teacherId": 19,
+   "groupId": 21,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 20,
+   "subjectId": 4,
+   "teacherId": 19,
+   "groupId": 22,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 21,
+   "subjectId": 4,
+   "teacherId": 18,
+   "groupId": 23,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 22,
+   "subjectId": 5,
+   "teacherId": 22,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 23,
+   "subjectId": 5,
+   "teacherId": 42,
+   "groupId": 2,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 24,
+   "subjectId": 5,
+   "teacherId": 42,
+   "groupId": 3,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 25,
+   "subjectId": 5,
+   "teacherId": 42,
+   "groupId": 4,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 26,
+   "subjectId": 5,
+   "teacherId": 23,
+   "groupId": 5,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 27,
+   "subjectId": 5,
+   "teacherId": 23,
+   "groupId": 6,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 28,
+   "subjectId": 5,
+   "teacherId": 23,
+   "groupId": 7,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 29,
+   "subjectId": 5,
+   "teacherId": 22,
+   "groupId": 8,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 30,
+   "subjectId": 5,
+   "teacherId": 22,
+   "groupId": 9,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 31,
+   "subjectId": 5,
+   "teacherId": 22,
+   "groupId": 10,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 32,
+   "subjectId": 6,
+   "teacherId": 7,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 33,
+   "subjectId": 6,
+   "teacherId": 9,
+   "groupId": 11,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 34,
+   "subjectId": 6,
+   "teacherId": 7,
+   "groupId": 12,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 35,
+   "subjectId": 6,
+   "teacherId": 10,
+   "groupId": 13,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 36,
+   "subjectId": 6,
+   "teacherId": 9,
+   "groupId": 14,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 37,
+   "subjectId": 6,
+   "teacherId": 8,
+   "groupId": 15,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 38,
+   "subjectId": 6,
+   "teacherId": 8,
+   "groupId": 16,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 39,
+   "subjectId": 6,
+   "teacherId": 9,
+   "groupId": 17,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 40,
+   "subjectId": 6,
+   "teacherId": 7,
+   "groupId": 18,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 41,
+   "subjectId": 6,
+   "teacherId": 8,
+   "groupId": 19,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 42,
+   "subjectId": 7,
+   "teacherId": 2,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 43,
+   "subjectId": 7,
+   "teacherId": 1,
+   "groupId": 11,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 44,
+   "subjectId": 7,
+   "teacherId": 2,
+   "groupId": 12,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 45,
+   "subjectId": 7,
+   "teacherId": 6,
+   "groupId": 13,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 46,
+   "subjectId": 7,
+   "teacherId": 4,
+   "groupId": 14,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 47,
+   "subjectId": 7,
+   "teacherId": 47,
+   "groupId": 15,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 48,
+   "subjectId": 7,
+   "teacherId": 47,
+   "groupId": 16,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 49,
+   "subjectId": 7,
+   "teacherId": 4,
+   "groupId": 17,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 50,
+   "subjectId": 7,
+   "teacherId": 5,
+   "groupId": 18,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 51,
+   "subjectId": 7,
+   "teacherId": 6,
+   "groupId": 19,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 52,
+   "subjectId": 8,
+   "teacherId": 35,
+   "groupId": 61,
+   "hoursPerWeek": 2,
+   "kind": "wf",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 53,
+   "subjectId": 9,
+   "teacherId": 21,
+   "groupId": 62,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT1/lektoraty"
+  },
+  {
+   "id": 54,
+   "subjectId": 9,
+   "teacherId": 37,
+   "groupId": 63,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT1/lektoraty"
+  },
+  {
+   "id": 55,
+   "subjectId": 9,
+   "teacherId": 41,
+   "groupId": 64,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT1/lektoraty"
+  },
+  {
+   "id": 56,
+   "subjectId": 9,
+   "teacherId": 38,
+   "groupId": 65,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT1/lektoraty"
+  },
+  {
+   "id": 57,
+   "subjectId": 9,
+   "teacherId": 44,
+   "groupId": 66,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT1/lektoraty"
+  },
+  {
+   "id": 58,
+   "subjectId": 9,
+   "teacherId": 40,
+   "groupId": 67,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT1/lektoraty"
+  },
+  {
+   "id": 59,
+   "subjectId": 10,
+   "teacherId": 33,
+   "groupId": 68,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT1/lektoraty"
+  },
+  {
+   "id": 60,
+   "subjectId": 11,
+   "teacherId": 34,
+   "groupId": 69,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT1/lektoraty"
+  },
+  {
+   "id": 61,
+   "subjectId": 12,
+   "teacherId": 20,
+   "groupId": 24,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 62,
+   "subjectId": 12,
+   "teacherId": 20,
+   "groupId": 41,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 63,
+   "subjectId": 12,
+   "teacherId": 20,
+   "groupId": 42,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 64,
+   "subjectId": 12,
+   "teacherId": 19,
+   "groupId": 43,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 65,
+   "subjectId": 12,
+   "teacherId": 19,
+   "groupId": 44,
+   "hoursPerWeek": 2,
+   "kind": "cwiczenia",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "cwiczeniowa",
+   "syncId": null
+  },
+  {
+   "id": 66,
+   "subjectId": 13,
+   "teacherId": 9,
+   "groupId": 24,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 67,
+   "subjectId": 13,
+   "teacherId": 10,
+   "groupId": 33,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 68,
+   "subjectId": 13,
+   "teacherId": 10,
+   "groupId": 34,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 69,
+   "subjectId": 13,
+   "teacherId": 8,
+   "groupId": 35,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 70,
+   "subjectId": 13,
+   "teacherId": 8,
+   "groupId": 36,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 71,
+   "subjectId": 13,
+   "teacherId": 39,
+   "groupId": 37,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 72,
+   "subjectId": 13,
+   "teacherId": 39,
+   "groupId": 38,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 73,
+   "subjectId": 13,
+   "teacherId": 10,
+   "groupId": 39,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 74,
+   "subjectId": 13,
+   "teacherId": 10,
+   "groupId": 40,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 75,
+   "subjectId": 14,
+   "teacherId": 3,
+   "groupId": 24,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 76,
+   "subjectId": 14,
+   "teacherId": 4,
+   "groupId": 25,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 77,
+   "subjectId": 14,
+   "teacherId": 5,
+   "groupId": 26,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 78,
+   "subjectId": 14,
+   "teacherId": 5,
+   "groupId": 27,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 79,
+   "subjectId": 14,
+   "teacherId": 4,
+   "groupId": 28,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 80,
+   "subjectId": 14,
+   "teacherId": 2,
+   "groupId": 29,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 81,
+   "subjectId": 14,
+   "teacherId": 6,
+   "groupId": 30,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 82,
+   "subjectId": 14,
+   "teacherId": 6,
+   "groupId": 31,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 83,
+   "subjectId": 14,
+   "teacherId": 6,
+   "groupId": 32,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 84,
+   "subjectId": 15,
+   "teacherId": 25,
+   "groupId": 24,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 85,
+   "subjectId": 15,
+   "teacherId": 24,
+   "groupId": 33,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 86,
+   "subjectId": 15,
+   "teacherId": 45,
+   "groupId": 34,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 87,
+   "subjectId": 15,
+   "teacherId": 25,
+   "groupId": 35,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 88,
+   "subjectId": 15,
+   "teacherId": 25,
+   "groupId": 36,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 89,
+   "subjectId": 15,
+   "teacherId": 24,
+   "groupId": 37,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 90,
+   "subjectId": 15,
+   "teacherId": 25,
+   "groupId": 38,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 91,
+   "subjectId": 15,
+   "teacherId": 24,
+   "groupId": 39,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 92,
+   "subjectId": 15,
+   "teacherId": 24,
+   "groupId": 40,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 93,
+   "subjectId": 16,
+   "teacherId": 26,
+   "groupId": 24,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 94,
+   "subjectId": 16,
+   "teacherId": 27,
+   "groupId": 33,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 95,
+   "subjectId": 16,
+   "teacherId": 26,
+   "groupId": 34,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 96,
+   "subjectId": 16,
+   "teacherId": 27,
+   "groupId": 35,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 97,
+   "subjectId": 16,
+   "teacherId": 43,
+   "groupId": 36,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 98,
+   "subjectId": 16,
+   "teacherId": 27,
+   "groupId": 37,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 99,
+   "subjectId": 16,
+   "teacherId": 26,
+   "groupId": 38,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 100,
+   "subjectId": 16,
+   "teacherId": 26,
+   "groupId": 39,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 101,
+   "subjectId": 16,
+   "teacherId": 26,
+   "groupId": 40,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 102,
+   "subjectId": 9,
+   "teacherId": 37,
+   "groupId": 70,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT2/lektoraty"
+  },
+  {
+   "id": 103,
+   "subjectId": 9,
+   "teacherId": 21,
+   "groupId": 71,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT2/lektoraty"
+  },
+  {
+   "id": 104,
+   "subjectId": 9,
+   "teacherId": 38,
+   "groupId": 72,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT2/lektoraty"
+  },
+  {
+   "id": 105,
+   "subjectId": 9,
+   "teacherId": 40,
+   "groupId": 73,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT2/lektoraty"
+  },
+  {
+   "id": 106,
+   "subjectId": 9,
+   "teacherId": 44,
+   "groupId": 74,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT2/lektoraty"
+  },
+  {
+   "id": 107,
+   "subjectId": 11,
+   "teacherId": 34,
+   "groupId": 75,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT2/lektoraty"
+  },
+  {
+   "id": 108,
+   "subjectId": 10,
+   "teacherId": 33,
+   "groupId": 76,
+   "hoursPerWeek": 2,
+   "kind": "lektorat",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "jezykowa",
+   "syncId": "sync-MAT2/lektoraty"
+  },
+  {
+   "id": 109,
+   "subjectId": 17,
+   "teacherId": 28,
+   "groupId": 45,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 110,
+   "subjectId": 17,
+   "teacherId": 29,
+   "groupId": 52,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 111,
+   "subjectId": 17,
+   "teacherId": 28,
+   "groupId": 53,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 112,
+   "subjectId": 17,
+   "teacherId": 46,
+   "groupId": 54,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 113,
+   "subjectId": 17,
+   "teacherId": 28,
+   "groupId": 55,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 114,
+   "subjectId": 17,
+   "teacherId": 29,
+   "groupId": 56,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 115,
+   "subjectId": 17,
+   "teacherId": 28,
+   "groupId": 57,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 116,
+   "subjectId": 18,
+   "teacherId": 1,
+   "groupId": 45,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 117,
+   "subjectId": 18,
+   "teacherId": 4,
+   "groupId": 46,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 118,
+   "subjectId": 18,
+   "teacherId": 3,
+   "groupId": 47,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 119,
+   "subjectId": 18,
+   "teacherId": 2,
+   "groupId": 48,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 120,
+   "subjectId": 18,
+   "teacherId": 1,
+   "groupId": 49,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 121,
+   "subjectId": 18,
+   "teacherId": 5,
+   "groupId": 50,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 122,
+   "subjectId": 18,
+   "teacherId": 5,
+   "groupId": 51,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 123,
+   "subjectId": 19,
+   "teacherId": 48,
+   "groupId": 45,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 124,
+   "subjectId": 19,
+   "teacherId": 30,
+   "groupId": 52,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 125,
+   "subjectId": 19,
+   "teacherId": 30,
+   "groupId": 53,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 126,
+   "subjectId": 19,
+   "teacherId": 30,
+   "groupId": 54,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 127,
+   "subjectId": 19,
+   "teacherId": 30,
+   "groupId": 55,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 128,
+   "subjectId": 19,
+   "teacherId": 30,
+   "groupId": 56,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 129,
+   "subjectId": 19,
+   "teacherId": 30,
+   "groupId": 57,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 130,
+   "subjectId": 20,
+   "teacherId": 16,
+   "groupId": 46,
+   "hoursPerWeek": 2,
+   "kind": "projekt",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 131,
+   "subjectId": 20,
+   "teacherId": 17,
+   "groupId": 47,
+   "hoursPerWeek": 2,
+   "kind": "projekt",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 132,
+   "subjectId": 20,
+   "teacherId": 15,
+   "groupId": 48,
+   "hoursPerWeek": 2,
+   "kind": "projekt",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 133,
+   "subjectId": 20,
+   "teacherId": 16,
+   "groupId": 49,
+   "hoursPerWeek": 2,
+   "kind": "projekt",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 134,
+   "subjectId": 20,
+   "teacherId": 17,
+   "groupId": 50,
+   "hoursPerWeek": 2,
+   "kind": "projekt",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 135,
+   "subjectId": 20,
+   "teacherId": 16,
+   "groupId": 51,
+   "hoursPerWeek": 2,
+   "kind": "projekt",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 136,
+   "subjectId": 21,
+   "teacherId": 31,
+   "groupId": 45,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 137,
+   "subjectId": 21,
+   "teacherId": 32,
+   "groupId": 52,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 138,
+   "subjectId": 21,
+   "teacherId": 32,
+   "groupId": 53,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 139,
+   "subjectId": 21,
+   "teacherId": 31,
+   "groupId": 54,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 140,
+   "subjectId": 21,
+   "teacherId": 31,
+   "groupId": 55,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 141,
+   "subjectId": 21,
+   "teacherId": 32,
+   "groupId": 56,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 142,
+   "subjectId": 21,
+   "teacherId": 32,
+   "groupId": 57,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 143,
+   "subjectId": 22,
+   "teacherId": 12,
+   "groupId": 45,
+   "hoursPerWeek": 2,
+   "kind": "wyklad",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "wykladowa",
+   "syncId": null
+  },
+  {
+   "id": 144,
+   "subjectId": 22,
+   "teacherId": 13,
+   "groupId": 52,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 145,
+   "subjectId": 22,
+   "teacherId": 13,
+   "groupId": 53,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 146,
+   "subjectId": 22,
+   "teacherId": 13,
+   "groupId": 54,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 147,
+   "subjectId": 22,
+   "teacherId": 13,
+   "groupId": 55,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 148,
+   "subjectId": 22,
+   "teacherId": 13,
+   "groupId": 56,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "odd",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 149,
+   "subjectId": 22,
+   "teacherId": 13,
+   "groupId": 57,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 2,
+   "week": "even",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 150,
+   "subjectId": 23,
+   "teacherId": 17,
+   "groupId": 46,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 151,
+   "subjectId": 23,
+   "teacherId": 17,
+   "groupId": 47,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 152,
+   "subjectId": 23,
+   "teacherId": 15,
+   "groupId": 48,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 153,
+   "subjectId": 23,
+   "teacherId": 15,
+   "groupId": 49,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 154,
+   "subjectId": 23,
+   "teacherId": 15,
+   "groupId": 50,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  },
+  {
+   "id": 155,
+   "subjectId": 23,
+   "teacherId": 16,
+   "groupId": 51,
+   "hoursPerWeek": 2,
+   "kind": "pracownia",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "laboratorium",
+   "syncId": null
+  }
+ ],
+ "units": [
+  {
+   "id": 1,
+   "name": "MAT1",
+   "students": 125,
+   "level": 1,
+   "program": "matematyka stosowana",
+   "girls": null,
+   "divisions": [
+    {
+     "name": "PS",
+     "sizes": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      13
+     ]
+    },
+    {
+     "name": "L",
+     "sizes": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      13
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    14,
+    28,
+    42,
+    56,
+    70,
+    84,
+    98,
+    112,
+    125
+   ]
+  },
+  {
+   "id": 2,
+   "name": "MAT2",
+   "students": 104,
+   "level": 2,
+   "program": "matematyka stosowana",
+   "girls": null,
+   "divisions": [
+    {
+     "name": "PS",
+     "sizes": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+     ]
+    },
+    {
+     "name": "L",
+     "sizes": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    13,
+    26,
+    39,
+    52,
+    65,
+    78,
+    91,
+    104
+   ]
+  },
+  {
+   "id": 3,
+   "name": "MAT3",
+   "students": 84,
+   "level": 3,
+   "program": "matematyka stosowana",
+   "girls": null,
+   "divisions": [
+    {
+     "name": "PS",
+     "sizes": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+     ]
+    },
+    {
+     "name": "L",
+     "sizes": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    14,
+    28,
+    42,
+    56,
+    70,
+    84
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "name": "MAT1",
+   "size": 125,
+   "kind": "whole",
+   "division": "MAT1/caly",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    0,
+    125
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 511
+   }
+  },
+  {
+   "id": 2,
+   "name": "MAT1 PS1",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    0,
+    14
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 1
+   }
+  },
+  {
+   "id": 3,
+   "name": "MAT1 PS2",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    14,
+    28
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 2
+   }
+  },
+  {
+   "id": 4,
+   "name": "MAT1 PS3",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    28,
+    42
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 4
+   }
+  },
+  {
+   "id": 5,
+   "name": "MAT1 PS4",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    42,
+    56
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 8
+   }
+  },
+  {
+   "id": 6,
+   "name": "MAT1 PS5",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    56,
+    70
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 16
+   }
+  },
+  {
+   "id": 7,
+   "name": "MAT1 PS6",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    70,
+    84
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 32
+   }
+  },
+  {
+   "id": 8,
+   "name": "MAT1 PS7",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    84,
+    98
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 64
+   }
+  },
+  {
+   "id": 9,
+   "name": "MAT1 PS8",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    98,
+    112
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 128
+   }
+  },
+  {
+   "id": 10,
+   "name": "MAT1 PS9",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT1/PS",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    112,
+    125
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 256
+   }
+  },
+  {
+   "id": 11,
+   "name": "MAT1 L1",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    0,
+    14
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 1
+   }
+  },
+  {
+   "id": 12,
+   "name": "MAT1 L2",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    14,
+    28
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 2
+   }
+  },
+  {
+   "id": 13,
+   "name": "MAT1 L3",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    28,
+    42
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 4
+   }
+  },
+  {
+   "id": 14,
+   "name": "MAT1 L4",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    42,
+    56
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 8
+   }
+  },
+  {
+   "id": 15,
+   "name": "MAT1 L5",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    56,
+    70
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 16
+   }
+  },
+  {
+   "id": 16,
+   "name": "MAT1 L6",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    70,
+    84
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 32
+   }
+  },
+  {
+   "id": 17,
+   "name": "MAT1 L7",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    84,
+    98
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 64
+   }
+  },
+  {
+   "id": 18,
+   "name": "MAT1 L8",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    98,
+    112
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 128
+   }
+  },
+  {
+   "id": 19,
+   "name": "MAT1 L9",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT1/L",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    112,
+    125
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 256
+   }
+  },
+  {
+   "id": 20,
+   "name": "MAT1 ćw1",
+   "size": 42,
+   "kind": "composite",
+   "division": "MAT1/cw",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    2,
+    3,
+    4
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 7
+   }
+  },
+  {
+   "id": 21,
+   "name": "MAT1 ćw2",
+   "size": 28,
+   "kind": "composite",
+   "division": "MAT1/cw",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    5,
+    6
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 24
+   }
+  },
+  {
+   "id": 22,
+   "name": "MAT1 ćw3",
+   "size": 28,
+   "kind": "composite",
+   "division": "MAT1/cw",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    7,
+    8
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 96
+   }
+  },
+  {
+   "id": 23,
+   "name": "MAT1 ćw4",
+   "size": 27,
+   "kind": "composite",
+   "division": "MAT1/cw",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    9,
+    10
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 384
+   }
+  },
+  {
+   "id": 24,
+   "name": "MAT2",
+   "size": 104,
+   "kind": "whole",
+   "division": "MAT2/caly",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    0,
+    104
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 255
+   }
+  },
+  {
+   "id": 25,
+   "name": "MAT2 PS1",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/PS",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    0,
+    13
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 1
+   }
+  },
+  {
+   "id": 26,
+   "name": "MAT2 PS2",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/PS",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    13,
+    26
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 2
+   }
+  },
+  {
+   "id": 27,
+   "name": "MAT2 PS3",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/PS",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    26,
+    39
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 4
+   }
+  },
+  {
+   "id": 28,
+   "name": "MAT2 PS4",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/PS",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    39,
+    52
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 8
+   }
+  },
+  {
+   "id": 29,
+   "name": "MAT2 PS5",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/PS",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    52,
+    65
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 16
+   }
+  },
+  {
+   "id": 30,
+   "name": "MAT2 PS6",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/PS",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    65,
+    78
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 32
+   }
+  },
+  {
+   "id": 31,
+   "name": "MAT2 PS7",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/PS",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    78,
+    91
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 64
+   }
+  },
+  {
+   "id": 32,
+   "name": "MAT2 PS8",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/PS",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    91,
+    104
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 128
+   }
+  },
+  {
+   "id": 33,
+   "name": "MAT2 L1",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/L",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    0,
+    13
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 1
+   }
+  },
+  {
+   "id": 34,
+   "name": "MAT2 L2",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/L",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    13,
+    26
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 2
+   }
+  },
+  {
+   "id": 35,
+   "name": "MAT2 L3",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/L",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    26,
+    39
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 4
+   }
+  },
+  {
+   "id": 36,
+   "name": "MAT2 L4",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/L",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    39,
+    52
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 8
+   }
+  },
+  {
+   "id": 37,
+   "name": "MAT2 L5",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/L",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    52,
+    65
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 16
+   }
+  },
+  {
+   "id": 38,
+   "name": "MAT2 L6",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/L",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    65,
+    78
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 32
+   }
+  },
+  {
+   "id": 39,
+   "name": "MAT2 L7",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/L",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    78,
+    91
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 64
+   }
+  },
+  {
+   "id": 40,
+   "name": "MAT2 L8",
+   "size": 13,
+   "kind": "independent",
+   "division": "MAT2/L",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    91,
+    104
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 128
+   }
+  },
+  {
+   "id": 41,
+   "name": "MAT2 ćw1",
+   "size": 26,
+   "kind": "composite",
+   "division": "MAT2/cw",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    25,
+    26
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 3
+   }
+  },
+  {
+   "id": 42,
+   "name": "MAT2 ćw2",
+   "size": 26,
+   "kind": "composite",
+   "division": "MAT2/cw",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    27,
+    28
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 12
+   }
+  },
+  {
+   "id": 43,
+   "name": "MAT2 ćw3",
+   "size": 26,
+   "kind": "composite",
+   "division": "MAT2/cw",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    29,
+    30
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 48
+   }
+  },
+  {
+   "id": 44,
+   "name": "MAT2 ćw4",
+   "size": 26,
+   "kind": "composite",
+   "division": "MAT2/cw",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    31,
+    32
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 192
+   }
+  },
+  {
+   "id": 45,
+   "name": "MAT3",
+   "size": 84,
+   "kind": "whole",
+   "division": "MAT3/caly",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    0,
+    84
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 63
+   }
+  },
+  {
+   "id": 46,
+   "name": "MAT3 PS1",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/PS",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    0,
+    14
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 1
+   }
+  },
+  {
+   "id": 47,
+   "name": "MAT3 PS2",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/PS",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    14,
+    28
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 2
+   }
+  },
+  {
+   "id": 48,
+   "name": "MAT3 PS3",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/PS",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    28,
+    42
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 4
+   }
+  },
+  {
+   "id": 49,
+   "name": "MAT3 PS4",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/PS",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    42,
+    56
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 8
+   }
+  },
+  {
+   "id": 50,
+   "name": "MAT3 PS5",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/PS",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    56,
+    70
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 16
+   }
+  },
+  {
+   "id": 51,
+   "name": "MAT3 PS6",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/PS",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    70,
+    84
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 32
+   }
+  },
+  {
+   "id": 52,
+   "name": "MAT3 L1",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/L",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    0,
+    14
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 1
+   }
+  },
+  {
+   "id": 53,
+   "name": "MAT3 L2",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/L",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    14,
+    28
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 2
+   }
+  },
+  {
+   "id": 54,
+   "name": "MAT3 L3",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/L",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    28,
+    42
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 4
+   }
+  },
+  {
+   "id": 55,
+   "name": "MAT3 L4",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/L",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    42,
+    56
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 8
+   }
+  },
+  {
+   "id": 56,
+   "name": "MAT3 L5",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/L",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    56,
+    70
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 16
+   }
+  },
+  {
+   "id": 57,
+   "name": "MAT3 L6",
+   "size": 14,
+   "kind": "independent",
+   "division": "MAT3/L",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    70,
+    84
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 32
+   }
+  },
+  {
+   "id": 58,
+   "name": "MAT3 ćw1",
+   "size": 28,
+   "kind": "composite",
+   "division": "MAT3/cw",
+   "unitIds": [
+    3
+   ],
+   "range": null,
+   "components": [
+    46,
+    47
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 3
+   }
+  },
+  {
+   "id": 59,
+   "name": "MAT3 ćw2",
+   "size": 28,
+   "kind": "composite",
+   "division": "MAT3/cw",
+   "unitIds": [
+    3
+   ],
+   "range": null,
+   "components": [
+    48,
+    49
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 12
+   }
+  },
+  {
+   "id": 60,
+   "name": "MAT3 ćw3",
+   "size": 28,
+   "kind": "composite",
+   "division": "MAT3/cw",
+   "unitIds": [
+    3
+   ],
+   "range": null,
+   "components": [
+    50,
+    51
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 48
+   }
+  },
+  {
+   "id": 61,
+   "name": "MAT1 WF1",
+   "size": 125,
+   "kind": "composite",
+   "division": "MAT1/wf",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    20,
+    21,
+    22,
+    23
+   ],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 511
+   }
+  },
+  {
+   "id": 62,
+   "name": "MAT1 lektorat ang C1 gr1",
+   "size": 17,
+   "kind": "language",
+   "division": "MAT1/lektoraty",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+   ],
+   "languageComposition": {
+    "1": 17
+   },
+   "languageDivision": "MAT1/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "1": 477
+   }
+  },
+  {
+   "id": 63,
+   "name": "MAT1 lektorat ang B1 gr1",
+   "size": 14,
+   "kind": "language",
+   "division": "MAT1/lektoraty",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "languageComposition": {
+    "1": 14
+   },
+   "languageDivision": "MAT1/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "1": 31
+   }
+  },
+  {
+   "id": 64,
+   "name": "MAT1 lektorat ang B1 gr2",
+   "size": 13,
+   "kind": "language",
+   "division": "MAT1/lektoraty",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "languageComposition": {
+    "1": 13
+   },
+   "languageDivision": "MAT1/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "1": 496
+   }
+  },
+  {
+   "id": 65,
+   "name": "MAT1 lektorat ang B2 gr1",
+   "size": 18,
+   "kind": "language",
+   "division": "MAT1/lektoraty",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "languageComposition": {
+    "1": 18
+   },
+   "languageDivision": "MAT1/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "1": 31
+   }
+  },
+  {
+   "id": 66,
+   "name": "MAT1 lektorat ang B2 gr2",
+   "size": 18,
+   "kind": "language",
+   "division": "MAT1/lektoraty",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    6,
+    7,
+    8
+   ],
+   "languageComposition": {
+    "1": 18
+   },
+   "languageDivision": "MAT1/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "1": 112
+   }
+  },
+  {
+   "id": 67,
+   "name": "MAT1 lektorat ang B2 gr3",
+   "size": 17,
+   "kind": "language",
+   "division": "MAT1/lektoraty",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    8,
+    9,
+    10
+   ],
+   "languageComposition": {
+    "1": 17
+   },
+   "languageDivision": "MAT1/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "1": 448
+   }
+  },
+  {
+   "id": 68,
+   "name": "MAT1 lektorat niemiecki gr1",
+   "size": 15,
+   "kind": "language",
+   "division": "MAT1/lektoraty",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "languageComposition": {
+    "1": 15
+   },
+   "languageDivision": "MAT1/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "1": 63
+   }
+  },
+  {
+   "id": 69,
+   "name": "MAT1 lektorat hiszpanski gr1",
+   "size": 13,
+   "kind": "language",
+   "division": "MAT1/lektoraty",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "languageComposition": {
+    "1": 13
+   },
+   "languageDivision": "MAT1/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "1": 255
+   }
+  },
+  {
+   "id": 70,
+   "name": "MAT2 lektorat ang C1 gr1",
+   "size": 10,
+   "kind": "language",
+   "division": "MAT2/lektoraty",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    25,
+    26,
+    28,
+    31,
+    32
+   ],
+   "languageComposition": {
+    "2": 10
+   },
+   "languageDivision": "MAT2/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "2": 203
+   }
+  },
+  {
+   "id": 71,
+   "name": "MAT2 lektorat ang B2 gr1",
+   "size": 18,
+   "kind": "language",
+   "division": "MAT2/lektoraty",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    25,
+    26,
+    27,
+    28
+   ],
+   "languageComposition": {
+    "2": 18
+   },
+   "languageDivision": "MAT2/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "2": 15
+   }
+  },
+  {
+   "id": 72,
+   "name": "MAT2 lektorat ang B2 gr2",
+   "size": 17,
+   "kind": "language",
+   "division": "MAT2/lektoraty",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "languageComposition": {
+    "2": 17
+   },
+   "languageDivision": "MAT2/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "2": 248
+   }
+  },
+  {
+   "id": 73,
+   "name": "MAT2 lektorat ang B1 gr1",
+   "size": 17,
+   "kind": "language",
+   "division": "MAT2/lektoraty",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "languageComposition": {
+    "2": 17
+   },
+   "languageDivision": "MAT2/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "2": 31
+   }
+  },
+  {
+   "id": 74,
+   "name": "MAT2 lektorat ang B1 gr2",
+   "size": 17,
+   "kind": "language",
+   "division": "MAT2/lektoraty",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    30,
+    31,
+    32
+   ],
+   "languageComposition": {
+    "2": 17
+   },
+   "languageDivision": "MAT2/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "2": 224
+   }
+  },
+  {
+   "id": 75,
+   "name": "MAT2 lektorat hiszpanski gr1",
+   "size": 8,
+   "kind": "language",
+   "division": "MAT2/lektoraty",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    25,
+    26,
+    28,
+    29,
+    30,
+    31
+   ],
+   "languageComposition": {
+    "2": 8
+   },
+   "languageDivision": "MAT2/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "2": 123
+   }
+  },
+  {
+   "id": 76,
+   "name": "MAT2 lektorat niemiecki gr1",
+   "size": 17,
+   "kind": "language",
+   "division": "MAT2/lektoraty",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "languageComposition": {
+    "2": 17
+   },
+   "languageDivision": "MAT2/lektoraty",
+   "synchronized": true,
+   "mask": {
+    "2": 255
+   }
+  }
+ ],
+ "staff": [],
+ "meta": {
+  "generator": "szkolny-kreator",
+  "typ": "uczelnia",
+  "trudnosc": 0.5,
+  "pokretla": {
+   "trudnosc": 0.5,
+   "zapas_sal": 1.1,
+   "zera_dostepnosci": 0.3,
+   "zgodnosc_preferencji": 0.625,
+   "udzial_druga_szkola": 0.11,
+   "szum_kadry": 0.1,
+   "p_nadgodziny": 0.25,
+   "p_niepelny": 0.11499999999999999,
+   "p_tydzien_ab": 0.22500000000000003,
+   "blokady_sal": 0.06,
+   "zapas_sal_specjalnych": 1.35
+  },
+  "jednostek": 3,
+  "uczniow": 313,
+  "nauczycieli": 48,
+  "sal": 17,
+  "kursow": 155,
+  "dodaneSale": [],
+  "ukladanie": {
+   "iteracje": 142,
+   "ewikcje": 0,
+   "elementy": 142
+  },
+  "kierunki": [
+   "matematyka stosowana"
+  ],
+  "seed": 3,
+  "proba": 1,
+  "nazwa": "przyklad_uczelnia_0000_s3"
+ }
+}

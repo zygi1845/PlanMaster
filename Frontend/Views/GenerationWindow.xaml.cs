@@ -27,6 +27,48 @@ namespace Frontend.Views
             }
         }
 
+        private void ImportFile_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is not ViewModels.GenerationViewModel vm) return;
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = "Dane szkoły (format szkolny-kreator / ScheduleRequest)",
+                Filter = "Pliki JSON (*.json)|*.json"
+            };
+            if (dialog.ShowDialog() != true) return;
+            if (dialog.FileName.EndsWith(".plan.json", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("To jest plik z gotowym planem (.plan.json). Wybierz plik z danymi wejściowymi.",
+                    "Import", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            vm.ImportFile = dialog.FileName;
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(dialog.FileName));
+                var root = doc.RootElement;
+                string typ = null;
+                if (root.TryGetProperty("meta", out var meta) && meta.ValueKind == System.Text.Json.JsonValueKind.Object
+                    && meta.TryGetProperty("typ", out var t))
+                    typ = t.GetString();
+                else if (root.TryGetProperty("mode", out var mode))
+                    typ = mode.GetString() switch { "uni_fulltime" => "uczelnia", "uni_parttime" => "zaoczne", _ => null };
+                if (typ != null && vm.SchoolTypes.Exists(x => x.Key == typ))
+                    vm.SelectedSchoolType = typ;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Nie udało się odczytać pliku:\n{ex.Message}", "Import", MessageBoxButton.OK, MessageBoxImage.Error);
+                vm.ImportFile = null;
+            }
+        }
+
+        private void ClearImport_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is ViewModels.GenerationViewModel vm)
+                vm.ImportFile = null;
+        }
+
         private void GenerateAndNavigateCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             Debug.WriteLine("GenerateAndNavigateCommand_Executed: START");

@@ -1,4 +1,5 @@
 using Frontend.Models;
+using Frontend.Services;
 using System.Windows;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,6 +27,7 @@ namespace Frontend.Views
         public PlanDetailWindow(string itemName, string title, Dictionary<string, List<PlansModel>> scheduleData)
         {
             InitializeComponent();
+            UstawNaglowkiDni();
 
             this.Title = title;
             this.PlanTitle = title;
@@ -36,14 +38,7 @@ namespace Frontend.Views
 
             var hoursList = LoadHourPlan();
 
-            var dayMap = new Dictionary<string, int>
-            {
-                { "Poniedziałek", 0 },
-                { "Wtorek", 1 },
-                { "Środa", 2 },
-                { "Czwartek", 3 },
-                { "Piątek", 4 }
-            };
+            var dayMap = UkladPlanu.Dni.Select((d, i) => (d, i)).ToDictionary(x => x.d, x => x.i);
 
             foreach (var hourTime in hoursList)
             {
@@ -72,6 +67,13 @@ namespace Frontend.Views
             MarkAllConflicts();
         }
 
+        private void UstawNaglowkiDni()
+        {
+            var naglowki = new[] { DayHeader0, DayHeader1, DayHeader2, DayHeader3, DayHeader4 };
+            for (int i = 0; i < naglowki.Length; i++)
+                naglowki[i].Text = i < UkladPlanu.Dni.Count ? UkladPlanu.Dni[i] : "";
+        }
+
         private Dictionary<string, List<PlansModel>> DeepCopySchedule(Dictionary<string, List<PlansModel>> original)
         {
             var copy = new Dictionary<string, List<PlansModel>>();
@@ -84,7 +86,9 @@ namespace Frontend.Views
                     przedmiot = l.przedmiot,
                     nauczyciel = l.nauczyciel,
                     sala = l.sala,
-                    klasa = l.klasa
+                    klasa = l.klasa,
+                    grupa = l.grupa,
+                    tydzien = l.tydzien
                 }));
             }
             return copy;
@@ -158,7 +162,8 @@ namespace Frontend.Views
                         continue;
                     }
 
-                    if (PlanTitle.Contains("Plan klasy:") && existingLesson.klasa == lesson.klasa)
+                    if (PlanTitle.Contains("Plan klasy:") && existingLesson.klasa == lesson.klasa
+                        && !existingLesson.MozeRownolegleZ(lesson))
                     {
                         conflicts.Add($"Klasa '{lesson.klasa}' ma już zajęcia: {existingLesson.przedmiot} ({existingLesson.nauczyciel})");
                     }
@@ -188,7 +193,7 @@ namespace Frontend.Views
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -197,15 +202,7 @@ namespace Frontend.Views
 
                 string plansPath = Path.Combine(dir.FullName, "Backend", "algotithm", "plany");
 
-                var dayIndexMap = new Dictionary<string, int>
-                {
-                    { "Poniedziałek", 0 },
-                    { "Wtorek", 1 },
-                    { "Środa", 2 },
-                    { "Czwartek", 3 },
-                    { "Piątek", 4 },
-                    { "Sobota", 5 }
-                };
+                var dayIndexMap = UkladPlanu.Dni.Select((d, i) => (d, i)).ToDictionary(x => x.d, x => x.i);
 
                 if (!dayIndexMap.ContainsKey(targetDay))
                     return conflicts;
@@ -250,12 +247,17 @@ namespace Frontend.Views
                             string room = GetJsonStringProperty(lessonElement, "room");
                             string subject = GetJsonStringProperty(lessonElement, "subject");
 
-                            if (planName == lesson.klasa &&
-                                teacher == lesson.nauczyciel &&
+                            if (teacher == lesson.nauczyciel &&
                                 subject == lesson.przedmiot &&
                                 room == lesson.sala)
                             {
-                                continue;
+                                continue; // ta sama lekcja (także wspólna dla kilku oddziałów, np. WF łączony)
+                            }
+
+                            string week = GetJsonStringProperty(lessonElement, "week");
+                            if (!string.IsNullOrEmpty(week) && !string.IsNullOrEmpty(lesson.tydzien) && week != lesson.tydzien)
+                            {
+                                continue; // tydzień A i tydzień B się nie nakładają
                             }
 
                             if (!string.IsNullOrEmpty(teacher) && teacher == lesson.nauczyciel)
@@ -345,14 +347,7 @@ namespace Frontend.Views
             Hours.Clear();
 
             var hoursList = LoadHourPlan();
-            var dayMap = new Dictionary<string, int>
-            {
-                { "Poniedziałek", 0 },
-                { "Wtorek", 1 },
-                { "Środa", 2 },
-                { "Czwartek", 3 },
-                { "Piątek", 4 }
-            };
+            var dayMap = UkladPlanu.Dni.Select((d, i) => (d, i)).ToDictionary(x => x.d, x => x.i);
 
             foreach (var hourTime in hoursList)
             {
@@ -380,12 +375,14 @@ namespace Frontend.Views
 
         private List<string> LoadHourPlan()
         {
+            if (UkladPlanu.Godziny != null && UkladPlanu.Godziny.Count > 0)
+                return new List<string>(UkladPlanu.Godziny);
             try
             {
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -539,7 +536,7 @@ namespace Frontend.Views
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -587,7 +584,7 @@ namespace Frontend.Views
                             ? hours.GetInt32() : 0;
 
                         int currentHours = 0;
-                        var validDays = new[] { "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek" };
+                        var validDays = UkladPlanu.Dni.ToArray();
                         
                         foreach (var day in _modifiedScheduleData)
                         {
@@ -635,7 +632,7 @@ namespace Frontend.Views
         {
             int addedCount = 0;
             var hours = LoadHourPlan();
-            var days = new[] { "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek" };
+            var days = UkladPlanu.Dni.ToArray();
 
             string className = PlanTitle.Contains(":") ? PlanTitle.Split(':')[1].Trim() : "";
 
@@ -724,7 +721,7 @@ namespace Frontend.Views
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -802,7 +799,7 @@ namespace Frontend.Views
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -890,7 +887,7 @@ namespace Frontend.Views
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -1022,7 +1019,7 @@ namespace Frontend.Views
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -1332,7 +1329,7 @@ namespace Frontend.Views
 
         private List<List<List<Dictionary<string, string>>>> BuildTeacherScheduleDirect(string teacherName)
         {
-            var days = new[] { "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota" };
+            var days = UkladPlanu.Dni.ToArray();
             var hours = LoadHourPlan();
             var result = new List<List<List<Dictionary<string, string>>>>();
 
@@ -1372,7 +1369,7 @@ namespace Frontend.Views
 
         private List<List<List<Dictionary<string, string>>>> BuildRoomScheduleDirect(string roomName)
         {
-            var days = new[] { "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota" };
+            var days = UkladPlanu.Dni.ToArray();
             var hours = LoadHourPlan();
             var result = new List<List<List<Dictionary<string, string>>>>();
 
@@ -1500,7 +1497,7 @@ namespace Frontend.Views
             string filterValue, 
             string filterType)
         {
-            var days = new[] { "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota" };
+            var days = UkladPlanu.Dni.ToArray();
             var hours = LoadHourPlan();
             
             foreach (var dayKvp in _modifiedScheduleData)
@@ -1543,7 +1540,7 @@ namespace Frontend.Views
 
         private List<List<List<Dictionary<string, string>>>> BuildClassSchedule(string className)
         {
-            var days = new[] { "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota" };
+            var days = UkladPlanu.Dni.ToArray();
             var hours = LoadHourPlan();
             var result = new List<List<List<Dictionary<string, string>>>>();
 

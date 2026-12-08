@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:Frontend.ViewModels"
         xmlns:local="clr-namespace:Frontend.Views"
-        Title="Generowanie planu" Height="600" Width="900"
+        Title="Generowanie planu" Height="650" Width="900"
         Background="#D6EAF8"
         WindowStartupLocation="CenterScreen">
 
@@ -48,8 +48,43 @@
                    FontSize="30" FontWeight="Bold"
                    HorizontalAlignment="Center" Margin="0,10"/>
 
+        <!-- typ szkoły, źródło danych i limit czasu -->
+        <Border Grid.Column="0" Grid.Row="1"
+                Background="#85C1E9" CornerRadius="10" Padding="10" Margin="10,0,0,0"
+                VerticalAlignment="Top" HorizontalAlignment="Center" Width="500">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Typ szkoły:" FontWeight="Bold" VerticalAlignment="Center" Width="90"/>
+                    <ComboBox Width="220" ItemsSource="{Binding SchoolTypes}"
+                              DisplayMemberPath="Name" SelectedValuePath="Key"
+                              SelectedValue="{Binding SelectedSchoolType}"
+                              IsEnabled="{Binding IsNotGenerating}"/>
+                    <TextBlock Text="Czas [s]:" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                    <TextBox Width="50" Text="{Binding TimeLimit, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding SchoolTypeDescription}" TextWrapping="Wrap" FontStyle="Italic" Margin="0,5,0,5"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding DataSourceDescription}" VerticalAlignment="Center" Width="270" TextTrimming="CharacterEllipsis"/>
+                    <Button Content="Importuj plik..." Click="ImportFile_Click" Margin="5,0" Padding="6,2"/>
+                    <Button Content="Dane z aplikacji" Click="ClearImport_Click" Padding="6,2"/>
+                </StackPanel>
+                <TextBlock Text="Generowanie w toku..." Foreground="DarkBlue" FontWeight="Bold" Margin="0,5,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsGenerating}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
         <Border Grid.Column="0" Grid.Row="1" 
-                Background="#85C1E9" CornerRadius="10" Padding="10" Margin="10,50,0,0"
+                Background="#85C1E9" CornerRadius="10" Padding="10" Margin="10,150,0,0"
                 VerticalAlignment="Top" HorizontalAlignment="center"
                 Width="500" Height="70">
             <Grid>
@@ -146,6 +181,7 @@
         <Button Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="3"  
                 VerticalAlignment="Bottom" Content="Generuj plan" 
                 Command="{x:Static local:GenerationWindow.GenerateAndNavigateCommand}"
+                IsEnabled="{Binding IsNotGenerating}"
                 Width="120" Height="40" Margin="0,0,0,10" Background="#3498DB"
                 Foreground="White" FontWeight="Bold"/>
     </Grid>

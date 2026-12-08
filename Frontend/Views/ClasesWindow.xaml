@@ -48,6 +48,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
 
@@ -81,7 +82,12 @@
                                          LostFocus="TextBox_LostFocus"         
                                          ToolTip="Podaj ilość klas danego typu"/>
 
-                                <Button Grid.Column="2" Content="🗑"
+                                <CheckBox Grid.Column="2" Content="Sportowa"
+                                          IsChecked="{Binding Sportowa, Mode=TwoWay}"
+                                          VerticalAlignment="Center" Margin="5"
+                                          ToolTip="Klasa sportowa: do 10 lekcji dziennie (SP/LO)"/>
+
+                                <Button Grid.Column="3" Content="🗑"
                                         Command="{Binding DataContext.RemoveClassCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                         CommandParameter="{Binding}"
                                         Width="30" Height="30" Margin="5"

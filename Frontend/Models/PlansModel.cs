@@ -14,6 +14,17 @@ namespace Frontend.Models
         public string nauczyciel { get; set; }
         public string sala { get; set; }
         public string klasa { get; set; }
+        public string grupa { get; set; }    // grupa (np. "1A gr.1/2"), pusta = cały oddział
+        public string tydzien { get; set; }  // "A" / "B" (co dwa tygodnie), pusty = co tydzień
+
+        /// <summary>Czy dwie lekcje w tej samej komórce mogą się odbywać równolegle (różne grupy albo tygodnie A/B).</summary>
+        public bool MozeRownolegleZ(PlansModel inna)
+        {
+            if (inna == null) return true;
+            if (!string.IsNullOrEmpty(tydzien) && !string.IsNullOrEmpty(inna.tydzien) && tydzien != inna.tydzien)
+                return true;
+            return !string.IsNullOrEmpty(grupa) && !string.IsNullOrEmpty(inna.grupa) && grupa != inna.grupa;
+        }
 
         private bool _hasConflict;
         public bool HasConflict

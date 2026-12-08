@@ -143,7 +143,7 @@ namespace Frontend.Views
             var teacherSchedules = LoadSchedulesFromJSON("teacher_schedules.json");
             var roomSchedules = LoadSchedulesFromJSON("room_schedules.json");
             var hourPlan = LoadHourPlan();
-            var days = new[] { "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek" };
+            var days = Frontend.Services.UkladPlanu.Dni.ToArray();
 
             // 1. PLANY KLAS
             if (classSchedules.Count > 0)
@@ -369,7 +369,7 @@ namespace Frontend.Views
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -395,12 +395,14 @@ namespace Frontend.Views
 
         private List<string> LoadHourPlan()
         {
+            if (Frontend.Services.UkladPlanu.Godziny != null && Frontend.Services.UkladPlanu.Godziny.Count > 0)
+                return new List<string>(Frontend.Services.UkladPlanu.Godziny);
             try
             {
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }

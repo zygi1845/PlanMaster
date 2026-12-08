@@ -1,5 +1,6 @@
 using Frontend.Views;
 using Frontend.Models;
+using Frontend.Services;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -32,8 +33,9 @@ namespace Frontend.ViewModels
         private Dictionary<string, List<List<List<JsonElement>>>> _rawRoomData;
         private List<string> _hourPlan;
         
-        private readonly string[] _daysOfWeek = { "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek" };
-        private const int WORKING_DAYS = 5; // Pn-Pt
+        // Dni (kolumny) widoku: Pn–Pt albo z plany/siatka.json (np. zjazdy Cz–Nd)
+        private string[] _daysOfWeek => UkladPlanu.Dni.ToArray();
+        private int WORKING_DAYS => _daysOfWeek.Length;
 
         public ObservableCollection<PlanItem> Items
         {
@@ -60,6 +62,7 @@ namespace Frontend.ViewModels
 
         public PlansViewModel()
         {
+            UkladPlanu.Wczytaj();
             LoadHourPlan();
             LoadData();
             ShowDetailsCommand = new RelayCommand<PlanItem>(ShowDetails);
@@ -91,7 +94,7 @@ namespace Frontend.ViewModels
             string currentPath = AppDomain.CurrentDomain.BaseDirectory;
             DirectoryInfo dir = new DirectoryInfo(currentPath);
             
-            while (dir != null && dir.Name != "Inzynierka")
+            while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
             {
                 dir = dir.Parent;
             }
@@ -109,12 +112,17 @@ namespace Frontend.ViewModels
 
         private void LoadHourPlan()
         {
+            if (UkladPlanu.Godziny != null && UkladPlanu.Godziny.Count > 0)
+            {
+                _hourPlan = new List<string>(UkladPlanu.Godziny);
+                return;
+            }
             try
             {
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
                 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -293,16 +301,64 @@ namespace Frontend.ViewModels
             }
         }
 
+        /// <summary>Błędy i ostrzeżenia z plany/raport.json (nowy silnik). null = brak raportu.</summary>
+        private List<string> ReadEngineReport()
+        {
+            try
+            {
+                string basePath = GetPlansBasePath();
+                if (basePath == null) return null;
+                string reportPath = Path.Combine(basePath, "raport.json");
+                if (!File.Exists(reportPath)) return null;
+
+                var errors = new List<string>();
+                using var doc = JsonDocument.Parse(File.ReadAllText(reportPath));
+                var root = doc.RootElement;
+                string typ = root.TryGetProperty("typ_szkoly", out var t) ? t.GetString() : "";
+                int hard = root.TryGetProperty("naruszenia_twarde", out var h) ? h.GetInt32() : 0;
+                errors.Add($"Typ szkoły: {UkladPlanu.NazwaTypu(typ)}. Naruszenia twarde: {hard}");
+                if (root.TryGetProperty("naruszenia_twarde_rozbicie", out var hb))
+                    foreach (var p in hb.EnumerateObject())
+                        if (p.Value.GetInt32() > 0)
+                            errors.Add($"Naruszenie twarde – {p.Name.Replace('_', ' ')}: {p.Value.GetInt32()}");
+                if (root.TryGetProperty("kara_miekka_rozbicie", out var sb))
+                    foreach (var p in sb.EnumerateObject())
+                        if (p.Value.ValueKind == JsonValueKind.Number && p.Value.GetDouble() > 0)
+                            errors.Add($"Ograniczenie miękkie – {p.Name.Replace('_', ' ')}: {p.Value.GetDouble():0.##}");
+                if (root.TryGetProperty("ostrzezenia", out var w))
+                    foreach (var x in w.EnumerateArray())
+                        errors.Add($"Ostrzeżenie: {x.GetString()}");
+                if (root.TryGetProperty("pensum", out var pens))
+                    foreach (var x in pens.EnumerateArray())
+                        if (x.TryGetProperty("roznica", out var r) && Math.Abs(r.GetDouble()) >= 1)
+                        {
+                            string kto = x.GetProperty("nauczyciel").GetString();
+                            errors.Add($"Pensum: {kto} ma {x.GetProperty("godziny_w_planie").GetDouble():0.#} h, pensum × etat {x.GetProperty("pensum_x_etat").GetDouble():0.#} h (różnica {r.GetDouble():+0.#;-0.#})");
+                        }
+                return errors;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Błąd czytania raportu silnika: {ex.Message}");
+                return null;
+            }
+        }
+
         private List<string> AnalyzeAllConflicts()
         {
             var allErrors = new List<string>();
+
+            // Plan z nowego silnika: błędy liczy sam silnik (grupy, tydzień A/B, zjazdy), patrz raport.json
+            var errorsFromReport = ReadEngineReport();
+            if (errorsFromReport != null)
+                return errorsFromReport;
 
             try
             {
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -486,7 +542,7 @@ namespace Frontend.ViewModels
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -558,7 +614,7 @@ namespace Frontend.ViewModels
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -595,7 +651,7 @@ namespace Frontend.ViewModels
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -912,7 +968,7 @@ namespace Frontend.ViewModels
                 string currentPath = AppDomain.CurrentDomain.BaseDirectory;
                 DirectoryInfo dir = new DirectoryInfo(currentPath);
 
-                while (dir != null && dir.Name != "Inzynierka")
+                while (dir != null && !Frontend.Services.Sciezki.JestKatalogiemGlownym(dir))
                 {
                     dir = dir.Parent;
                 }
@@ -1100,7 +1156,9 @@ namespace Frontend.ViewModels
                             var lesson = new PlansModel
                             {
                                 dzien = dayName,
-                                godzina = hourTime
+                                godzina = hourTime,
+                                grupa = GetJsonProperty(lessonElement, "group"),
+                                tydzien = GetJsonProperty(lessonElement, "week")
                             };
 
                             if (itemType == "Class")

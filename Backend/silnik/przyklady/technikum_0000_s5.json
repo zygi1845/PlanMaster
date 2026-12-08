@@ -1,0 +1,6060 @@
+{
+ "mode": "school",
+ "timeGrid": {
+  "days": [
+   "Pn",
+   "Wt",
+   "Sr",
+   "Cz",
+   "Pt"
+  ],
+  "slots": [
+   {
+    "start": "08:00",
+    "end": "08:45"
+   },
+   {
+    "start": "08:55",
+    "end": "09:40"
+   },
+   {
+    "start": "09:50",
+    "end": "10:35"
+   },
+   {
+    "start": "10:45",
+    "end": "11:30"
+   },
+   {
+    "start": "11:50",
+    "end": "12:35"
+   },
+   {
+    "start": "12:45",
+    "end": "13:30"
+   },
+   {
+    "start": "13:40",
+    "end": "14:25"
+   },
+   {
+    "start": "14:35",
+    "end": "15:20"
+   },
+   {
+    "start": "15:25",
+    "end": "16:10"
+   },
+   {
+    "start": "16:15",
+    "end": "17:00"
+   },
+   {
+    "start": "17:05",
+    "end": "17:50"
+   },
+   {
+    "start": "18:00",
+    "end": "18:45"
+   },
+   {
+    "start": "18:55",
+    "end": "19:40"
+   }
+  ]
+ },
+ "teachers": [
+  {
+   "id": 1,
+   "firstName": "Justyna",
+   "lastName": "Walczak",
+   "availability": [
+    [
+     5,
+     4,
+     4,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     5,
+     0,
+     0,
+     0,
+     0,
+     4,
+     2,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     5,
+     1,
+     2,
+     2,
+     1,
+     5,
+     4,
+     3,
+     4,
+     3,
+     4,
+     5,
+     5
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     5,
+     3,
+     3,
+     3,
+     4,
+     4,
+     3,
+     4,
+     5
+    ],
+    [
+     4,
+     5,
+     2,
+     4,
+     2,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "zaw_hotelarstwa"
+   ],
+   "pensum": 18.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 2,
+   "firstName": "Adam",
+   "lastName": "Witkowski",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     3,
+     4,
+     4,
+     5,
+     3,
+     3,
+     2
+    ],
+    [
+     0,
+     0,
+     5,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     5,
+     4,
+     3,
+     3,
+     5,
+     5,
+     5,
+     4,
+     4,
+     4
+    ],
+    [
+     4,
+     4,
+     2,
+     5,
+     4,
+     3,
+     4,
+     4,
+     3,
+     4,
+     4,
+     4,
+     3
+    ],
+    [
+     5,
+     4,
+     5,
+     1,
+     5,
+     2,
+     5,
+     4,
+     5,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "allowed",
+   "compactDays": false,
+   "qualifications": [
+    "zaw_hotelarstwa"
+   ],
+   "pensum": 10.0,
+   "employment": 1.0,
+   "role": "principal",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 3,
+   "firstName": "Agnieszka",
+   "lastName": "Krawczyk",
+   "availability": [
+    [
+     5,
+     5,
+     2,
+     4,
+     1,
+     4,
+     4,
+     2,
+     3,
+     3,
+     5,
+     3,
+     3
+    ],
+    [
+     5,
+     5,
+     2,
+     1,
+     5,
+     5,
+     4,
+     4,
+     3,
+     3,
+     4,
+     4,
+     3
+    ],
+    [
+     2,
+     3,
+     5,
+     2,
+     1,
+     4,
+     5,
+     5,
+     5,
+     4,
+     3,
+     5,
+     5
+    ],
+    [
+     5,
+     4,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     4,
+     5,
+     5,
+     1,
+     5,
+     4,
+     4,
+     4,
+     5,
+     0,
+     0,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "zaw_hotelarstwa"
+   ],
+   "pensum": 18.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 4,
+   "firstName": "Anna",
+   "lastName": "Górska",
+   "availability": [
+    [
+     5,
+     1,
+     4,
+     2,
+     2,
+     3,
+     2,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     5,
+     4,
+     5,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     1,
+     2,
+     2,
+     4,
+     1,
+     3,
+     5,
+     4,
+     3,
+     5,
+     5
+    ],
+    [
+     1,
+     1,
+     5,
+     4,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     5,
+     5,
+     2,
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "allowed",
+   "compactDays": false,
+   "qualifications": [
+    "zaw_elektronik"
+   ],
+   "pensum": 18.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 5,
+   "firstName": "Elżbieta",
+   "lastName": "Piotrowska",
+   "availability": [
+    [
+     5,
+     4,
+     4,
+     4,
+     5,
+     3,
+     1,
+     4,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     1,
+     1,
+     4,
+     5,
+     5,
+     2,
+     4,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     5,
+     3,
+     5,
+     4,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     4,
+     3,
+     3,
+     5,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "zaw_elektronik"
+   ],
+   "pensum": 18.0,
+   "employment": 0.944,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 6,
+   "firstName": "Zbigniew",
+   "lastName": "Mazur",
+   "availability": [
+    [
+     5,
+     5,
+     5,
+     2,
+     5,
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     5,
+     0,
+     0,
+     0,
+     3,
+     3,
+     2,
+     3,
+     1,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     5,
+     5,
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     4,
+     1,
+     5,
+     3,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     5,
+     1,
+     2,
+     2,
+     5,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "zaw_elektronik"
+   ],
+   "pensum": 18.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 7,
+   "firstName": "Grzegorz",
+   "lastName": "Urbański",
+   "availability": [
+    [
+     1,
+     1,
+     2,
+     2,
+     5,
+     3,
+     5,
+     3,
+     4,
+     4,
+     3,
+     5,
+     5
+    ],
+    [
+     4,
+     0,
+     2,
+     2,
+     3,
+     5,
+     3,
+     3,
+     3,
+     4,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     4,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     5,
+     2,
+     2,
+     3,
+     2,
+     3,
+     5,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     5,
+     1,
+     5,
+     2,
+     1,
+     5,
+     2,
+     2,
+     4,
+     4,
+     4,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "wf"
+   ],
+   "pensum": 18.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 8,
+   "firstName": "Grażyna",
+   "lastName": "Górska",
+   "availability": [
+    [
+     5,
+     5,
+     5,
+     2,
+     0,
+     3,
+     2,
+     4,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     5,
+     4,
+     2,
+     1,
+     5,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     0,
+     0,
+     4,
+     4,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    [
+     5,
+     2,
+     4,
+     5,
+     1,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "wf"
+   ],
+   "pensum": 18.0,
+   "employment": 0.889,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 9,
+   "firstName": "Iwona",
+   "lastName": "Chmielewska",
+   "availability": [
+    [
+     3,
+     5,
+     5,
+     1,
+     3,
+     4,
+     4,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     3,
+     4,
+     2,
+     2,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     0
+    ],
+    [
+     5,
+     4,
+     5,
+     5,
+     3,
+     5,
+     4,
+     3,
+     5,
+     3,
+     5,
+     5,
+     3
+    ],
+    [
+     5,
+     2,
+     5,
+     3,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     4,
+     2,
+     5,
+     4,
+     5,
+     4,
+     3,
+     3,
+     5,
+     0,
+     5,
+     4
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "angielski"
+   ],
+   "pensum": 18.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 10,
+   "firstName": "Zbigniew",
+   "lastName": "Maciejewski",
+   "availability": [
+    [
+     5,
+     4,
+     4,
+     0,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     4,
+     5,
+     3,
+     5,
+     5,
+     5,
+     3,
+     2,
+     5,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     1,
+     0,
+     1,
+     0,
+     0,
+     3,
+     3,
+     2,
+     5,
+     4,
+     4
+    ],
+    [
+     4,
+     3,
+     5,
+     5,
+     2,
+     3,
+     3,
+     5,
+     4,
+     3,
+     3,
+     2,
+     4
+    ],
+    [
+     1,
+     5,
+     5,
+     4,
+     3,
+     5,
+     3,
+     4,
+     5,
+     3,
+     3,
+     4,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": true,
+   "qualifications": [
+    "polski"
+   ],
+   "pensum": 18.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 11,
+   "firstName": "Andrzej",
+   "lastName": "Witkowski",
+   "availability": [
+    [
+     4,
+     3,
+     4,
+     5,
+     2,
+     3,
+     4,
+     2,
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     5,
+     3,
+     5,
+     5,
+     4,
+     5,
+     0,
+     0,
+     0,
+     0,
+     4,
+     2
+    ],
+    [
+     3,
+     3,
+     5,
+     3,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     4,
+     4,
+     3,
+     4,
+     4,
+     4
+    ],
+    [
+     4,
+     4,
+     5,
+     5,
+     3,
+     5,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     3
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "matematyka",
+    "fizyka"
+   ],
+   "pensum": 18.0,
+   "employment": 0.667,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": true
+  },
+  {
+   "id": 12,
+   "firstName": "Agnieszka",
+   "lastName": "Kwiatkowska",
+   "availability": [
+    [
+     4,
+     5,
+     4,
+     3,
+     3,
+     5,
+     4,
+     4,
+     5,
+     5,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     5,
+     5,
+     5,
+     4,
+     5,
+     4,
+     5,
+     5,
+     5,
+     3,
+     3,
+     5
+    ],
+    [
+     0,
+     2,
+     4,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     5,
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     4,
+     5,
+     4,
+     4,
+     4
+    ],
+    [
+     3,
+     4,
+     5,
+     5,
+     5,
+     2,
+     0,
+     0,
+     4,
+     3,
+     4,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "allowed",
+   "compactDays": false,
+   "qualifications": [
+    "informatyka"
+   ],
+   "pensum": 18.0,
+   "employment": 1.0,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 13,
+   "firstName": "Marta",
+   "lastName": "Włodarczyk",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     4,
+     2,
+     5,
+     5,
+     4,
+     5
+    ],
+    [
+     0,
+     4,
+     5,
+     4,
+     5,
+     3,
+     3,
+     2,
+     4,
+     4,
+     4,
+     3,
+     3
+    ],
+    [
+     4,
+     4,
+     4,
+     3,
+     4,
+     3,
+     4,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     5,
+     4,
+     4,
+     5,
+     3,
+     3,
+     3,
+     0,
+     0,
+     0,
+     4
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "wloski"
+   ],
+   "pensum": 18.0,
+   "employment": 0.444,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": true
+  },
+  {
+   "id": 14,
+   "firstName": "Katarzyna",
+   "lastName": "Grabowska",
+   "availability": [
+    [
+     4,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     5,
+     2,
+     3,
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     4,
+     5,
+     5,
+     3,
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     3,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     5,
+     5,
+     3,
+     5,
+     5,
+     2,
+     2,
+     3,
+     2,
+     2
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "religia"
+   ],
+   "pensum": 18.0,
+   "employment": 0.667,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 15,
+   "firstName": "Paweł",
+   "lastName": "Marciniak",
+   "availability": [
+    [
+     5,
+     5,
+     5,
+     4,
+     2,
+     3,
+     4,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     5,
+     5,
+     4,
+     4,
+     2,
+     3,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     4,
+     4,
+     3,
+     3,
+     4,
+     4,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     5,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     5,
+     4,
+     4,
+     5,
+     3,
+     5,
+     1,
+     5,
+     2,
+     3,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "historia"
+   ],
+   "pensum": 18.0,
+   "employment": 0.611,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 16,
+   "firstName": "Karolina",
+   "lastName": "Majewska",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     5,
+     3,
+     3,
+     4,
+     4,
+     3,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     3,
+     2,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     5,
+     3,
+     5,
+     4,
+     3,
+     4,
+     5,
+     5
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     1,
+     3,
+     3,
+     2,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     1,
+     2,
+     3,
+     4,
+     3,
+     1,
+     5,
+     5,
+     5,
+     5
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "geografia"
+   ],
+   "pensum": 18.0,
+   "employment": 0.444,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 17,
+   "firstName": "Wojciech",
+   "lastName": "Jaworski",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     5,
+     4,
+     4,
+     3,
+     5,
+     3,
+     3,
+     5,
+     5,
+     5,
+     3
+    ],
+    [
+     4,
+     4,
+     2,
+     4,
+     5,
+     4,
+     1,
+     5,
+     3,
+     4,
+     5,
+     3,
+     4
+    ],
+    [
+     5,
+     3,
+     3,
+     4,
+     4,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     5,
+     3,
+     3,
+     5,
+     3,
+     3,
+     3,
+     3,
+     5,
+     4,
+     4,
+     3
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "biologia"
+   ],
+   "pensum": 18.0,
+   "employment": 0.389,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 18,
+   "firstName": "Dariusz",
+   "lastName": "Kozłowski",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     2,
+     3,
+     3,
+     2,
+     4,
+     2,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     5,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     4,
+     4,
+     3,
+     3,
+     3,
+     3,
+     4,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     4,
+     3,
+     4,
+     3,
+     4,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "chemia",
+    "biologia"
+   ],
+   "pensum": 18.0,
+   "employment": 0.278,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 19,
+   "firstName": "Małgorzata",
+   "lastName": "Michalska",
+   "availability": [
+    [
+     3,
+     4,
+     4,
+     3,
+     4,
+     3,
+     3,
+     3,
+     5,
+     5,
+     4,
+     4,
+     5
+    ],
+    [
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     5,
+     3,
+     5,
+     3,
+     4,
+     5,
+     5,
+     4,
+     5,
+     4,
+     4,
+     3
+    ],
+    [
+     3,
+     4,
+     3,
+     4,
+     3,
+     4,
+     5,
+     5,
+     3,
+     4,
+     3,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     3,
+     4,
+     5,
+     3,
+     5,
+     5,
+     3,
+     4,
+     0,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "matematyka"
+   ],
+   "pensum": 18.0,
+   "employment": 0.444,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 20,
+   "firstName": "Michał",
+   "lastName": "Stępień",
+   "availability": [
+    [
+     3,
+     3,
+     4,
+     4,
+     3,
+     5,
+     5,
+     5,
+     3,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     3,
+     4,
+     3,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    [
+     5,
+     2,
+     5,
+     4,
+     4,
+     2,
+     4,
+     5,
+     5,
+     5,
+     4,
+     5,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     4,
+     3,
+     4,
+     3,
+     3,
+     0,
+     0
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "wf"
+   ],
+   "pensum": 18.0,
+   "employment": 0.167,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 21,
+   "firstName": "Grażyna",
+   "lastName": "Jaworska",
+   "availability": [
+    [
+     5,
+     4,
+     4,
+     4,
+     5,
+     2,
+     4,
+     5,
+     5,
+     4,
+     3,
+     3,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     5,
+     3,
+     5,
+     5,
+     5,
+     3,
+     5,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     3,
+     4,
+     5,
+     4,
+     4,
+     4,
+     4,
+     5,
+     3,
+     5,
+     3,
+     5
+    ],
+    [
+     3,
+     3,
+     1,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     4,
+     3
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "angielski"
+   ],
+   "pensum": 18.0,
+   "employment": 0.333,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": true
+  },
+  {
+   "id": 22,
+   "firstName": "Jan",
+   "lastName": "Woźniak",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     5,
+     5,
+     4,
+     1,
+     4,
+     5,
+     4,
+     4,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     3,
+     4,
+     5,
+     3,
+     2,
+     5,
+     5,
+     5,
+     4,
+     3,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     5,
+     4,
+     4,
+     3,
+     3,
+     3,
+     5,
+     3,
+     3,
+     4,
+     5
+    ]
+   ],
+   "gapMode": "allowed",
+   "compactDays": false,
+   "qualifications": [
+    "wloski"
+   ],
+   "pensum": 18.0,
+   "employment": 0.444,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": true
+  },
+  {
+   "id": 23,
+   "firstName": "Jolanta",
+   "lastName": "Mazur",
+   "availability": [
+    [
+     2,
+     1,
+     2,
+     3,
+     2,
+     3,
+     4,
+     2,
+     3,
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     1,
+     1,
+     3,
+     4,
+     3,
+     3,
+     4,
+     5,
+     5,
+     5
+    ],
+    [
+     1,
+     1,
+     3,
+     5,
+     5,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    [
+     0,
+     0,
+     4,
+     5,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "zaw_hotelarstwa"
+   ],
+   "pensum": 18.0,
+   "employment": 0.444,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": true
+  },
+  {
+   "id": 24,
+   "firstName": "Piotr",
+   "lastName": "Pietrzak",
+   "availability": [
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     4,
+     5,
+     4,
+     5,
+     5,
+     4,
+     4,
+     5,
+     4,
+     4,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     5,
+     4,
+     4,
+     4,
+     3,
+     3,
+     3,
+     1,
+     1,
+     3,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     4,
+     4,
+     3,
+     4,
+     3,
+     3,
+     3,
+     2,
+     3,
+     1,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "default",
+   "compactDays": false,
+   "qualifications": [
+    "fizyka"
+   ],
+   "pensum": 18.0,
+   "employment": 0.167,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  },
+  {
+   "id": 25,
+   "firstName": "Iwona",
+   "lastName": "Witkowska",
+   "availability": [
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     3,
+     3,
+     4,
+     2,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     5,
+     4,
+     3,
+     4,
+     4,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     5,
+     5,
+     4,
+     4,
+     5,
+     3,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     2,
+     4,
+     4,
+     4,
+     3,
+     2,
+     3,
+     1,
+     2,
+     3,
+     1,
+     1
+    ]
+   ],
+   "gapMode": "avoid",
+   "compactDays": false,
+   "qualifications": [
+    "zaw_hotelarstwa"
+   ],
+   "pensum": 18.0,
+   "employment": 0.222,
+   "role": "teacher",
+   "academicTitle": null,
+   "annualPensum": null,
+   "secondSchool": false
+  }
+ ],
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Pracownia informatyczna 1",
+   "capacity": 24,
+   "type": "informatyczna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 2,
+   "name": "s. 101",
+   "capacity": 30,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 3,
+   "name": "s. 102",
+   "capacity": 30,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 4,
+   "name": "s. 103",
+   "capacity": 30,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 5,
+   "name": "s. 104",
+   "capacity": 30,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 6,
+   "name": "s. 105",
+   "capacity": 28,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 7,
+   "name": "s. 106",
+   "capacity": 32,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 8,
+   "name": "s. 107",
+   "capacity": 30,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 9,
+   "name": "s. 108",
+   "capacity": 34,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 10,
+   "name": "s. 109",
+   "capacity": 24,
+   "type": "ogolna",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 11,
+   "name": "pracownia_elektroniczna 1",
+   "capacity": 16,
+   "type": "pracownia_elektroniczna",
+   "building": "main",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 12,
+   "name": "pracownia_hotelarska 1",
+   "capacity": 16,
+   "type": "pracownia_hotelarska",
+   "building": "main",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 1
+  },
+  {
+   "id": 13,
+   "name": "pracownia_hotelarska 2",
+   "capacity": 16,
+   "type": "pracownia_hotelarska",
+   "building": "main",
+   "availability": null,
+   "maxGroups": 1
+  },
+  {
+   "id": 14,
+   "name": "Sala gimnastyczna 1",
+   "capacity": 52,
+   "type": "sala_gimnastyczna",
+   "building": "main",
+   "availability": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "maxGroups": 2
+  }
+ ],
+ "subjects": [
+  {
+   "id": 1,
+   "name": "Język włoski",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 2,
+   "name": "Wychowanie fizyczne",
+   "difficulty": 1,
+   "dailyLimit": 2
+  },
+  {
+   "id": 3,
+   "name": "Język polski",
+   "difficulty": 4,
+   "dailyLimit": 2
+  },
+  {
+   "id": 4,
+   "name": "Język angielski",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 5,
+   "name": "Historia",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 6,
+   "name": "Biznes i zarządzanie",
+   "difficulty": 2,
+   "dailyLimit": 1
+  },
+  {
+   "id": 7,
+   "name": "Geografia",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 8,
+   "name": "Biologia",
+   "difficulty": 4,
+   "dailyLimit": 2
+  },
+  {
+   "id": 9,
+   "name": "Chemia",
+   "difficulty": 4,
+   "dailyLimit": 2
+  },
+  {
+   "id": 10,
+   "name": "Fizyka",
+   "difficulty": 5,
+   "dailyLimit": 1
+  },
+  {
+   "id": 11,
+   "name": "Matematyka",
+   "difficulty": 5,
+   "dailyLimit": 2
+  },
+  {
+   "id": 12,
+   "name": "Informatyka",
+   "difficulty": 3,
+   "dailyLimit": 1
+  },
+  {
+   "id": 13,
+   "name": "Edukacja dla bezpieczeństwa",
+   "difficulty": 2,
+   "dailyLimit": 1
+  },
+  {
+   "id": 14,
+   "name": "Zajęcia z wychowawcą",
+   "difficulty": 1,
+   "dailyLimit": 1
+  },
+  {
+   "id": 15,
+   "name": "Religia/etyka",
+   "difficulty": 1,
+   "dailyLimit": 1
+  },
+  {
+   "id": 16,
+   "name": "Edukacja zdrowotna",
+   "difficulty": 1,
+   "dailyLimit": 1
+  },
+  {
+   "id": 17,
+   "name": "Informatyka (rozszerzenie)",
+   "difficulty": 3,
+   "dailyLimit": 1
+  },
+  {
+   "id": 18,
+   "name": "Podstawy hotelarstwa",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 19,
+   "name": "Organizacja pracy w hotelarstwie",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 20,
+   "name": "Pracownia obsługi gości",
+   "difficulty": 3,
+   "dailyLimit": 1
+  },
+  {
+   "id": 21,
+   "name": "Pracownia hotelarska",
+   "difficulty": 3,
+   "dailyLimit": 1
+  },
+  {
+   "id": 22,
+   "name": "Pracownia usług dodatkowych",
+   "difficulty": 3,
+   "dailyLimit": 1
+  },
+  {
+   "id": 23,
+   "name": "Podstawy elektroniki",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 24,
+   "name": "Układy cyfrowe",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 25,
+   "name": "Pracownia elektroniczna",
+   "difficulty": 3,
+   "dailyLimit": 1
+  },
+  {
+   "id": 26,
+   "name": "Pracownia montażu",
+   "difficulty": 3,
+   "dailyLimit": 1
+  },
+  {
+   "id": 27,
+   "name": "Pracownia pomiarowa",
+   "difficulty": 3,
+   "dailyLimit": 1
+  },
+  {
+   "id": 28,
+   "name": "Edukacja obywatelska",
+   "difficulty": 2,
+   "dailyLimit": 1
+  },
+  {
+   "id": 29,
+   "name": "Język obcy zawodowy",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 30,
+   "name": "Urządzenia elektroniczne",
+   "difficulty": 3,
+   "dailyLimit": 2
+  },
+  {
+   "id": 31,
+   "name": "Geografia (rozszerzenie)",
+   "difficulty": 3,
+   "dailyLimit": 2
+  }
+ ],
+ "courses": [
+  {
+   "id": 1,
+   "subjectId": 1,
+   "teacherId": 22,
+   "groupId": 7,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 2,
+   "subjectId": 1,
+   "teacherId": 13,
+   "groupId": 8,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 3,
+   "subjectId": 2,
+   "teacherId": 8,
+   "groupId": 9,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 4,
+   "subjectId": 2,
+   "teacherId": 7,
+   "groupId": 10,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 5,
+   "subjectId": 3,
+   "teacherId": 10,
+   "groupId": 1,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 6,
+   "subjectId": 4,
+   "teacherId": 9,
+   "groupId": 9,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 7,
+   "subjectId": 4,
+   "teacherId": 9,
+   "groupId": 10,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 8,
+   "subjectId": 5,
+   "teacherId": 15,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 9,
+   "subjectId": 6,
+   "teacherId": 16,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 10,
+   "subjectId": 7,
+   "teacherId": 16,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 11,
+   "subjectId": 8,
+   "teacherId": 17,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 12,
+   "subjectId": 9,
+   "teacherId": 18,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 13,
+   "subjectId": 10,
+   "teacherId": 24,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 14,
+   "subjectId": 11,
+   "teacherId": 19,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 15,
+   "subjectId": 12,
+   "teacherId": 12,
+   "groupId": 9,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 16,
+   "subjectId": 12,
+   "teacherId": 12,
+   "groupId": 10,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 17,
+   "subjectId": 13,
+   "teacherId": 17,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 18,
+   "subjectId": 14,
+   "teacherId": 9,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 19,
+   "subjectId": 15,
+   "teacherId": 14,
+   "groupId": 1,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 20,
+   "subjectId": 16,
+   "teacherId": 18,
+   "groupId": 1,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 21,
+   "subjectId": 17,
+   "teacherId": 12,
+   "groupId": 9,
+   "hoursPerWeek": 1,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 22,
+   "subjectId": 17,
+   "teacherId": 12,
+   "groupId": 10,
+   "hoursPerWeek": 1,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 23,
+   "subjectId": 18,
+   "teacherId": 2,
+   "groupId": 11,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 24,
+   "subjectId": 19,
+   "teacherId": 3,
+   "groupId": 11,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 25,
+   "subjectId": 20,
+   "teacherId": 1,
+   "groupId": 11,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 26,
+   "subjectId": 21,
+   "teacherId": 1,
+   "groupId": 11,
+   "hoursPerWeek": 4,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 27,
+   "subjectId": 22,
+   "teacherId": 23,
+   "groupId": 11,
+   "hoursPerWeek": 1,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 28,
+   "subjectId": 23,
+   "teacherId": 6,
+   "groupId": 12,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 29,
+   "subjectId": 24,
+   "teacherId": 4,
+   "groupId": 12,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 30,
+   "subjectId": 25,
+   "teacherId": 5,
+   "groupId": 12,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 31,
+   "subjectId": 26,
+   "teacherId": 4,
+   "groupId": 12,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 32,
+   "subjectId": 27,
+   "teacherId": 5,
+   "groupId": 12,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 33,
+   "subjectId": 25,
+   "teacherId": 5,
+   "groupId": 12,
+   "hoursPerWeek": 1,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 34,
+   "subjectId": 1,
+   "teacherId": 13,
+   "groupId": 13,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 35,
+   "subjectId": 1,
+   "teacherId": 22,
+   "groupId": 14,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 36,
+   "subjectId": 2,
+   "teacherId": 7,
+   "groupId": 15,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 37,
+   "subjectId": 2,
+   "teacherId": 7,
+   "groupId": 16,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 38,
+   "subjectId": 3,
+   "teacherId": 10,
+   "groupId": 2,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 39,
+   "subjectId": 4,
+   "teacherId": 9,
+   "groupId": 2,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 40,
+   "subjectId": 5,
+   "teacherId": 15,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 41,
+   "subjectId": 28,
+   "teacherId": 15,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 42,
+   "subjectId": 6,
+   "teacherId": 16,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 43,
+   "subjectId": 7,
+   "teacherId": 16,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 44,
+   "subjectId": 8,
+   "teacherId": 17,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 45,
+   "subjectId": 9,
+   "teacherId": 18,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 46,
+   "subjectId": 10,
+   "teacherId": 24,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 47,
+   "subjectId": 11,
+   "teacherId": 11,
+   "groupId": 2,
+   "hoursPerWeek": 4,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 48,
+   "subjectId": 12,
+   "teacherId": 12,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 49,
+   "subjectId": 14,
+   "teacherId": 6,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 50,
+   "subjectId": 15,
+   "teacherId": 14,
+   "groupId": 2,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 51,
+   "subjectId": 16,
+   "teacherId": 17,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 52,
+   "subjectId": 17,
+   "teacherId": 12,
+   "groupId": 2,
+   "hoursPerWeek": 1,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 53,
+   "subjectId": 19,
+   "teacherId": 1,
+   "groupId": 17,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 54,
+   "subjectId": 29,
+   "teacherId": 25,
+   "groupId": 17,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 55,
+   "subjectId": 18,
+   "teacherId": 1,
+   "groupId": 17,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 56,
+   "subjectId": 19,
+   "teacherId": 25,
+   "groupId": 17,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 57,
+   "subjectId": 21,
+   "teacherId": 1,
+   "groupId": 17,
+   "hoursPerWeek": 3,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 3,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 58,
+   "subjectId": 22,
+   "teacherId": 1,
+   "groupId": 17,
+   "hoursPerWeek": 3,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 3,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 59,
+   "subjectId": 24,
+   "teacherId": 6,
+   "groupId": 18,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 60,
+   "subjectId": 30,
+   "teacherId": 6,
+   "groupId": 18,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 61,
+   "subjectId": 23,
+   "teacherId": 6,
+   "groupId": 18,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 62,
+   "subjectId": 24,
+   "teacherId": 4,
+   "groupId": 18,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 63,
+   "subjectId": 30,
+   "teacherId": 4,
+   "groupId": 18,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 64,
+   "subjectId": 26,
+   "teacherId": 6,
+   "groupId": 18,
+   "hoursPerWeek": 6,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 3,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 65,
+   "subjectId": 1,
+   "teacherId": 13,
+   "groupId": 19,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 66,
+   "subjectId": 1,
+   "teacherId": 22,
+   "groupId": 20,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 67,
+   "subjectId": 2,
+   "teacherId": 7,
+   "groupId": 21,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 68,
+   "subjectId": 2,
+   "teacherId": 8,
+   "groupId": 22,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 69,
+   "subjectId": 3,
+   "teacherId": 10,
+   "groupId": 3,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 70,
+   "subjectId": 4,
+   "teacherId": 21,
+   "groupId": 23,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 71,
+   "subjectId": 4,
+   "teacherId": 9,
+   "groupId": 24,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 72,
+   "subjectId": 5,
+   "teacherId": 15,
+   "groupId": 3,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 73,
+   "subjectId": 28,
+   "teacherId": 15,
+   "groupId": 3,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 74,
+   "subjectId": 7,
+   "teacherId": 16,
+   "groupId": 3,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 75,
+   "subjectId": 8,
+   "teacherId": 17,
+   "groupId": 3,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 76,
+   "subjectId": 9,
+   "teacherId": 18,
+   "groupId": 3,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 77,
+   "subjectId": 10,
+   "teacherId": 11,
+   "groupId": 3,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 78,
+   "subjectId": 11,
+   "teacherId": 11,
+   "groupId": 3,
+   "hoursPerWeek": 4,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 79,
+   "subjectId": 14,
+   "teacherId": 4,
+   "groupId": 3,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 80,
+   "subjectId": 15,
+   "teacherId": 14,
+   "groupId": 3,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 81,
+   "subjectId": 16,
+   "teacherId": 17,
+   "groupId": 3,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 82,
+   "subjectId": 17,
+   "teacherId": 12,
+   "groupId": 23,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 83,
+   "subjectId": 17,
+   "teacherId": 12,
+   "groupId": 24,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 84,
+   "subjectId": 29,
+   "teacherId": 2,
+   "groupId": 25,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 85,
+   "subjectId": 18,
+   "teacherId": 23,
+   "groupId": 25,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 86,
+   "subjectId": 19,
+   "teacherId": 2,
+   "groupId": 25,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 87,
+   "subjectId": 29,
+   "teacherId": 25,
+   "groupId": 25,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 88,
+   "subjectId": 22,
+   "teacherId": 3,
+   "groupId": 25,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 89,
+   "subjectId": 20,
+   "teacherId": 1,
+   "groupId": 25,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 90,
+   "subjectId": 21,
+   "teacherId": 23,
+   "groupId": 25,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 91,
+   "subjectId": 22,
+   "teacherId": 23,
+   "groupId": 25,
+   "hoursPerWeek": 1,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 92,
+   "subjectId": 30,
+   "teacherId": 5,
+   "groupId": 26,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 93,
+   "subjectId": 23,
+   "teacherId": 6,
+   "groupId": 26,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 94,
+   "subjectId": 24,
+   "teacherId": 6,
+   "groupId": 26,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 95,
+   "subjectId": 27,
+   "teacherId": 4,
+   "groupId": 26,
+   "hoursPerWeek": 3,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 3,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 96,
+   "subjectId": 25,
+   "teacherId": 4,
+   "groupId": 26,
+   "hoursPerWeek": 3,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 3,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 97,
+   "subjectId": 26,
+   "teacherId": 5,
+   "groupId": 26,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 98,
+   "subjectId": 1,
+   "teacherId": 13,
+   "groupId": 27,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 99,
+   "subjectId": 1,
+   "teacherId": 22,
+   "groupId": 28,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 100,
+   "subjectId": 2,
+   "teacherId": 7,
+   "groupId": 29,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 101,
+   "subjectId": 2,
+   "teacherId": 7,
+   "groupId": 30,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 102,
+   "subjectId": 3,
+   "teacherId": 10,
+   "groupId": 4,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 103,
+   "subjectId": 4,
+   "teacherId": 9,
+   "groupId": 31,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 104,
+   "subjectId": 4,
+   "teacherId": 9,
+   "groupId": 32,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 105,
+   "subjectId": 5,
+   "teacherId": 15,
+   "groupId": 4,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 106,
+   "subjectId": 28,
+   "teacherId": 15,
+   "groupId": 4,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 107,
+   "subjectId": 7,
+   "teacherId": 16,
+   "groupId": 4,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 108,
+   "subjectId": 8,
+   "teacherId": 17,
+   "groupId": 4,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 109,
+   "subjectId": 9,
+   "teacherId": 18,
+   "groupId": 4,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 110,
+   "subjectId": 10,
+   "teacherId": 24,
+   "groupId": 4,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 111,
+   "subjectId": 11,
+   "teacherId": 19,
+   "groupId": 4,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 112,
+   "subjectId": 14,
+   "teacherId": 3,
+   "groupId": 4,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 113,
+   "subjectId": 15,
+   "teacherId": 14,
+   "groupId": 4,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 114,
+   "subjectId": 17,
+   "teacherId": 12,
+   "groupId": 31,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 115,
+   "subjectId": 17,
+   "teacherId": 12,
+   "groupId": 32,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 116,
+   "subjectId": 18,
+   "teacherId": 3,
+   "groupId": 33,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 117,
+   "subjectId": 19,
+   "teacherId": 2,
+   "groupId": 33,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 118,
+   "subjectId": 29,
+   "teacherId": 25,
+   "groupId": 33,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 119,
+   "subjectId": 20,
+   "teacherId": 3,
+   "groupId": 33,
+   "hoursPerWeek": 3,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 3,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 120,
+   "subjectId": 21,
+   "teacherId": 3,
+   "groupId": 33,
+   "hoursPerWeek": 4,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 121,
+   "subjectId": 22,
+   "teacherId": 3,
+   "groupId": 33,
+   "hoursPerWeek": 1,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 122,
+   "subjectId": 23,
+   "teacherId": 5,
+   "groupId": 34,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 123,
+   "subjectId": 24,
+   "teacherId": 5,
+   "groupId": 34,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 124,
+   "subjectId": 30,
+   "teacherId": 4,
+   "groupId": 34,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 125,
+   "subjectId": 23,
+   "teacherId": 4,
+   "groupId": 34,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 126,
+   "subjectId": 25,
+   "teacherId": 5,
+   "groupId": 34,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 127,
+   "subjectId": 26,
+   "teacherId": 4,
+   "groupId": 34,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 128,
+   "subjectId": 27,
+   "teacherId": 6,
+   "groupId": 34,
+   "hoursPerWeek": 3,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 3,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 129,
+   "subjectId": 2,
+   "teacherId": 8,
+   "groupId": 35,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 130,
+   "subjectId": 2,
+   "teacherId": 20,
+   "groupId": 36,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 131,
+   "subjectId": 2,
+   "teacherId": 8,
+   "groupId": 37,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 132,
+   "subjectId": 2,
+   "teacherId": 8,
+   "groupId": 38,
+   "hoursPerWeek": 3,
+   "kind": "wf",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "sala_gimnastyczna",
+   "syncId": null
+  },
+  {
+   "id": 133,
+   "subjectId": 3,
+   "teacherId": 10,
+   "groupId": 5,
+   "hoursPerWeek": 4,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 134,
+   "subjectId": 4,
+   "teacherId": 9,
+   "groupId": 5,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 135,
+   "subjectId": 5,
+   "teacherId": 15,
+   "groupId": 5,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 136,
+   "subjectId": 11,
+   "teacherId": 19,
+   "groupId": 5,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 137,
+   "subjectId": 14,
+   "teacherId": 10,
+   "groupId": 5,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 138,
+   "subjectId": 15,
+   "teacherId": 14,
+   "groupId": 5,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 139,
+   "subjectId": 17,
+   "teacherId": 12,
+   "groupId": 5,
+   "hoursPerWeek": 2,
+   "kind": "laboratorium",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "informatyczna",
+   "syncId": null
+  },
+  {
+   "id": 140,
+   "subjectId": 19,
+   "teacherId": 2,
+   "groupId": 39,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 141,
+   "subjectId": 29,
+   "teacherId": 3,
+   "groupId": 39,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 142,
+   "subjectId": 21,
+   "teacherId": 2,
+   "groupId": 39,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 143,
+   "subjectId": 22,
+   "teacherId": 23,
+   "groupId": 39,
+   "hoursPerWeek": 2,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 144,
+   "subjectId": 24,
+   "teacherId": 6,
+   "groupId": 40,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 145,
+   "subjectId": 30,
+   "teacherId": 4,
+   "groupId": 40,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 146,
+   "subjectId": 26,
+   "teacherId": 5,
+   "groupId": 40,
+   "hoursPerWeek": 3,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 3,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 147,
+   "subjectId": 27,
+   "teacherId": 6,
+   "groupId": 40,
+   "hoursPerWeek": 1,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "pracownia_elektroniczna",
+   "syncId": null
+  },
+  {
+   "id": 148,
+   "subjectId": 3,
+   "teacherId": 10,
+   "groupId": 6,
+   "hoursPerWeek": 4,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 149,
+   "subjectId": 4,
+   "teacherId": 21,
+   "groupId": 41,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 150,
+   "subjectId": 4,
+   "teacherId": 21,
+   "groupId": 42,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 151,
+   "subjectId": 5,
+   "teacherId": 15,
+   "groupId": 6,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 152,
+   "subjectId": 11,
+   "teacherId": 11,
+   "groupId": 6,
+   "hoursPerWeek": 3,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 153,
+   "subjectId": 14,
+   "teacherId": 8,
+   "groupId": 6,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 154,
+   "subjectId": 15,
+   "teacherId": 14,
+   "groupId": 6,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 155,
+   "subjectId": 31,
+   "teacherId": 16,
+   "groupId": 6,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 156,
+   "subjectId": 19,
+   "teacherId": 1,
+   "groupId": 6,
+   "hoursPerWeek": 2,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 157,
+   "subjectId": 29,
+   "teacherId": 23,
+   "groupId": 6,
+   "hoursPerWeek": 1,
+   "kind": "lekcja",
+   "blockLength": 1,
+   "week": "every",
+   "roomType": "ogolna",
+   "syncId": null
+  },
+  {
+   "id": 158,
+   "subjectId": 21,
+   "teacherId": 3,
+   "groupId": 43,
+   "hoursPerWeek": 4,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  },
+  {
+   "id": 159,
+   "subjectId": 21,
+   "teacherId": 3,
+   "groupId": 44,
+   "hoursPerWeek": 4,
+   "kind": "zajecia_praktyczne",
+   "blockLength": 2,
+   "week": "every",
+   "roomType": "pracownia_hotelarska",
+   "syncId": null
+  }
+ ],
+ "units": [
+  {
+   "id": 1,
+   "name": "1A",
+   "students": 29,
+   "level": 1,
+   "program": null,
+   "girls": 18,
+   "divisions": [
+    {
+     "name": "gr",
+     "sizes": [
+      15,
+      14
+     ]
+    },
+    {
+     "name": "zawod",
+     "sizes": [
+      15,
+      14
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    15,
+    29
+   ]
+  },
+  {
+   "id": 2,
+   "name": "2A",
+   "students": 24,
+   "level": 2,
+   "program": null,
+   "girls": 14,
+   "divisions": [
+    {
+     "name": "plec",
+     "sizes": [
+      14,
+      10
+     ]
+    },
+    {
+     "name": "zawod",
+     "sizes": [
+      12,
+      12
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    12,
+    14,
+    24
+   ]
+  },
+  {
+   "id": 3,
+   "name": "3A",
+   "students": 28,
+   "level": 3,
+   "program": null,
+   "girls": 13,
+   "divisions": [
+    {
+     "name": "plec",
+     "sizes": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "gr",
+     "sizes": [
+      14,
+      14
+     ]
+    },
+    {
+     "name": "zawod",
+     "sizes": [
+      14,
+      14
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    13,
+    14,
+    28
+   ]
+  },
+  {
+   "id": 4,
+   "name": "4A",
+   "students": 30,
+   "level": 4,
+   "program": null,
+   "girls": 15,
+   "divisions": [
+    {
+     "name": "plec",
+     "sizes": [
+      15,
+      15
+     ]
+    },
+    {
+     "name": "gr",
+     "sizes": [
+      15,
+      15
+     ]
+    },
+    {
+     "name": "zawod",
+     "sizes": [
+      15,
+      15
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    15,
+    30
+   ]
+  },
+  {
+   "id": 5,
+   "name": "5A",
+   "students": 22,
+   "level": 5,
+   "program": null,
+   "girls": 13,
+   "divisions": [
+    {
+     "name": "plec",
+     "sizes": [
+      13,
+      9
+     ]
+    },
+    {
+     "name": "zawod",
+     "sizes": [
+      11,
+      11
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    11,
+    13,
+    22
+   ]
+  },
+  {
+   "id": 6,
+   "name": "5B",
+   "students": 30,
+   "level": 5,
+   "program": null,
+   "girls": 10,
+   "divisions": [
+    {
+     "name": "plec",
+     "sizes": [
+      10,
+      20
+     ]
+    },
+    {
+     "name": "gr",
+     "sizes": [
+      15,
+      15
+     ]
+    },
+    {
+     "name": "prakt",
+     "sizes": [
+      15,
+      15
+     ]
+    }
+   ],
+   "atomBoundaries": [
+    0,
+    10,
+    15,
+    30
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "name": "1A",
+   "size": 29,
+   "kind": "whole",
+   "division": "1A/caly",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    0,
+    29
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 3
+   }
+  },
+  {
+   "id": 2,
+   "name": "2A",
+   "size": 24,
+   "kind": "whole",
+   "division": "2A/caly",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    0,
+    24
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 7
+   }
+  },
+  {
+   "id": 3,
+   "name": "3A",
+   "size": 28,
+   "kind": "whole",
+   "division": "3A/caly",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    0,
+    28
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 7
+   }
+  },
+  {
+   "id": 4,
+   "name": "4A",
+   "size": 30,
+   "kind": "whole",
+   "division": "4A/caly",
+   "unitIds": [
+    4
+   ],
+   "range": [
+    0,
+    30
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "4": 3
+   }
+  },
+  {
+   "id": 5,
+   "name": "5A",
+   "size": 22,
+   "kind": "whole",
+   "division": "5A/caly",
+   "unitIds": [
+    5
+   ],
+   "range": [
+    0,
+    22
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "5": 7
+   }
+  },
+  {
+   "id": 6,
+   "name": "5B",
+   "size": 30,
+   "kind": "whole",
+   "division": "5B/caly",
+   "unitIds": [
+    6
+   ],
+   "range": [
+    0,
+    30
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "6": 7
+   }
+  },
+  {
+   "id": 7,
+   "name": "1A wloski gr1",
+   "size": 15,
+   "kind": "language",
+   "division": "1A/j_obcy2",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    1
+   ],
+   "languageComposition": {
+    "1": 15
+   },
+   "languageDivision": "1A/j_obcy2",
+   "synchronized": false,
+   "mask": {
+    "1": 3
+   }
+  },
+  {
+   "id": 8,
+   "name": "1A wloski gr2",
+   "size": 14,
+   "kind": "language",
+   "division": "1A/j_obcy2",
+   "unitIds": [
+    1
+   ],
+   "range": null,
+   "components": [
+    1
+   ],
+   "languageComposition": {
+    "1": 14
+   },
+   "languageDivision": "1A/j_obcy2",
+   "synchronized": false,
+   "mask": {
+    "1": 3
+   }
+  },
+  {
+   "id": 9,
+   "name": "1A gr1",
+   "size": 15,
+   "kind": "independent",
+   "division": "1A/gr",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    0,
+    15
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 1
+   }
+  },
+  {
+   "id": 10,
+   "name": "1A gr2",
+   "size": 14,
+   "kind": "independent",
+   "division": "1A/gr",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    15,
+    29
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 2
+   }
+  },
+  {
+   "id": 11,
+   "name": "1A zaw1",
+   "size": 15,
+   "kind": "independent",
+   "division": "1A/zawod",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    0,
+    15
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 1
+   }
+  },
+  {
+   "id": 12,
+   "name": "1A zaw2",
+   "size": 14,
+   "kind": "independent",
+   "division": "1A/zawod",
+   "unitIds": [
+    1
+   ],
+   "range": [
+    15,
+    29
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "1": 2
+   }
+  },
+  {
+   "id": 13,
+   "name": "2A wloski gr1",
+   "size": 12,
+   "kind": "language",
+   "division": "2A/j_obcy2",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    2
+   ],
+   "languageComposition": {
+    "2": 12
+   },
+   "languageDivision": "2A/j_obcy2",
+   "synchronized": false,
+   "mask": {
+    "2": 7
+   }
+  },
+  {
+   "id": 14,
+   "name": "2A wloski gr2",
+   "size": 12,
+   "kind": "language",
+   "division": "2A/j_obcy2",
+   "unitIds": [
+    2
+   ],
+   "range": null,
+   "components": [
+    2
+   ],
+   "languageComposition": {
+    "2": 12
+   },
+   "languageDivision": "2A/j_obcy2",
+   "synchronized": false,
+   "mask": {
+    "2": 7
+   }
+  },
+  {
+   "id": 15,
+   "name": "2A wf-1",
+   "size": 14,
+   "kind": "independent",
+   "division": "2A/plec",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    0,
+    14
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 3
+   }
+  },
+  {
+   "id": 16,
+   "name": "2A wf-2",
+   "size": 10,
+   "kind": "independent",
+   "division": "2A/plec",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    14,
+    24
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 4
+   }
+  },
+  {
+   "id": 17,
+   "name": "2A zaw1",
+   "size": 12,
+   "kind": "independent",
+   "division": "2A/zawod",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    0,
+    12
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 1
+   }
+  },
+  {
+   "id": 18,
+   "name": "2A zaw2",
+   "size": 12,
+   "kind": "independent",
+   "division": "2A/zawod",
+   "unitIds": [
+    2
+   ],
+   "range": [
+    12,
+    24
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "2": 6
+   }
+  },
+  {
+   "id": 19,
+   "name": "3A wloski gr1",
+   "size": 14,
+   "kind": "language",
+   "division": "3A/j_obcy2",
+   "unitIds": [
+    3
+   ],
+   "range": null,
+   "components": [
+    3
+   ],
+   "languageComposition": {
+    "3": 14
+   },
+   "languageDivision": "3A/j_obcy2",
+   "synchronized": false,
+   "mask": {
+    "3": 7
+   }
+  },
+  {
+   "id": 20,
+   "name": "3A wloski gr2",
+   "size": 14,
+   "kind": "language",
+   "division": "3A/j_obcy2",
+   "unitIds": [
+    3
+   ],
+   "range": null,
+   "components": [
+    3
+   ],
+   "languageComposition": {
+    "3": 14
+   },
+   "languageDivision": "3A/j_obcy2",
+   "synchronized": false,
+   "mask": {
+    "3": 7
+   }
+  },
+  {
+   "id": 21,
+   "name": "3A wf-1",
+   "size": 13,
+   "kind": "independent",
+   "division": "3A/plec",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    0,
+    13
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 1
+   }
+  },
+  {
+   "id": 22,
+   "name": "3A wf-2",
+   "size": 15,
+   "kind": "independent",
+   "division": "3A/plec",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    13,
+    28
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 6
+   }
+  },
+  {
+   "id": 23,
+   "name": "3A gr1",
+   "size": 14,
+   "kind": "independent",
+   "division": "3A/gr",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    0,
+    14
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 3
+   }
+  },
+  {
+   "id": 24,
+   "name": "3A gr2",
+   "size": 14,
+   "kind": "independent",
+   "division": "3A/gr",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    14,
+    28
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 4
+   }
+  },
+  {
+   "id": 25,
+   "name": "3A zaw1",
+   "size": 14,
+   "kind": "independent",
+   "division": "3A/zawod",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    0,
+    14
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 3
+   }
+  },
+  {
+   "id": 26,
+   "name": "3A zaw2",
+   "size": 14,
+   "kind": "independent",
+   "division": "3A/zawod",
+   "unitIds": [
+    3
+   ],
+   "range": [
+    14,
+    28
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "3": 4
+   }
+  },
+  {
+   "id": 27,
+   "name": "4A wloski gr1",
+   "size": 15,
+   "kind": "language",
+   "division": "4A/j_obcy2",
+   "unitIds": [
+    4
+   ],
+   "range": null,
+   "components": [
+    4
+   ],
+   "languageComposition": {
+    "4": 15
+   },
+   "languageDivision": "4A/j_obcy2",
+   "synchronized": false,
+   "mask": {
+    "4": 3
+   }
+  },
+  {
+   "id": 28,
+   "name": "4A wloski gr2",
+   "size": 15,
+   "kind": "language",
+   "division": "4A/j_obcy2",
+   "unitIds": [
+    4
+   ],
+   "range": null,
+   "components": [
+    4
+   ],
+   "languageComposition": {
+    "4": 15
+   },
+   "languageDivision": "4A/j_obcy2",
+   "synchronized": false,
+   "mask": {
+    "4": 3
+   }
+  },
+  {
+   "id": 29,
+   "name": "4A wf-1",
+   "size": 15,
+   "kind": "independent",
+   "division": "4A/plec",
+   "unitIds": [
+    4
+   ],
+   "range": [
+    0,
+    15
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "4": 1
+   }
+  },
+  {
+   "id": 30,
+   "name": "4A wf-2",
+   "size": 15,
+   "kind": "independent",
+   "division": "4A/plec",
+   "unitIds": [
+    4
+   ],
+   "range": [
+    15,
+    30
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "4": 2
+   }
+  },
+  {
+   "id": 31,
+   "name": "4A gr1",
+   "size": 15,
+   "kind": "independent",
+   "division": "4A/gr",
+   "unitIds": [
+    4
+   ],
+   "range": [
+    0,
+    15
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "4": 1
+   }
+  },
+  {
+   "id": 32,
+   "name": "4A gr2",
+   "size": 15,
+   "kind": "independent",
+   "division": "4A/gr",
+   "unitIds": [
+    4
+   ],
+   "range": [
+    15,
+    30
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "4": 2
+   }
+  },
+  {
+   "id": 33,
+   "name": "4A zaw1",
+   "size": 15,
+   "kind": "independent",
+   "division": "4A/zawod",
+   "unitIds": [
+    4
+   ],
+   "range": [
+    0,
+    15
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "4": 1
+   }
+  },
+  {
+   "id": 34,
+   "name": "4A zaw2",
+   "size": 15,
+   "kind": "independent",
+   "division": "4A/zawod",
+   "unitIds": [
+    4
+   ],
+   "range": [
+    15,
+    30
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "4": 2
+   }
+  },
+  {
+   "id": 35,
+   "name": "5A wf-1",
+   "size": 13,
+   "kind": "independent",
+   "division": "5A/plec",
+   "unitIds": [
+    5
+   ],
+   "range": [
+    0,
+    13
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "5": 3
+   }
+  },
+  {
+   "id": 36,
+   "name": "5A wf-2",
+   "size": 9,
+   "kind": "independent",
+   "division": "5A/plec",
+   "unitIds": [
+    5
+   ],
+   "range": [
+    13,
+    22
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "5": 4
+   }
+  },
+  {
+   "id": 37,
+   "name": "5B wf-1",
+   "size": 10,
+   "kind": "independent",
+   "division": "5B/plec",
+   "unitIds": [
+    6
+   ],
+   "range": [
+    0,
+    10
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "6": 1
+   }
+  },
+  {
+   "id": 38,
+   "name": "5B wf-2",
+   "size": 20,
+   "kind": "independent",
+   "division": "5B/plec",
+   "unitIds": [
+    6
+   ],
+   "range": [
+    10,
+    30
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "6": 6
+   }
+  },
+  {
+   "id": 39,
+   "name": "5A zaw1",
+   "size": 11,
+   "kind": "independent",
+   "division": "5A/zawod",
+   "unitIds": [
+    5
+   ],
+   "range": [
+    0,
+    11
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "5": 1
+   }
+  },
+  {
+   "id": 40,
+   "name": "5A zaw2",
+   "size": 11,
+   "kind": "independent",
+   "division": "5A/zawod",
+   "unitIds": [
+    5
+   ],
+   "range": [
+    11,
+    22
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "5": 6
+   }
+  },
+  {
+   "id": 41,
+   "name": "5B gr1",
+   "size": 15,
+   "kind": "independent",
+   "division": "5B/gr",
+   "unitIds": [
+    6
+   ],
+   "range": [
+    0,
+    15
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "6": 3
+   }
+  },
+  {
+   "id": 42,
+   "name": "5B gr2",
+   "size": 15,
+   "kind": "independent",
+   "division": "5B/gr",
+   "unitIds": [
+    6
+   ],
+   "range": [
+    15,
+    30
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "6": 4
+   }
+  },
+  {
+   "id": 43,
+   "name": "5B pr1",
+   "size": 15,
+   "kind": "independent",
+   "division": "5B/prakt",
+   "unitIds": [
+    6
+   ],
+   "range": [
+    0,
+    15
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "6": 3
+   }
+  },
+  {
+   "id": 44,
+   "name": "5B pr2",
+   "size": 15,
+   "kind": "independent",
+   "division": "5B/prakt",
+   "unitIds": [
+    6
+   ],
+   "range": [
+    15,
+    30
+   ],
+   "components": [],
+   "languageComposition": {},
+   "languageDivision": null,
+   "synchronized": false,
+   "mask": {
+    "6": 4
+   }
+  }
+ ],
+ "staff": [
+  {
+   "role": "pedagog",
+   "firstName": "Aleksandra",
+   "lastName": "Dąbrowska",
+   "pensum": 22.0,
+   "employment": 0.5
+  },
+  {
+   "role": "psycholog",
+   "firstName": "Agnieszka",
+   "lastName": "Jakubowska",
+   "pensum": 22.0,
+   "employment": 0.5
+  },
+  {
+   "role": "pedagog_specjalny",
+   "firstName": "Natalia",
+   "lastName": "Kubiak",
+   "pensum": 22.0,
+   "employment": 0.5
+  },
+  {
+   "role": "bibliotekarz",
+   "firstName": "Łukasz",
+   "lastName": "Borkowski",
+   "pensum": 30.0,
+   "employment": 0.5
+  }
+ ],
+ "meta": {
+  "generator": "szkolny-kreator",
+  "typ": "technikum",
+  "trudnosc": 0.5,
+  "pokretla": {
+   "trudnosc": 0.5,
+   "zapas_sal": 1.1,
+   "zera_dostepnosci": 0.3,
+   "zgodnosc_preferencji": 0.625,
+   "udzial_druga_szkola": 0.11,
+   "szum_kadry": 0.1,
+   "p_nadgodziny": 0.25,
+   "p_niepelny": 0.11499999999999999,
+   "p_tydzien_ab": 0.22500000000000003,
+   "blokady_sal": 0.06,
+   "zapas_sal_specjalnych": 1.35
+  },
+  "jednostek": 6,
+  "uczniow": 163,
+  "nauczycieli": 25,
+  "sal": 14,
+  "kursow": 159,
+  "dodaneSale": [],
+  "ukladanie": {
+   "iteracje": 273,
+   "ewikcje": 0,
+   "elementy": 273
+  },
+  "profile": {},
+  "drugieJezyki": [
+   "wloski"
+  ],
+  "klasySportowe": [],
+  "zawody": {
+   "A": [
+    "hotelarstwa",
+    "elektronik"
+   ],
+   "B": [
+    "hotelarstwa"
+   ]
+  },
+  "seed": 5,
+  "proba": 1,
+  "nazwa": "przyklad_technikum_0000_s5"
+ }
+}

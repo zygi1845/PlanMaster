@@ -114,19 +114,19 @@
             
             <Border Grid.Column="0" Style="{StaticResource DayHeaderStyle}"/>
             <Border Grid.Column="1" Style="{StaticResource DayHeaderStyle}">
-                <TextBlock Text="Poniedziałek" Style="{StaticResource DayHeaderTextStyle}"/>
+                <TextBlock x:Name="DayHeader0" Text="Poniedziałek" Style="{StaticResource DayHeaderTextStyle}"/>
             </Border>
             <Border Grid.Column="2" Style="{StaticResource DayHeaderStyle}">
-                <TextBlock Text="Wtorek" Style="{StaticResource DayHeaderTextStyle}"/>
+                <TextBlock x:Name="DayHeader1" Text="Wtorek" Style="{StaticResource DayHeaderTextStyle}"/>
             </Border>
             <Border Grid.Column="3" Style="{StaticResource DayHeaderStyle}">
-                <TextBlock Text="Środa" Style="{StaticResource DayHeaderTextStyle}"/>
+                <TextBlock x:Name="DayHeader2" Text="Środa" Style="{StaticResource DayHeaderTextStyle}"/>
             </Border>
             <Border Grid.Column="4" Style="{StaticResource DayHeaderStyle}">
-                <TextBlock Text="Czwartek" Style="{StaticResource DayHeaderTextStyle}"/>
+                <TextBlock x:Name="DayHeader3" Text="Czwartek" Style="{StaticResource DayHeaderTextStyle}"/>
             </Border>
             <Border Grid.Column="5" Style="{StaticResource DayHeaderStyle}">
-                <TextBlock Text="Piątek" Style="{StaticResource DayHeaderTextStyle}"/>
+                <TextBlock x:Name="DayHeader4" Text="Piątek" Style="{StaticResource DayHeaderTextStyle}"/>
             </Border>
         </Grid>
 
