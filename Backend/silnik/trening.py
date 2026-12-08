@@ -36,9 +36,9 @@ from .profile import PROFILE, WAGA_TWARDA, pobierz_profil
 
 DOMYSLNE = {
     "siec": {"warstwy": [64, 64], "aktywacja": "relu", "dropout": 0.0, "kontekst": True, "prior": 8.0},
-    "trening": {"sieci": "obie", "epoki": 40, "epizody": 8, "lr": 0.001, "gamma": 1.0,
+    "trening": {"sieci": "obie", "epoki": 30, "epizody": 8, "lr": 0.001, "gamma": 1.0,
                 "entropia": 0.01, "temperatura": 1.0, "kroki_nn_b": 200, "kandydatow": 24,
-                "urzadzenie": "auto", "seed": 0, "limit_minut": 30, "kontynuuj": False},
+                "urzadzenie": "auto", "seed": 0, "limit_minut": 60, "kontynuuj": False},
     "dane": {"zrodlo": "generator", "typy": ["lo"], "liczba_instancji": 24, "walidacja": 4,
              "trudnosc_od": 0.2, "trudnosc_do": 0.7, "oddzialy_od": 4, "oddzialy_do": 12,
              "kierunki": 1, "folder": ""},

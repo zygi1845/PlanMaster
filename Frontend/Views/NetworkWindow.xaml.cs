@@ -38,7 +38,7 @@ namespace Frontend.Views
             new("siec", "prior", "Start od heurystyki", "8", "Początkowa waga heurystyki zachłannej; 0 = sieć startuje od zera (uczy się dłużej)", Rodzaj.Liczba),
 
             new("trening", "sieci", "Trenowane sieci", "obie", "", Rodzaj.Wybor, new[] { "obie", "nn_a", "nn_b" }, new[] { "NN-A i NN-B", "tylko NN-A", "tylko NN-B" }),
-            new("trening", "epoki", "Epoki", "40", "Po każdej epoce: aktualizacja sieci, walidacja, zapis najlepszego modelu", Rodzaj.Liczba),
+            new("trening", "epoki", "Epoki", "30", "Po każdej epoce: aktualizacja sieci, walidacja, zapis najlepszego modelu", Rodzaj.Liczba),
             new("trening", "epizody", "Epizody na epokę", "8", "Ile planów (NN-A) / serii poprawek (NN-B) na jedną aktualizację", Rodzaj.Liczba),
             new("trening", "lr", "Współczynnik uczenia", "0,001", "Adam", Rodzaj.Liczba),
             new("trening", "gamma", "Dyskonto (gamma)", "1", "1 = cała przyszła kara się liczy (suma nagród = funkcja oceny)", Rodzaj.Liczba),
@@ -48,7 +48,7 @@ namespace Frontend.Views
             new("trening", "kandydatow", "Kandydatów na miejsce", "24", "Ile terminów ocenia sieć przy jednym wyborze", Rodzaj.Liczba),
             new("trening", "urzadzenie", "Urządzenie", "auto", "", Rodzaj.Wybor, new[] { "auto", "cpu", "cuda" }, new[] { "automatycznie", "procesor (CPU)", "karta graficzna (CUDA)" }),
             new("trening", "seed", "Ziarno losowania", "0", "Ta sama liczba = powtarzalny trening", Rodzaj.Liczba),
-            new("trening", "limit_minut", "Limit czasu [min]", "30", "Trening kończy się po epokach albo po tym czasie", Rodzaj.Liczba),
+            new("trening", "limit_minut", "Limit czasu [min]", "60", "Trening kończy się po epokach albo po tym czasie (jedna epoka z ustawieniami domyślnymi to ok. 1 min)", Rodzaj.Liczba),
             new("trening", "kontynuuj", "Kontynuuj poprzedni trening", "false", "Startuj od ostatnich wag (ta sama architektura)", Rodzaj.Tak),
 
             new("dane", "liczba_instancji", "Instancje treningowe", "24", "Ile szkół wygenerować do treningu", Rodzaj.Liczba),
