@@ -161,7 +161,7 @@ def eksportuj(sciezka: str, katalog: str, typ: str | None = None, kopia: bool = 
     if rozbite:
         ostrz.append(f"{len(rozbite)} grup obejmujących kilka oddziałów (np. {sorted(rozbite)[0]}) "
                      f"rozbito na oddziały – w oknach nie da się łączyć oddziałów w jedną grupę. "
-                     f"Dokładnie taki plan jak w pliku ułożysz przyciskiem „Importuj plik...”.")
+                     f"Dokładnie taki plan jak w pliku ułożysz przyciskiem „Układaj prosto z pliku...”.")
     subjects = list(wpisy.values())
 
     # nauczyciele: jeden wpis na (nauczyciel, przedmiot) w kolejności grup (silnik przydziela je po kolei)

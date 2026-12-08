@@ -15,7 +15,7 @@ namespace Frontend.Views
         protected readonly Grid Siatka = new() { Margin = new Thickness(14) };
         private int _wiersz;
 
-        protected FormularzWindow(string tytul, double szerokosc = 560)
+        protected FormularzWindow(string tytul, double szerokosc = 700)
         {
             Title = tytul;
             Width = szerokosc;
@@ -51,7 +51,7 @@ namespace Frontend.Views
             Siatka.Children.Add(pole);
             if (!string.IsNullOrEmpty(podpowiedz))
             {
-                var p = new TextBlock { Text = podpowiedz, Foreground = new SolidColorBrush(Color.FromRgb(0x1B, 0x4F, 0x72)), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
+                var p = new TextBlock { Text = podpowiedz, Foreground = new SolidColorBrush(Color.FromRgb(0x1B, 0x4F, 0x72)), TextWrapping = TextWrapping.Wrap, FontSize = 11.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 4, 0, 4) };
                 Grid.SetRow(p, _wiersz);
                 Grid.SetColumn(p, 2);
                 Siatka.Children.Add(p);
@@ -146,7 +146,7 @@ namespace Frontend.Views
             ("projekt", "projekt (P)"),
         };
 
-        public SubjectDetailsWindow(SubjectModel s) : base($"Szczegóły przedmiotu: {s.Name} ({string.Join(", ", s.ClassTypes ?? new List<string>())})", 600)
+        public SubjectDetailsWindow(SubjectModel s) : base($"Szczegóły przedmiotu: {s.Name} ({string.Join(", ", s.ClassTypes ?? new List<string>())})", 720)
         {
             var rodzaj = Dodaj("Rodzaj zajęć:", Lista(Rodzaje, s.Kind), "Na uczelni: W/C/L/P");
             var blok = Dodaj("Długość bloku [h]:", Pole(s.BlockLength.ToString()), "1 = pojedyncze lekcje, 2 = 2×45 min, 3 = zajęcia praktyczne w technikum");
