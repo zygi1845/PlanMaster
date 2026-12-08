@@ -1,8 +1,8 @@
-<Window x:Class="Frontend.Views.AvailabilityWindow"
+﻿<Window x:Class="Frontend.Views.AvailabilityWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Dostępność i preferencje" Height="560" Width="820"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner" Background="#D6EAF8">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -12,24 +12,26 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock x:Name="Tytul" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
+        <TextBlock x:Name="Tytul" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,8"/>
 
         <!-- pędzel 0–5 -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,6">
             <TextBlock Text="Pędzel:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,8,0"/>
             <StackPanel x:Name="Pedzle" Orientation="Horizontal"/>
-            <Button Content="Wypełnij wszystko" Margin="16,0,0,0" Padding="8,2" Click="WypelnijWszystko_Click"/>
+            <Button Content="Wypełnij wszystko" Margin="16,0,0,0" Style="{StaticResource PmButton}" Click="WypelnijWszystko_Click"/>
         </StackPanel>
         <TextBlock Grid.Row="2" TextWrapping="Wrap" Foreground="#2C3E50" Margin="0,0,0,6"
                    Text="Kliknij albo przeciągnij po komórkach. 0 = niedostępny (ograniczenie twarde), 1–4 = może, ale im mniej, tym bardziej niechętnie (kara w ocenie planu), 5 = chętnie."/>
 
-        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
-            <Grid x:Name="AvailabilityGrid"/>
-        </ScrollViewer>
+        <Border Grid.Row="3" Style="{StaticResource PmPanel}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <Grid x:Name="AvailabilityGrid" Background="White"/>
+            </ScrollViewer>
+        </Border>
 
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-            <Button Content="Zapisz" Width="100" Height="30" Margin="0,0,10,0" Click="Save_Click"/>
-            <Button Content="Anuluj" Width="100" Height="30" IsCancel="True"/>
+            <Button Content="Zapisz" Width="110" Height="34" Margin="0,0,10,0" Style="{StaticResource PmButton}" Click="Save_Click"/>
+            <Button Content="Anuluj" Width="110" Height="34" Style="{StaticResource PmButton}" Background="#7F8C8D" BorderBrush="#7F8C8D" IsCancel="True"/>
         </StackPanel>
     </Grid>
 </Window>

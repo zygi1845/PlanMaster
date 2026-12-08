@@ -5,13 +5,10 @@
         Background="#D6EAF8" WindowStartupLocation="CenterOwner"
         Closing="Window_Closing">
     <Window.Resources>
-        <Style TargetType="TextBox">
-            <Setter Property="Height" Value="26"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Style TargetType="TextBox" BasedOn="{StaticResource PmTextBox}">
             <Setter Property="Margin" Value="0,3"/>
         </Style>
-        <Style TargetType="ComboBox">
-            <Setter Property="Height" Value="26"/>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource PmComboBox}">
             <Setter Property="Margin" Value="0,3"/>
         </Style>
         <Style TargetType="GroupBox">
@@ -21,13 +18,11 @@
             <Setter Property="BorderBrush" Value="#85C1E9"/>
             <Setter Property="FontWeight" Value="Normal"/>
         </Style>
-        <Style x:Key="Przycisk" TargetType="Button">
-            <Setter Property="Background" Value="#3498DB"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Padding" Value="14,6"/>
+        <Style TargetType="Button" BasedOn="{StaticResource PmButton}">
             <Setter Property="Margin" Value="0,0,8,0"/>
-            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="Przycisk" TargetType="Button" BasedOn="{StaticResource PmButton}">
+            <Setter Property="Margin" Value="0,0,8,0"/>
         </Style>
     </Window.Resources>
 
@@ -42,13 +37,12 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.ColumnSpan="2" Text="Sieć neuronowa" FontSize="26" FontWeight="Bold"
-                   HorizontalAlignment="Center" Margin="0,0,0,8"/>
+        <TextBlock Grid.ColumnSpan="2" Text="Sieć neuronowa" Style="{StaticResource PmNaglowek}"/>
 
         <!-- ustawienia -->
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,10,0">
             <StackPanel x:Name="PanelUstawien">
-                <Border Background="#85C1E9" CornerRadius="10" Padding="10" Margin="0,0,0,10">
+                <Border Style="{StaticResource PmPanel}" Margin="0,0,0,10">
                     <TextBlock TextWrapping="Wrap" Foreground="#1B2631">
                         NN-A buduje plan (wybiera termin dla kolejnych zajęć), NN-B poprawia najlepszy plan z algorytmu
                         genetycznego. Obie uczą się ze wzmocnieniem: nagrodą jest ta sama funkcja oceny co w samym AG
@@ -66,9 +60,9 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Katalog modeli:" VerticalAlignment="Center"/>
-                            <TextBox Grid.Column="1" x:Name="KatalogModeli" AutomationProperties.Name="Katalog modeli"
+                            <TextBox Grid.Column="1" x:Name="KatalogModeli" TextAlignment="Left" AutomationProperties.Name="Katalog modeli"
                                      TextChanged="KatalogModeli_TextChanged"/>
-                            <Button Grid.Column="2" Content="Wybierz..." Margin="6,3,0,3" Padding="8,2" Click="WybierzKatalog_Click"/>
+                            <Button Grid.Column="2" Content="Wybierz..." Margin="6,3,0,3" Click="WybierzKatalog_Click"/>
                         </Grid>
                         <TextBlock x:Name="StatusModeli" TextWrapping="Wrap" FontSize="11" Foreground="#2C3E50" Margin="0,4,0,0"/>
                     </StackPanel>
@@ -118,8 +112,8 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Folder z danymi:" VerticalAlignment="Center"/>
-                            <TextBox Grid.Column="1" x:Name="FolderDanych" AutomationProperties.Name="Folder z danymi"/>
-                            <Button Grid.Column="2" Content="Wybierz..." Margin="6,3,0,3" Padding="8,2" Click="WybierzFolder_Click"/>
+                            <TextBox Grid.Column="1" x:Name="FolderDanych" TextAlignment="Left" AutomationProperties.Name="Folder z danymi"/>
+                            <Button Grid.Column="2" Content="Wybierz..." Margin="6,3,0,3" Click="WybierzFolder_Click"/>
                         </Grid>
                     </StackPanel>
                 </GroupBox>
@@ -133,7 +127,7 @@
                 <RowDefinition Height="260"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <Border Background="#85C1E9" CornerRadius="10" Padding="10">
+            <Border Style="{StaticResource PmPanel}">
                 <StackPanel>
                     <TextBlock x:Name="StatusTreningu" Text="Trening nie jest uruchomiony." FontWeight="Bold" TextWrapping="Wrap"/>
                     <ProgressBar x:Name="Postep" Height="16" Margin="0,6,0,0" Minimum="0" Maximum="1"
@@ -158,19 +152,19 @@
                             AutomationProperties.Name="Wykres postępu treningu"/>
                 </Grid>
             </Border>
-            <TextBox Grid.Row="2" x:Name="LogBox" Margin="0,8,0,0" IsReadOnly="True" TextWrapping="NoWrap" Height="Auto"
+            <TextBox Grid.Row="2" x:Name="LogBox" Margin="0,8,0,0" IsReadOnly="True" TextWrapping="NoWrap" Height="Auto" Style="{x:Null}"
                      VerticalContentAlignment="Top" FontFamily="Consolas" FontSize="11" Background="#FDFEFE"
                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
                      AutomationProperties.Name="Log treningu"/>
         </Grid>
 
         <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
-            <Button x:Name="DomyslneBtn" Content="Przywróć domyślne" Click="Domyslne_Click" Padding="12,6" Margin="0,0,8,0"/>
-            <Button x:Name="ZapiszBtn" Content="Zapisz ustawienia" Click="Zapisz_Click" Padding="12,6" Margin="0,0,8,0"/>
+            <Button x:Name="DomyslneBtn" Content="Przywróć domyślne" Click="Domyslne_Click"/>
+            <Button x:Name="ZapiszBtn" Content="Zapisz ustawienia" Click="Zapisz_Click"/>
             <Button x:Name="TrenujBtn" Content="▶ Trenuj" Style="{StaticResource Przycisk}" Click="Trenuj_Click"/>
             <Button x:Name="StopBtn" Content="■ Zatrzymaj" Style="{StaticResource Przycisk}" Background="#CB4335"
                     Click="Stop_Click" IsEnabled="False"/>
-            <Button Content="Zamknij" Click="Zamknij_Click" Padding="12,6"/>
+            <Button Content="Zamknij" Click="Zamknij_Click"/>
         </StackPanel>
     </Grid>
 </Window>

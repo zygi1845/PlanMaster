@@ -1,21 +1,36 @@
 ﻿<Window x:Class="Frontend.Views.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Ustawienia szkoły i algorytmu" Height="680" Width="820"
+        Title="Ustawienia szkoły i algorytmu" Height="720" Width="860"
         Background="#D6EAF8" WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <Style TargetType="TextBlock" x:Key="Etykieta">
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Margin" Value="0,4,10,4"/>
         </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="Height" Value="26"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Style TargetType="TextBox" BasedOn="{StaticResource PmTextBox}">
             <Setter Property="Margin" Value="0,3"/>
         </Style>
-        <Style TargetType="ComboBox">
-            <Setter Property="Height" Value="26"/>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource PmComboBox}">
             <Setter Property="Margin" Value="0,3"/>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource PmButton}"/>
+        <Style TargetType="DatePicker">
+            <Setter Property="Background" Value="LightBlue"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="#3498DB"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="12,5"/>
+        </Style>
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="#85C1E9"/>
+            <Setter Property="BorderBrush" Value="#3498DB"/>
         </Style>
     </Window.Resources>
 
@@ -26,7 +41,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Ustawienia" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+        <TextBlock Text="Ustawienia" Style="{StaticResource PmNaglowek}"/>
 
         <TabControl Grid.Row="1" x:Name="Zakladki">
             <!-- ================= SZKOŁA ================= -->
@@ -57,7 +72,7 @@
                         </Grid>
 
                         <GroupBox x:Name="ZjazdyBox" Header="Zjazdy (studia zaoczne)" Margin="0,12,0,0" Padding="8">
-                            <Grid>
+                            <Grid TextElement.FontWeight="Normal">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="200"/>
                                     <ColumnDefinition Width="260"/>
@@ -81,7 +96,7 @@
                                 <TextBlock Grid.Row="4" Text="Soboty bez zjazdu (święta):" Style="{StaticResource Etykieta}"/>
                                 <TextBox Grid.Row="4" Grid.Column="1" x:Name="ZjPominiete" AutomationProperties.Name="Pominięte soboty"
                                          ToolTip="Daty RRRR-MM-DD oddzielone przecinkami, np. 2026-11-14, 2026-12-26"/>
-                                <TextBlock Grid.Row="4" Grid.Column="2" Text="RRRR-MM-DD, po przecinku" Foreground="Gray" Style="{StaticResource Etykieta}" Margin="8,0,0,0"/>
+                                <TextBlock Grid.Row="4" Grid.Column="2" Text="RRRR-MM-DD, po przecinku" Foreground="#1B4F72" Style="{StaticResource Etykieta}" Margin="8,0,0,0"/>
                             </Grid>
                         </GroupBox>
 
@@ -119,17 +134,8 @@
             <TabItem Header="Algorytm" x:Name="TabAlgorytm">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="12">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="200"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="Metoda:" FontWeight="Bold" Style="{StaticResource Etykieta}"/>
-                            <TextBlock Grid.Column="1" Text="Sieci neuronowe: NN-A → AG → NN-B (na stałe)" FontWeight="Bold" VerticalAlignment="Center"/>
-                            <ComboBox Grid.Column="1" x:Name="MetodaCombo" DisplayMemberPath="Value" SelectedValuePath="Key" Visibility="Collapsed"
-                                      SelectionChanged="MetodaCombo_SelectionChanged"/>
-                        </Grid>
-                        <TextBlock x:Name="MetodaOpis" TextWrapping="Wrap" FontStyle="Italic" Margin="0,4,0,10"/>
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10" FontStyle="Italic"
+                                   Text="PlanMaster NN układa plan na stałe metodą z sieciami: NN-A buduje populację startową, algorytm genetyczny ją ulepsza (selekcja turniejowa, krzyżowanie, mutacja, naprawa konfliktów), NN-B poprawia najlepszy plan. Ograniczenia, wagi i funkcja oceny są te same co w wersji z samym AG. Sieci trenujesz w oknie „Sieć neuronowa”. Puste pole = wartość domyślna."/>
                         <Grid x:Name="AlgorytmGrid">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="280"/>
@@ -143,28 +149,12 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- ================= SIECI ================= -->
-            <TabItem Header="Sieci NN-A / NN-B" x:Name="TabSieci">
-                <StackPanel Margin="12">
-                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,10"
-                               Text="NN-A buduje plany startowe dla algorytmu genetycznego (wybiera miejsce dla kolejnych zajęć), NN-B poprawia najlepszy plan po algorytmie genetycznym. Modele zapisuje się jako nn_a.pt i nn_b.pt (TorchScript). Gdy pliku nie ma, silnik używa polityki zastępczej: zachłannej konstrukcji zamiast NN-A i przeszukiwania lokalnego zamiast NN-B."/>
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Katalog modeli:" Style="{StaticResource Etykieta}" Width="120"/>
-                        <TextBox x:Name="KatalogModeli" Width="440" TextChanged="KatalogModeli_TextChanged" AutomationProperties.Name="Katalog modeli"/>
-                        <Button Content="Wybierz..." Margin="8,3,0,3" Padding="8,2" Click="WybierzKatalog_Click"/>
-                    </StackPanel>
-                    <TextBlock x:Name="StatusNnA" Margin="0,12,0,4" TextWrapping="Wrap" FontWeight="Bold"/>
-                    <TextBlock x:Name="StatusNnB" Margin="0,4" TextWrapping="Wrap" FontWeight="Bold"/>
-                    <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" Foreground="#2C3E50"
-                               Text="PlanMaster NN układa plan zawsze tą samą metodą: NN-A buduje populację startową, algorytm genetyczny ją ulepsza, NN-B poprawia najlepszy plan. Ograniczenia, wagi i funkcja oceny są te same co w wersji z samym AG. Sieci trenujesz w oknie „Sieć neuronowa” (okno Generowanie). Bez wytrenowanych plików używane są polityki zastępcze. Wynik (naruszenia, kara, czas) jest w zakładce Błędy okna Plany."/>
-                </StackPanel>
-            </TabItem>
         </TabControl>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
             <Button Content="Zapisz" Width="110" Height="34" Background="#3498DB" Foreground="White" FontWeight="Bold"
                     Click="Zapisz_Click" Margin="0,0,10,0"/>
-            <Button Content="Anuluj" Width="110" Height="34" Click="Anuluj_Click" IsCancel="True"/>
+            <Button Content="Anuluj" Width="110" Height="34" Click="Anuluj_Click" IsCancel="True" Background="#7F8C8D" BorderBrush="#7F8C8D"/>
         </StackPanel>
     </Grid>
 </Window>

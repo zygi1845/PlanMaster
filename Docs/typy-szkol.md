@@ -35,18 +35,27 @@ Studia zaoczne w oknie Plany: osobny plan dla każdego zjazdu (np. `INF1 · Z3`)
 
 ## Wszystko do wyklikania w aplikacji
 
+Metoda jest stała: algorytm genetyczny (populacja startowa z heurystyki zachłannej, selekcja turniejowa,
+krzyżowanie, mutacja, naprawa konfliktów, szlifowanie najlepszego planu). Warianty z sieciami neuronowymi
+są w osobnym programie (gałąź magisterka-nn).
+
 | Co | Gdzie w aplikacji |
 |---|---|
-| Typ szkoły, liczba dni, zjazdy (liczba, dni, pierwsza sobota, odstęp, święta) | **Ustawienia** → zakładka *Szkoła* (przycisk w panelu nawigacji każdego okna) |
+| Typ szkoły, liczba dni, zjazdy (liczba, dni, pierwsza sobota, odstęp, święta) | **Ustawienia** → *Szkoła* (przycisk w panelu nawigacji każdego okna) |
 | Parametry profilu ograniczeń (limity dzienne, kary, bloki, okna zjazdów) | **Ustawienia** → *Ograniczenia* (puste pole = wartość domyślna typu szkoły) |
-| Metoda: AG / NN-A / hybryda NN-A→AG→NN-B / NN-A→AG→przeszukiwanie lokalne | **Ustawienia** → *Algorytm* albo lista *Metoda* w oknie Generowanie |
 | Parametry AG (populacja, pokolenia, krzyżowanie, mutacja, turniej, elita, naprawa, ziarno, limit czasu) | **Ustawienia** → *Algorytm* |
-| Katalog modeli `nn_a.pt` / `nn_b.pt` i ich status | **Ustawienia** → *Sieci NN-A / NN-B* |
 | Preferencje nauczyciela 0–5 | **Nauczyciele** → *Dostępność 0–5* (pędzel, przeciąganie) |
 | Okienka, zwarte dni, pensum, etat, pensum roczne | **Nauczyciele** → *Szczegóły* |
 | Rodzaj zajęć (W/C/L/P, WF, praktyczne), bloki, podział na grupy, tydzień A/B, limit dzienny | **Przedmioty** → przycisk ⚙ przy przedmiocie |
 | Liczba uczniów, klasa sportowa | **Klasy** |
 | Liczba miejsc, ile grup naraz | **Sale** |
-| Import pliku z szkolny-kreator, log silnika na żywo | **Generowanie** |
+| Przykład z generatora (szkolny-kreator) do okien | **Generowanie** → *📥 Wczytaj przykład z generatora...* (poprzednie dane trafiają do `kopie_danych/`) |
+| Układanie prosto z pliku generatora, bez zmiany okien | **Generowanie** → *Układaj prosto z pliku...* |
+| Przebieg algorytmu na żywo | **Generowanie** → *Przebieg algorytmu* |
 
-Ustawienia trafiają do `school_config.json` (sekcje `Profil` i `Algorytm`); silnik czyta je także przy imporcie pliku (`--konfiguracja`). Bez plików modeli silnik używa polityk zastępczych (konstrukcja zachłanna zamiast NN-A, przeszukiwanie lokalne zamiast NN-B), a raport podaje, co faktycznie zostało użyte.
+Ustawienia trafiają do `school_config.json` (sekcje `Profil` i `Algorytm`); silnik czyta je także przy
+układaniu prosto z pliku (`--konfiguracja`). Konwersję pliku generatora do okien robi
+`python -m silnik --do-aplikacji PLIK --katalog KATALOG_DANYCH` (`silnik/do_aplikacji.py`). Model okien
+jest prostszy niż plik generatora: każdy oddział / rocznik to osobny typ klasy, grupy językowe łączą się
+w jeden przedmiot „Język A / Język B” z podziałem na grupy, grupy łączące kilka oddziałów są rozbijane,
+a preferencje nauczycieli zaocznych to mediana ze zjazdów. Różnice pokazuje okno po wczytaniu.

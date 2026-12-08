@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -23,16 +23,24 @@ namespace Frontend.Views
             ResizeMode = ResizeMode.NoResize;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
             Background = new SolidColorBrush(Color.FromRgb(0xD6, 0xEA, 0xF8));
+            // wygląd jak w reszcie aplikacji (style z App.xaml)
+            foreach (var (typ, klucz) in new[] { (typeof(Button), "PmButton"), (typeof(TextBox), "PmTextBox"), (typeof(ComboBox), "PmComboBox") })
+                if (Application.Current?.TryFindResource(klucz) is Style st)
+                    Resources[typ] = st;
             Siatka.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(190) });
             Siatka.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(160) });
             Siatka.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            Content = Siatka;
+            Content = new Border
+            {
+                Background = new SolidColorBrush(Color.FromRgb(0x85, 0xC1, 0xE9)),
+                CornerRadius = new CornerRadius(10), Margin = new Thickness(10), Child = Siatka
+            };
         }
 
         protected T Dodaj<T>(string etykieta, T pole, string podpowiedz = "") where T : FrameworkElement
         {
             Siatka.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            var e = new TextBlock { Text = etykieta, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 5, 8, 5), TextWrapping = TextWrapping.Wrap };
+            var e = new TextBlock { Text = etykieta, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 5, 8, 5), TextWrapping = TextWrapping.Wrap };
             Grid.SetRow(e, _wiersz);
             Siatka.Children.Add(e);
             pole.Margin = new Thickness(0, 4, 0, 4);
@@ -43,7 +51,7 @@ namespace Frontend.Views
             Siatka.Children.Add(pole);
             if (!string.IsNullOrEmpty(podpowiedz))
             {
-                var p = new TextBlock { Text = podpowiedz, Foreground = Brushes.DimGray, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
+                var p = new TextBlock { Text = podpowiedz, Foreground = new SolidColorBrush(Color.FromRgb(0x1B, 0x4F, 0x72)), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
                 Grid.SetRow(p, _wiersz);
                 Grid.SetColumn(p, 2);
                 Siatka.Children.Add(p);
@@ -80,7 +88,8 @@ namespace Frontend.Views
             var panel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0) };
             var ok = new Button { Content = "OK", Width = 90, Height = 30, Margin = new Thickness(0, 0, 8, 0), IsDefault = true };
             ok.Click += (_, _) => { if (zapisz()) { DialogResult = true; Close(); } };
-            var anuluj = new Button { Content = "Anuluj", Width = 90, Height = 30, IsCancel = true };
+            var anuluj = new Button { Content = "Anuluj", Width = 90, Height = 30, IsCancel = true,
+                                      Background = new SolidColorBrush(Color.FromRgb(0x7F, 0x8C, 0x8D)) };
             panel.Children.Add(ok);
             panel.Children.Add(anuluj);
             Grid.SetRow(panel, _wiersz);
