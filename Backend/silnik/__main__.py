@@ -24,7 +24,7 @@ def main(argv=None):
     ap.add_argument("--pokolenia", type=int, default=None)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--metoda", choices=sorted(METODY), default=None,
-                    help="ag | nn_a | hybryda (NN-A→AG→NN-B) | hybryda_ls (NN-A→AG→przeszukiwanie lokalne)")
+                    help="ag (domyślnie) | nn_a | hybryda (NN-A→AG→NN-B) | hybryda_ls (NN-A→AG→przeszukiwanie lokalne)")
     ap.add_argument("--modele", default=None, help="katalog z nn_a.pt / nn_b.pt")
     ap.add_argument("--konfiguracja", default=None,
                     help="school_config.json z okna Ustawienia (typ, profil, parametry algorytmu)")

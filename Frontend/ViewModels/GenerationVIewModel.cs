@@ -1,4 +1,4 @@
-﻿using Frontend.Models;
+using Frontend.Models;
 using System.Windows;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -135,13 +135,13 @@ namespace Frontend.ViewModels
 
         public List<KeyValuePair<string, string>> Methods { get; } = Frontend.Views.SettingsWindow.Metody;
 
-        private string _selectedMethod = "hybryda";
+        private string _selectedMethod = "ag";
         public string SelectedMethod
         {
             get => _selectedMethod;
             set
             {
-                _selectedMethod = value ?? "hybryda";
+                _selectedMethod = value ?? "ag";
                 OnPropertyChanged();
                 SaveSchoolConfig();
             }
@@ -194,7 +194,7 @@ namespace Frontend.ViewModels
                     _selectedSchoolType = t;
                 if (int.TryParse(konf["LimitCzasu"]?.ToString(), out int l))
                     _timeLimit = Math.Max(10, l);
-                string m = UstawieniaSzkoly.Algorytm(konf, "metoda", "hybryda");
+                string m = UstawieniaSzkoly.Algorytm(konf, "metoda", "ag");
                 if (Methods.Exists(x => x.Key == m))
                     _selectedMethod = m;
                 string katalog = UstawieniaSzkoly.KatalogModeli(konf);

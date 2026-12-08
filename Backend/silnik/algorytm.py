@@ -44,7 +44,7 @@ class Parametry:
     udzial_szlifu: float = 0.25          # część czasu na szlifowanie najlepszego planu
     seed: int | None = None
     bez_poprawy_stop: int = 80           # pokolenia bez poprawy (przy zerze naruszeń twardych)
-    metoda: str = "hybryda"              # ag / nn_a / hybryda / hybryda_ls
+    metoda: str = "ag"                   # ag (domyślnie) / nn_a / hybryda / hybryda_ls
     katalog_modeli: str | None = None    # nn_a.pt, nn_b.pt
 
 
@@ -222,7 +222,7 @@ class AlgorytmGenetyczny:
         if not self.zd:
             return Osobnik([], 0.0)
 
-        metoda = par.metoda if par.metoda in METODY else "hybryda"
+        metoda = par.metoda if par.metoda in METODY else "ag"
         self.log(f"Metoda: {METODY[metoda]}")
         if metoda != "ag":
             self.log(self.nn_a.opis)

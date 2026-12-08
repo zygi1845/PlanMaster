@@ -155,7 +155,7 @@
                     <TextBlock x:Name="StatusNnA" Margin="0,12,0,4" TextWrapping="Wrap" FontWeight="Bold"/>
                     <TextBlock x:Name="StatusNnB" Margin="0,4" TextWrapping="Wrap" FontWeight="Bold"/>
                     <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" Foreground="#2C3E50"
-                               Text="Wybór, czy sieci są używane, robi się w zakładce „Algorytm” (Metoda). Do porównań w pracy: „Sam algorytm genetyczny”, „Sama sieć NN-A”, „Hybryda” oraz „NN-A → AG → przeszukiwanie lokalne” (NN-B kontra przeszukiwanie lokalne). Wynik każdej metody (naruszenia, kara, czas) jest w zakładce Błędy okna Plany."/>
+                               Text="Domyślnie plan układa sam algorytm genetyczny – sieci nie są używane. Warianty z sieciami są tylko do porównań w pracy i wybiera się je w zakładce „Algorytm” (Metoda): „Sam algorytm genetyczny”, „Sama sieć NN-A”, „Hybryda” oraz „NN-A → AG → przeszukiwanie lokalne” (NN-B kontra przeszukiwanie lokalne). Wynik każdej metody (naruszenia, kara, czas) jest w zakładce Błędy okna Plany."/>
                 </StackPanel>
             </TabItem>
         </TabControl>

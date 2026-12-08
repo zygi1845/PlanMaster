@@ -31,17 +31,17 @@ namespace Frontend.Views
 
         public static readonly List<KeyValuePair<string, string>> Metody = new()
         {
-            new("hybryda", "Hybryda: NN-A → AG → NN-B"),
-            new("hybryda_ls", "NN-A → AG → przeszukiwanie lokalne"),
-            new("ag", "Sam algorytm genetyczny"),
-            new("nn_a", "Sama sieć NN-A"),
+            new("ag", "Algorytm genetyczny (domyślnie)"),
+            new("hybryda", "Do porównań: NN-A → AG → NN-B"),
+            new("hybryda_ls", "Do porównań: NN-A → AG → przesz. lokalne"),
+            new("nn_a", "Do porównań: sama sieć NN-A"),
         };
 
         static readonly Dictionary<string, string> OpisyMetod = new()
         {
-            ["hybryda"] = "Populację startową budują wielokrotne przebiegi NN-A, potem algorytm genetyczny (selekcja turniejowa, krzyżowanie, mutacja, naprawa), na końcu NN-B poprawia najlepszy plan. Metoda domyślna.",
+            ["hybryda"] = "Populację startową budują wielokrotne przebiegi NN-A, potem algorytm genetyczny (selekcja turniejowa, krzyżowanie, mutacja, naprawa), na końcu NN-B poprawia najlepszy plan. Wariant tylko do porównania w pracy.",
             ["hybryda_ls"] = "Jak hybryda, ale końcowe poprawianie robi klasyczne przeszukiwanie lokalne zamiast NN-B (do porównania NN-B z przeszukiwaniem lokalnym).",
-            ["ag"] = "Algorytm genetyczny bez sieci: losowa populacja startowa, bez końcowego poprawiania (punkt odniesienia).",
+            ["ag"] = "Sam algorytm genetyczny, bez sieci: losowa populacja startowa, selekcja turniejowa, krzyżowanie, mutacja i naprawa konfliktów. Metoda domyślna.",
             ["nn_a"] = "Bez algorytmu genetycznego: NN-A buduje plan wiele razy w limicie czasu, wynikiem jest najlepszy.",
         };
 
@@ -248,8 +248,8 @@ namespace Frontend.Views
             }
 
             var alg = _konf["Algorytm"] as JsonObject ?? new JsonObject();
-            MetodaCombo.SelectedValue = alg["metoda"]?.ToString() ?? "hybryda";
-            if (MetodaCombo.SelectedIndex < 0) MetodaCombo.SelectedValue = "hybryda";
+            MetodaCombo.SelectedValue = alg["metoda"]?.ToString() ?? "ag";
+            if (MetodaCombo.SelectedIndex < 0) MetodaCombo.SelectedValue = "ag";
             foreach (var (klucz, tb) in _polaAlgorytmu)
                 tb.Text = Tekst(alg[klucz]);
             if (string.IsNullOrEmpty(_polaAlgorytmu["limit_czasu"].Text) && _konf["LimitCzasu"] != null)
@@ -287,7 +287,7 @@ namespace Frontend.Views
 
         private void MetodaCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            string m = MetodaCombo.SelectedValue as string ?? "hybryda";
+            string m = MetodaCombo.SelectedValue as string ?? "ag";
             MetodaOpis.Text = OpisyMetod.TryGetValue(m, out var o) ? o : "";
         }
 
@@ -323,7 +323,7 @@ namespace Frontend.Views
         private void AlgorytmDomyslne_Click(object sender, RoutedEventArgs e)
         {
             foreach (var tb in _polaAlgorytmu.Values) tb.Text = "";
-            MetodaCombo.SelectedValue = "hybryda";
+            MetodaCombo.SelectedValue = "ag";
         }
 
         // ------------------------------------------------------------ zapis
@@ -379,7 +379,7 @@ namespace Frontend.Views
             }
 
             // algorytm
-            var alg = new JsonObject { ["metoda"] = MetodaCombo.SelectedValue as string ?? "hybryda" };
+            var alg = new JsonObject { ["metoda"] = MetodaCombo.SelectedValue as string ?? "ag" };
             foreach (var (klucz, tb) in _polaAlgorytmu)
             {
                 string w = tb.Text.Trim();
