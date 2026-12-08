@@ -112,8 +112,45 @@ def wczytaj_konfiguracje(katalog: str) -> dict:
     return {}
 
 
+WARIANTY_ZJAZDU = {"cz-nd": ["Cz", "Pt", "So", "Nd"], "pt-nd": ["Pt", "So", "Nd"], "so-nd": ["So", "Nd"]}
+_PRZESUNIECIE = {"Cz": -2, "Pt": -1, "So": 0, "Nd": 1}
+
+
+def kolumny_dni(konf: dict, typ: str) -> list[str]:
+    """Dni tygodnia, dla których w aplikacji podaje się dostępność (kolumny siatki dostępności)."""
+    if typ == "zaoczne":
+        return WARIANTY_ZJAZDU.get((konf.get("Zjazdy") or {}).get("Wariant") or "cz-nd", WARIANTY_ZJAZDU["cz-nd"])
+    return DNI_TYGODNIA[:int(konf.get("LiczbaDni") or 5)]
+
+
+def dni_zjazdow(zj: dict) -> list[str]:
+    """Siatka studiów zaocznych z ustawień: liczba zjazdów, wariant, sobota 1. zjazdu, odstęp w tygodniach."""
+    from datetime import datetime, timedelta
+    liczba = int(zj.get("Liczba") or 10)
+    wariant = WARIANTY_ZJAZDU.get(zj.get("Wariant") or "cz-nd", WARIANTY_ZJAZDU["cz-nd"])
+    try:
+        sob = datetime.strptime(str(zj.get("PierwszaSobota") or "2026-10-10")[:10], "%Y-%m-%d")
+    except ValueError:
+        sob = datetime(2026, 10, 10)
+    odstep = max(1, int(zj.get("OdstepTygodni") or 1))
+    pominiete = {str(x)[:10] for x in (zj.get("Pominiete") or [])}  # soboty bez zjazdu (święta)
+    dni, z = [], 0
+    while z < liczba:
+        if sob.strftime("%Y-%m-%d") not in pominiete:
+            z += 1
+            for d in wariant:
+                dni.append(f"Z{z} {d} {(sob + timedelta(days=_PRZESUNIECIE[d])).strftime('%Y-%m-%d')}")
+        sob += timedelta(weeks=odstep)
+    return dni
+
+
+def _lcm(a: int, b: int) -> int:
+    from math import gcd
+    return a * b // gcd(a, b)
+
+
 def z_plikow_planmaster(katalog: str, typ: str | None = None) -> tuple[Instancja, dict]:
-    """Wczytuje dane wprowadzone w aplikacji. Zwraca instancję i nadpisania profilu z wag."""
+    """Wczytuje dane wprowadzone w aplikacji. Zwraca instancję i nadpisania profilu."""
     def czytaj(nazwa, domyslnie):
         p = os.path.join(katalog, nazwa)
         return czysc_csharp(wczytaj_json(p)) if os.path.exists(p) else domyslnie
@@ -129,11 +166,30 @@ def z_plikow_planmaster(katalog: str, typ: str | None = None) -> tuple[Instancja
 
     sloty = [_parsuj_godzine(h.get("Hour", ""), i) for i, h in enumerate(hourplan)] or \
         [(f"{8 + i:02d}:00", f"{8 + i:02d}:45") for i in range(8)]
-    liczba_dni = int(konf.get("LiczbaDni") or 5)
-    siatka = Siatka(DNI_TYGODNIA[:liczba_dni], sloty)
     S = len(sloty)
+    kolumny = kolumny_dni(konf, typ)
+    if typ == "zaoczne":
+        dni = dni_zjazdow(konf.get("Zjazdy") or {})
+    else:
+        dni = list(kolumny)
+    siatka = Siatka(dni, sloty)
+    kol_dnia = [kolumny.index(siatka.dzien_tygodnia(d)) if siatka.dzien_tygodnia(d) in kolumny else 0
+                for d in range(siatka.D)]
 
-    # oddziały: typ klasy × liczba klas (jak w dotychczasowym algorytmie)
+    # przedmioty z okna "Przedmioty" (aktualne ustawienia, nie kopia zapisana przy nauczycielu)
+    def klucz_przedm(sd: dict) -> tuple[str, str]:
+        kt = (sd.get("ClassTypes") or [""])
+        return (sd.get("Name", ""), kt[0] if kt else "")
+    ustawienia_przedm = {klucz_przedm(sd): sd for sd in subjects}
+
+    # liczba grup, na które dzieli się każdy typ klasy (atomy = NWW podziałów)
+    podzialy_typu: dict[str, int] = {}
+    for sd in subjects:
+        n = max(1, int(sd.get("Groups") or 1))
+        for kt in sd.get("ClassTypes") or []:
+            podzialy_typu[kt] = _lcm(podzialy_typu.get(kt, 1), n)
+
+    # oddziały: typ klasy × liczba klas
     sportowe_typy = set(konf.get("KlasySportowe") or [])
     jednostki, grupy = [], []
     jedn_typu: dict[str, list[int]] = {}
@@ -144,48 +200,89 @@ def z_plikow_planmaster(katalog: str, typ: str | None = None) -> tuple[Instancja
             jid = len(jednostki) + 1
             sport = bool(k.get("Sportowa")) or typ_kl in sportowe_typy or "sport" in typ_kl.lower()
             uczn = int(k.get("LiczbaUczniow") or 0)
-            jednostki.append(Jednostka(id=jid, nazwa=nazwa, uczniow=uczn, atomow=1, sportowa=sport))
-            grupy.append(Grupa(id=jid, nazwa=nazwa, rozmiar=uczn, maska={jid: 1}))
+            atomow = podzialy_typu.get(typ_kl, 1)
+            jednostki.append(Jednostka(id=jid, nazwa=nazwa, uczniow=uczn, atomow=atomow, sportowa=sport))
+            grupy.append(Grupa(id=jid, nazwa=nazwa, rozmiar=uczn, maska={jid: (1 << atomow) - 1}))
             jedn_typu.setdefault(typ_kl, []).append(jid)
 
-    # przedmioty
+    grupa_podzialu: dict[tuple[int, int, int], int] = {}
+    def grupa_dla(jid: int, n: int, k: int) -> int:
+        """Grupa k z n (np. 2. z 2 grup językowych) w oddziale jid."""
+        if n <= 1:
+            return jid
+        klucz = (jid, n, k)
+        if klucz not in grupa_podzialu:
+            j = next(x for x in jednostki if x.id == jid)
+            na = j.atomow // n
+            maska = ((1 << na) - 1) << (k * na)
+            gid = 1000 + len(grupa_podzialu) + 1
+            grupy.append(Grupa(id=gid, nazwa=f"{j.nazwa} gr.{k + 1}/{n}", rozmiar=-(-j.uczniow // n),
+                               maska={jid: maska}, rodzaj="independent"))
+            grupa_podzialu[klucz] = gid
+        return grupa_podzialu[klucz]
+
     przedmioty: dict[str, Przedmiot] = {}
     def przedmiot(nazwa: str) -> Przedmiot:
         if nazwa not in przedmioty:
             przedmioty[nazwa] = Przedmiot(id=len(przedmioty) + 1, nazwa=nazwa)
         return przedmioty[nazwa]
-    for s in subjects:
-        przedmiot(s["Name"])
+    for sd in subjects:
+        p = przedmiot(sd["Name"])
+        if sd.get("DailyLimit"):
+            p.limit_dzienny = int(sd["DailyLimit"])
     for sw in wagi.get("SubjectWeights") or []:
         p = przedmiot(sw["Name"])
-        p.limit_dzienny = int(sw.get("MaxPerDay") or 99)
+        if not any(sd.get("DailyLimit") for sd in subjects if sd.get("Name") == sw["Name"]):
+            p.limit_dzienny = int(sw.get("MaxPerDay") or 99)
         p.waga_limitu = float(sw.get("Weight") or 5)
 
-    # nauczyciele: w teachers.json jeden wpis na (nauczyciel, przedmiot); dostępność [godzina][dzień]
+    # nauczyciele: w teachers.json jeden wpis na (nauczyciel, przedmiot); dostępność [godzina][kolumna dnia]
     nauczyciele: dict[int, Nauczyciel] = {}
-    kursy: list[Kurs] = []
+    prowadzacy: dict[tuple[str, str], list[int]] = {}
     for t in teachers:
         tid = int(t["Nr_pracownika"])
         if tid not in nauczyciele:
+            pref = t.get("Preferences")  # 0–5
             dost = t.get("Availability") or []
-            tab = [[5] * S for _ in range(liczba_dni)]
-            if dost:
+            wzor = [[5] * len(kolumny) for _ in range(S)]
+            if pref:
+                for h, wiersz in enumerate(pref[:S]):
+                    for c, v in enumerate(wiersz[:len(kolumny)]):
+                        wzor[h][c] = max(0, min(5, int(v)))
+            elif dost and any(any(w) for w in dost):  # nic nie zaznaczone = brak danych (dostępny)
                 for h, wiersz in enumerate(dost[:S]):
-                    for d, ok in enumerate(wiersz[:liczba_dni]):
-                        tab[d][h] = 5 if ok else 0
-            nauczyciele[tid] = Nauczyciel(id=tid, nazwa=t.get("Nazwisko") or f"N{tid}", dostepnosc=tab)
+                    for c, ok in enumerate(wiersz[:len(kolumny)]):
+                        wzor[h][c] = 5 if ok else 0
+            tab = [[wzor[h][kol_dnia[d]] for h in range(S)] for d in range(siatka.D)]
+            nauczyciele[tid] = Nauczyciel(
+                id=tid, nazwa=t.get("Nazwisko") or f"N{tid}", dostepnosc=tab,
+                tryb_okienek=t.get("GapMode") or "default", zwarte_dni=bool(t.get("CompactDays")),
+                pensum=float(t["Pensum"]) if t.get("Pensum") else None,
+                etat=float(t.get("Etat") or 1.0),
+                pensum_roczne=float(t["AnnualPensum"]) if t.get("AnnualPensum") else None)
         subj = t.get("SelectedSubject")
-        if not subj:
-            continue
-        p = przedmiot(subj["Name"])
-        for typ_kl in subj.get("ClassTypes") or []:
-            for jid in jedn_typu.get(typ_kl, []):
+        if subj:
+            for kt in subj.get("ClassTypes") or []:
+                prowadzacy.setdefault((subj["Name"], kt), []).append(tid)
+
+    kursy: list[Kurs] = []
+    for (nazwa, kt), tids in prowadzacy.items():
+        sd = ustawienia_przedm.get((nazwa, kt))
+        if sd is None:  # przedmiot usunięty z okna "Przedmioty": użyj kopii przy nauczycielu
+            sd = next((t["SelectedSubject"] for t in teachers if t.get("SelectedSubject")
+                       and klucz_przedm(t["SelectedSubject"]) == (nazwa, kt)), {"Name": nazwa})
+        p = przedmiot(nazwa)
+        n = max(1, int(sd.get("Groups") or 1))
+        tids = list(dict.fromkeys(tids))
+        for jid in jedn_typu.get(kt, []):
+            for k in range(n):
                 kursy.append(Kurs(
-                    id=len(kursy) + 1, przedmiot_id=p.id, nauczyciel_id=tid, grupa_id=jid,
-                    godziny=int(subj.get("Hours") or 0), rodzaj=subj.get("Kind") or "lekcja",
-                    dlugosc=int(subj.get("BlockLength") or 1),
-                    tydzien=TYDZIEN_Z_UI.get(str(subj.get("Week") or "").lower(), "every"),
-                    typ_sali=subj.get("SubjectType") or None,
+                    id=len(kursy) + 1, przedmiot_id=p.id, nauczyciel_id=tids[k % len(tids)],
+                    grupa_id=grupa_dla(jid, n, k),
+                    godziny=int(sd.get("Hours") or 0), rodzaj=sd.get("Kind") or "lekcja",
+                    dlugosc=int(sd.get("BlockLength") or 1),
+                    tydzien=TYDZIEN_Z_UI.get(str(sd.get("Week") or "").lower(), "every"),
+                    typ_sali=sd.get("SubjectType") or None,
                 ))
     kursy = [k for k in kursy if k.godziny > 0]
 

@@ -1,4 +1,4 @@
-using Frontend.Models;
+﻿using Frontend.Models;
 using System.Windows;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using Frontend.Services;
 
@@ -96,7 +97,7 @@ namespace Frontend.ViewModels
             get => _selectedSchoolType;
             set
             {
-                _selectedSchoolType = value;
+                _selectedSchoolType = value ?? "lo";
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(SchoolTypeDescription));
                 SaveSchoolConfig();
@@ -110,7 +111,7 @@ namespace Frontend.ViewModels
         public int TimeLimit
         {
             get => _timeLimit;
-            set { _timeLimit = Math.Max(10, value); OnPropertyChanged(); }
+            set { _timeLimit = Math.Max(10, value); OnPropertyChanged(); SaveSchoolConfig(); }
         }
 
         private string _importFile;
@@ -130,18 +131,75 @@ namespace Frontend.ViewModels
             ? "Źródło danych: dane wprowadzone w aplikacji"
             : $"Źródło danych: {Path.GetFileName(_importFile)}";
 
+        // ---------------- metoda (AG / NN-A / hybryda) i log ----------------
+
+        public List<KeyValuePair<string, string>> Methods { get; } = Frontend.Views.SettingsWindow.Metody;
+
+        private string _selectedMethod = "hybryda";
+        public string SelectedMethod
+        {
+            get => _selectedMethod;
+            set
+            {
+                _selectedMethod = value ?? "hybryda";
+                OnPropertyChanged();
+                SaveSchoolConfig();
+            }
+        }
+
+        private string _networkStatus = "";
+        public string NetworkStatus
+        {
+            get => _networkStatus;
+            set { _networkStatus = value; OnPropertyChanged(); }
+        }
+
+        private readonly StringBuilder _log = new StringBuilder();
+        public string EngineLog
+        {
+            get { lock (_log) return _log.ToString(); }
+        }
+
+        private void AppendLog(string line)
+        {
+            lock (_log)
+            {
+                _log.AppendLine(line);
+                if (_log.Length > 200_000) _log.Remove(0, _log.Length - 150_000);
+            }
+            OnPropertyChanged(nameof(EngineLog));
+        }
+
+        /// <summary>Wczytuje school_config.json ponownie (np. po zamknięciu okna Ustawienia).</summary>
+        public void ReloadSchoolConfig()
+        {
+            _loading = true;
+            LoadSchoolConfig();
+            _loading = false;
+            OnPropertyChanged(nameof(SelectedSchoolType));
+            OnPropertyChanged(nameof(SchoolTypeDescription));
+            OnPropertyChanged(nameof(TimeLimit));
+            OnPropertyChanged(nameof(SelectedMethod));
+        }
+
+        private bool _loading;
+
         private void LoadSchoolConfig()
         {
             try
             {
-                string path = Path.Combine(Sciezki.KatalogDanych(), "school_config.json");
-                if (!File.Exists(path)) return;
-                using var doc = JsonDocument.Parse(File.ReadAllText(path));
-                if (doc.RootElement.TryGetProperty("TypSzkoly", out var typ) && typ.GetString() is string t
-                    && SchoolTypes.Exists(x => x.Key == t))
+                var konf = UstawieniaSzkoly.Wczytaj();
+                string t = UstawieniaSzkoly.Typ(konf);
+                if (SchoolTypes.Exists(x => x.Key == t))
                     _selectedSchoolType = t;
-                if (doc.RootElement.TryGetProperty("LimitCzasu", out var lim) && lim.TryGetInt32(out int l))
-                    _timeLimit = l;
+                if (int.TryParse(konf["LimitCzasu"]?.ToString(), out int l))
+                    _timeLimit = Math.Max(10, l);
+                string m = UstawieniaSzkoly.Algorytm(konf, "metoda", "hybryda");
+                if (Methods.Exists(x => x.Key == m))
+                    _selectedMethod = m;
+                string katalog = UstawieniaSzkoly.KatalogModeli(konf);
+                NetworkStatus = UstawieniaSzkoly.StatusSieci(katalog, "nn_a.pt", "NN-A") + Environment.NewLine +
+                                UstawieniaSzkoly.StatusSieci(katalog, "nn_b.pt", "NN-B");
             }
             catch (Exception ex)
             {
@@ -151,19 +209,20 @@ namespace Frontend.ViewModels
 
         private void SaveSchoolConfig()
         {
+            if (_loading) return;
             try
             {
-                string path = Path.Combine(Sciezki.KatalogDanych(), "school_config.json");
-                var config = new Dictionary<string, object>();
-                if (File.Exists(path))
+                var konf = UstawieniaSzkoly.Wczytaj();
+                konf["TypSzkoly"] = _selectedSchoolType;
+                konf["LimitCzasu"] = _timeLimit;
+                if (konf["Algorytm"] is not System.Text.Json.Nodes.JsonObject alg)
                 {
-                    var existing = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(File.ReadAllText(path));
-                    if (existing != null)
-                        foreach (var kv in existing) config[kv.Key] = kv.Value;
+                    alg = new System.Text.Json.Nodes.JsonObject();
+                    konf["Algorytm"] = alg;
                 }
-                config["TypSzkoly"] = _selectedSchoolType;
-                config["LimitCzasu"] = _timeLimit;
-                File.WriteAllText(path, JsonSerializer.Serialize(config, new JsonSerializerOptions { WriteIndented = true }));
+                alg["metoda"] = _selectedMethod;
+                alg["limit_czasu"] = _timeLimit;
+                UstawieniaSzkoly.Zapisz(konf);
             }
             catch (Exception ex)
             {
@@ -179,6 +238,8 @@ namespace Frontend.ViewModels
             if (IsGenerating) return;
             IsGenerating = true;
             SaveSchoolConfig();
+            lock (_log) _log.Clear();
+            OnPropertyChanged(nameof(EngineLog));
             string typ = _selectedSchoolType;
             string import = _importFile;
             int limit = _timeLimit;
@@ -215,7 +276,8 @@ namespace Frontend.ViewModels
             var startInfo = new ProcessStartInfo
             {
                 FileName = "python",
-                Arguments = $"-m silnik --wejscie \"{input}\" --typ {typ} --wyjscie \"{plansPath}\" --czas {limit}",
+                Arguments = $"-m silnik --wejscie \"{input}\" --typ {typ} --wyjscie \"{plansPath}\" --czas {limit}" +
+                            $" --metoda {_selectedMethod} --konfiguracja \"{UstawieniaSzkoly.Sciezka}\"",
                 WorkingDirectory = backend,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -228,8 +290,9 @@ namespace Frontend.ViewModels
             Debug.WriteLine($"python {startInfo.Arguments} (w {backend})");
 
             using var process = new Process { StartInfo = startInfo };
-            process.OutputDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); Debug.WriteLine($"Python: {e.Data}"); } };
-            process.ErrorDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); Debug.WriteLine($"Python ERROR: {e.Data}"); } };
+            process.OutputDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); AppendLog(e.Data); } };
+            process.ErrorDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); AppendLog(e.Data); } };
+            AppendLog($"Start: {UkladPlanu.NazwaTypu(typ)}, metoda: {Methods.Find(x => x.Key == _selectedMethod).Value}, limit {limit} s");
             process.Start();
             process.BeginOutputReadLine();
             process.BeginErrorReadLine();

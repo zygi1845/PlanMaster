@@ -39,7 +39,7 @@
                     Background="#85C1E9"
                     CornerRadius="10"
                     Padding="10"
-                    Width="500"
+                    Width="560"
                     MinHeight="100">
                 <ItemsControl x:Name="TypyKlasItemsControl" ItemsSource="{Binding Classes}">
                     <ItemsControl.ItemTemplate>
@@ -82,10 +82,18 @@
                                          LostFocus="TextBox_LostFocus"         
                                          ToolTip="Podaj ilość klas danego typu"/>
 
-                                <CheckBox Grid.Column="2" Content="Sportowa"
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBox Width="45" Height="30" Margin="5"
+                                         Text="{Binding LiczbaUczniow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         TextAlignment="Center" VerticalContentAlignment="Center"
+                                         ToolTip="Liczba uczniów w klasie (pojemność sal, wielkość grup); 0 = nie sprawdzaj"
+                                         AutomationProperties.Name="Liczba uczniów"/>
+                                <TextBlock Text="uczn." VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <CheckBox Content="Sportowa"
                                           IsChecked="{Binding Sportowa, Mode=TwoWay}"
                                           VerticalAlignment="Center" Margin="5"
                                           ToolTip="Klasa sportowa: do 10 lekcji dziennie (SP/LO)"/>
+                                </StackPanel>
 
                                 <Button Grid.Column="3" Content="🗑"
                                         Command="{Binding DataContext.RemoveClassCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -116,6 +124,7 @@
                 <Button Content="Sale" Style="{StaticResource NavigationButtonStyle}" Click="RoomsWindow_Click"/>
                 <Button Content="Nauczyciele" Style="{StaticResource NavigationButtonStyle}" Click="TeachersWindow_Click"/>
                 <Button Content="Wagi" Style="{StaticResource NavigationButtonStyle}" Click="WeightsWindow_Click"/>
+                <Button Content="Ustawienia" Style="{StaticResource NavigationButtonStyle}" Click="SettingsWindow_Click" ToolTip="Typ szkoły, ograniczenia, metoda (AG / NN-A / hybryda), parametry"/>
                 <Button Content="Generowanie" Style="{StaticResource NavigationButtonStyle}" Click="GenerationWindow_Click"/>
                 <Button Content="Plany" Style="{StaticResource NavigationButtonStyle}" Click="PlansWindow_Click"/>
             </StackPanel>

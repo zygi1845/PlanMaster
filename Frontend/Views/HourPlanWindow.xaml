@@ -92,6 +92,7 @@
                 <Button Content="Sale" Style="{StaticResource NavigationButtonStyle}" Click="RoomsWindow_Click"/>
                 <Button Content="Nauczyciele" Style="{StaticResource NavigationButtonStyle}" Click="TeachersWindow_Click"/>
                 <Button Content="Wagi" Style="{StaticResource NavigationButtonStyle}" Click="WeightsWindow_Click"/>
+                <Button Content="Ustawienia" Style="{StaticResource NavigationButtonStyle}" Click="SettingsWindow_Click" ToolTip="Typ szkoły, ograniczenia, metoda (AG / NN-A / hybryda), parametry"/>
                 <Button Content="Generowanie" Style="{StaticResource NavigationButtonStyle}" Click="GenerationWindow_Click"/>
                 <Button Content="Plany" Style="{StaticResource NavigationButtonStyle}" Click="PlansWindow_Click"/>
             </StackPanel>

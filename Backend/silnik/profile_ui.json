@@ -1,0 +1,240 @@
+{
+  "parametry": [
+    {
+      "klucz": "max_dziennie",
+      "etykieta": "Max lekcji dziennie (ucznia)",
+      "typ": "int",
+      "opis": "Limit godzin dziennie dla jednego ucznia"
+    },
+    {
+      "klucz": "max_dziennie_sportowe",
+      "etykieta": "Max lekcji dziennie – klasy sportowe",
+      "typ": "int",
+      "opis": "Dla klas oznaczonych jako sportowe"
+    },
+    {
+      "klucz": "waga_max_dziennie",
+      "etykieta": "Kara za godzinę ponad limit",
+      "typ": "float",
+      "opis": "Za każdą lekcję ponad limit dzienny"
+    },
+    {
+      "klucz": "waga_okienek_uczniow",
+      "etykieta": "Kara za okienko ucznia",
+      "typ": "float",
+      "opis": "Za każdą pustą godzinę między zajęciami ucznia"
+    },
+    {
+      "klucz": "waga_okienek_nauczycieli",
+      "etykieta": "Kara za okienko nauczyciela",
+      "typ": "float",
+      "opis": "Tryb okienek: zwykły"
+    },
+    {
+      "klucz": "waga_okienek_naucz_avoid",
+      "etykieta": "Kara za okienko (nauczyciel unika okienek)",
+      "typ": "float",
+      "opis": "Tryb okienek: unika"
+    },
+    {
+      "klucz": "waga_zwartych_dni",
+      "etykieta": "Kara za dzień pracy (zwarte dni)",
+      "typ": "float",
+      "opis": "Dla nauczycieli, którzy wolą mniej dni"
+    },
+    {
+      "klucz": "waga_preferencji",
+      "etykieta": "Kara za niską preferencję (×(5−pref))",
+      "typ": "float",
+      "opis": "Dostępność 1–4 zamiast 5"
+    },
+    {
+      "klucz": "waga_limitu_przedmiotu",
+      "etykieta": "Kara za przekroczenie limitu przedmiotu",
+      "typ": "float",
+      "opis": "Gdy przedmiot nie ma własnej wagi"
+    },
+    {
+      "klucz": "prog_poznych",
+      "etykieta": "Późne lekcje od godziny nr (puste = brak)",
+      "typ": "int?",
+      "opis": "Numer lekcji liczony od 0"
+    },
+    {
+      "klucz": "waga_poznych",
+      "etykieta": "Kara za późną lekcję",
+      "typ": "float",
+      "opis": ""
+    },
+    {
+      "klucz": "bloki_od_parzystych",
+      "etykieta": "Bloki 2 h tylko od parzystych godzin",
+      "typ": "bool",
+      "opis": "Uczelnia: siatka 2×45 min"
+    },
+    {
+      "klucz": "bloki_praktyczne",
+      "etykieta": "Bloki zajęć praktycznych (np. 3,2)",
+      "typ": "ints",
+      "opis": "Puste = bez dzielenia na bloki"
+    },
+    {
+      "klucz": "max_grupa_praktyczna",
+      "etykieta": "Max osób w grupie praktycznej",
+      "typ": "int?",
+      "opis": "Ostrzeżenie, gdy grupa większa"
+    },
+    {
+      "klucz": "okno_czw_pt",
+      "etykieta": "Okno czwartek/piątek (np. 16:00-20:50)",
+      "typ": "okno",
+      "opis": "Poza oknem zajęcia zabronione"
+    },
+    {
+      "klucz": "okno_niedzieli",
+      "etykieta": "Okno niedzieli (np. 08:00-13:15)",
+      "typ": "okno",
+      "opis": "Puste = cała niedziela"
+    },
+    {
+      "klucz": "niedziela_twardo",
+      "etykieta": "Okno niedzieli jako zakaz (nie tylko kara)",
+      "typ": "bool",
+      "opis": ""
+    },
+    {
+      "klucz": "waga_okna_miekkiego",
+      "etykieta": "Kara za godzinę poza oknem niedzieli",
+      "typ": "float",
+      "opis": ""
+    },
+    {
+      "klucz": "tygodni_w_roku",
+      "etykieta": "Tygodni zajęć w roku (pensum roczne)",
+      "typ": "int",
+      "opis": "Uczelnia"
+    }
+  ],
+  "typy": {
+    "sp": {
+      "opis": "Szkoła podstawowa: max 8 lekcji dziennie (klasy sportowe 10), bez okienek dla uczniów",
+      "wartosci": {
+        "max_dziennie": 8,
+        "max_dziennie_sportowe": 10,
+        "waga_max_dziennie": 300,
+        "waga_okienek_uczniow": 40,
+        "waga_okienek_nauczycieli": 1,
+        "waga_okienek_naucz_avoid": 4,
+        "waga_zwartych_dni": 3,
+        "waga_preferencji": 1,
+        "waga_limitu_przedmiotu": 20,
+        "prog_poznych": 8,
+        "waga_poznych": 2,
+        "bloki_od_parzystych": false,
+        "bloki_praktyczne": "",
+        "max_grupa_praktyczna": null,
+        "waga_okna_miekkiego": 30,
+        "tygodni_w_roku": 30,
+        "okno_czw_pt": "",
+        "okno_niedzieli": "",
+        "niedziela_twardo": false
+      }
+    },
+    "lo": {
+      "opis": "Liceum: max 8 lekcji dziennie (klasy sportowe 10), bez okienek dla uczniów",
+      "wartosci": {
+        "max_dziennie": 8,
+        "max_dziennie_sportowe": 10,
+        "waga_max_dziennie": 300,
+        "waga_okienek_uczniow": 40,
+        "waga_okienek_nauczycieli": 1,
+        "waga_okienek_naucz_avoid": 4,
+        "waga_zwartych_dni": 3,
+        "waga_preferencji": 1,
+        "waga_limitu_przedmiotu": 20,
+        "prog_poznych": 9,
+        "waga_poznych": 2,
+        "bloki_od_parzystych": false,
+        "bloki_praktyczne": "",
+        "max_grupa_praktyczna": null,
+        "waga_okna_miekkiego": 30,
+        "tygodni_w_roku": 30,
+        "okno_czw_pt": "",
+        "okno_niedzieli": "",
+        "niedziela_twardo": false
+      }
+    },
+    "technikum": {
+      "opis": "Technikum: do 10 lekcji dziennie, zajęcia praktyczne w blokach 2–3 h, grupy do 16 osób",
+      "wartosci": {
+        "max_dziennie": 10,
+        "max_dziennie_sportowe": 10,
+        "waga_max_dziennie": 300,
+        "waga_okienek_uczniow": 40,
+        "waga_okienek_nauczycieli": 1,
+        "waga_okienek_naucz_avoid": 4,
+        "waga_zwartych_dni": 3,
+        "waga_preferencji": 1,
+        "waga_limitu_przedmiotu": 20,
+        "prog_poznych": 10,
+        "waga_poznych": 2,
+        "bloki_od_parzystych": false,
+        "bloki_praktyczne": "3,2",
+        "max_grupa_praktyczna": 16,
+        "waga_okna_miekkiego": 30,
+        "tygodni_w_roku": 30,
+        "okno_czw_pt": "",
+        "okno_niedzieli": "",
+        "niedziela_twardo": false
+      }
+    },
+    "uczelnia": {
+      "opis": "Studia stacjonarne: zajęcia W/C/L/P w blokach 2×45 min, tydzień A/B, pensum roczne",
+      "wartosci": {
+        "max_dziennie": 10,
+        "max_dziennie_sportowe": 10,
+        "waga_max_dziennie": 20,
+        "waga_okienek_uczniow": 3,
+        "waga_okienek_nauczycieli": 0.5,
+        "waga_okienek_naucz_avoid": 2,
+        "waga_zwartych_dni": 2,
+        "waga_preferencji": 1,
+        "waga_limitu_przedmiotu": 10,
+        "prog_poznych": null,
+        "waga_poznych": 2,
+        "bloki_od_parzystych": true,
+        "bloki_praktyczne": "",
+        "max_grupa_praktyczna": null,
+        "waga_okna_miekkiego": 30,
+        "tygodni_w_roku": 30,
+        "okno_czw_pt": "",
+        "okno_niedzieli": "",
+        "niedziela_twardo": false
+      }
+    },
+    "zaoczne": {
+      "opis": "Studia niestacjonarne: zjazdy czw–nd, czw/pt 16:00–20:50, niedziela do 13:15",
+      "wartosci": {
+        "max_dziennie": 12,
+        "max_dziennie_sportowe": 12,
+        "waga_max_dziennie": 20,
+        "waga_okienek_uczniow": 3,
+        "waga_okienek_nauczycieli": 0.5,
+        "waga_okienek_naucz_avoid": 2,
+        "waga_zwartych_dni": 1,
+        "waga_preferencji": 1,
+        "waga_limitu_przedmiotu": 5,
+        "prog_poznych": null,
+        "waga_poznych": 2,
+        "bloki_od_parzystych": true,
+        "bloki_praktyczne": "",
+        "max_grupa_praktyczna": null,
+        "waga_okna_miekkiego": 30,
+        "tygodni_w_roku": 30,
+        "okno_czw_pt": "16:00-20:50",
+        "okno_niedzieli": "08:00-13:15",
+        "niedziela_twardo": false
+      }
+    }
+  }
+}

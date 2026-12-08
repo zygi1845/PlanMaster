@@ -456,5 +456,10 @@ namespace Frontend.Views
                 System.Windows.Application.Current.Shutdown();
             }
         }
+
+        private void SettingsWindow_Click(object sender, RoutedEventArgs e)
+        {
+            Frontend.Services.UstawieniaSzkoly.Otworz(this);
+        }
     }
 }

@@ -41,6 +41,19 @@ namespace Frontend.Models
             }
         }
 
+        private int liczbaUczniow;
+
+        /// <summary>Liczba uczniów w jednej klasie tego typu (0 = nie sprawdzaj pojemności sal).</summary>
+        public int LiczbaUczniow
+        {
+            get => liczbaUczniow;
+            set
+            {
+                liczbaUczniow = value;
+                OnPropertyChanged();
+            }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void OnPropertyChanged([CallerMemberName] string propertyName = null)

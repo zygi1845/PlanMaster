@@ -1,0 +1,169 @@
+<Window x:Class="Frontend.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ustawienia szkoły i algorytmu" Height="680" Width="820"
+        Background="#D6EAF8" WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style TargetType="TextBlock" x:Key="Etykieta">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,4,10,4"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,3"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Margin" Value="0,3"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Ustawienia" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+
+        <TabControl Grid.Row="1" x:Name="Zakladki">
+            <!-- ================= SZKOŁA ================= -->
+            <TabItem Header="Szkoła" x:Name="TabSzkola">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="260"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Typ szkoły:" Style="{StaticResource Etykieta}" FontWeight="Bold"/>
+                            <ComboBox Grid.Column="1" x:Name="TypCombo" DisplayMemberPath="Value" SelectedValuePath="Key"
+                                      SelectionChanged="TypCombo_SelectionChanged" AutomationProperties.Name="Typ szkoły"/>
+                            <TextBlock Grid.Row="1" Grid.ColumnSpan="3" x:Name="TypOpis" FontStyle="Italic" TextWrapping="Wrap" Margin="0,2,0,8"/>
+                            <TextBlock Grid.Row="2" Text="Dni zajęć w tygodniu:" Style="{StaticResource Etykieta}" x:Name="LiczbaDniLabel"/>
+                            <ComboBox Grid.Row="2" Grid.Column="1" x:Name="LiczbaDniCombo" AutomationProperties.Name="Dni zajęć w tygodniu">
+                                <ComboBoxItem Content="5 (pn–pt)" Tag="5"/>
+                                <ComboBoxItem Content="6 (pn–sob)" Tag="6"/>
+                                <ComboBoxItem Content="7 (pn–nd)" Tag="7"/>
+                            </ComboBox>
+                        </Grid>
+
+                        <GroupBox x:Name="ZjazdyBox" Header="Zjazdy (studia zaoczne)" Margin="0,12,0,0" Padding="8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="260"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="Liczba zjazdów w semestrze:" Style="{StaticResource Etykieta}"/>
+                                <TextBox Grid.Column="1" x:Name="ZjLiczba" AutomationProperties.Name="Liczba zjazdów"/>
+                                <TextBlock Grid.Row="1" Text="Dni zjazdu:" Style="{StaticResource Etykieta}"/>
+                                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="ZjWariant" AutomationProperties.Name="Dni zjazdu">
+                                    <ComboBoxItem Content="czwartek – niedziela" Tag="cz-nd"/>
+                                    <ComboBoxItem Content="piątek – niedziela" Tag="pt-nd"/>
+                                    <ComboBoxItem Content="sobota – niedziela" Tag="so-nd"/>
+                                </ComboBox>
+                                <TextBlock Grid.Row="2" Text="Sobota pierwszego zjazdu:" Style="{StaticResource Etykieta}"/>
+                                <DatePicker Grid.Row="2" Grid.Column="1" x:Name="ZjPierwsza" Margin="0,3" AutomationProperties.Name="Sobota pierwszego zjazdu"/>
+                                <TextBlock Grid.Row="3" Text="Co ile tygodni zjazd:" Style="{StaticResource Etykieta}"/>
+                                <TextBox Grid.Row="3" Grid.Column="1" x:Name="ZjOdstep" AutomationProperties.Name="Odstęp tygodni"/>
+                                <TextBlock Grid.Row="4" Text="Soboty bez zjazdu (święta):" Style="{StaticResource Etykieta}"/>
+                                <TextBox Grid.Row="4" Grid.Column="1" x:Name="ZjPominiete" AutomationProperties.Name="Pominięte soboty"
+                                         ToolTip="Daty RRRR-MM-DD oddzielone przecinkami, np. 2026-11-14, 2026-12-26"/>
+                                <TextBlock Grid.Row="4" Grid.Column="2" Text="RRRR-MM-DD, po przecinku" Foreground="Gray" Style="{StaticResource Etykieta}" Margin="8,0,0,0"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" Foreground="#2C3E50"
+                                   Text="Godziny lekcji ustawiasz w oknie „Plan godzinowy”, klasy sportowe i liczbę uczniów w oknie „Klasy”, podział na grupy, bloki i tydzień A/B w „Przedmiotach” (przycisk ⚙), a preferencje 0–5, okienka i pensum w „Nauczycielach”."/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ================= OGRANICZENIA ================= -->
+            <TabItem Header="Ograniczenia" x:Name="TabProfil">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,6"
+                               Text="Puste pole = wartość domyślna dla wybranego typu szkoły (pokazana szarym kolorem). Kary to ograniczenia miękkie – im większa, tym ważniejsze."/>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <Grid x:Name="ProfilGrid" Margin="0,0,10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="280"/>
+                                <ColumnDefinition Width="170"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </ScrollViewer>
+                    <Button Grid.Row="2" Content="Przywróć domyślne" HorizontalAlignment="Left" Padding="10,4" Margin="0,6,0,0"
+                            Click="ProfilDomyslne_Click"/>
+                </Grid>
+            </TabItem>
+
+            <!-- ================= ALGORYTM ================= -->
+            <TabItem Header="Algorytm" x:Name="TabAlgorytm">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Metoda:" FontWeight="Bold" Style="{StaticResource Etykieta}"/>
+                            <ComboBox Grid.Column="1" x:Name="MetodaCombo" DisplayMemberPath="Value" SelectedValuePath="Key"
+                                      SelectionChanged="MetodaCombo_SelectionChanged" AutomationProperties.Name="Metoda"/>
+                        </Grid>
+                        <TextBlock x:Name="MetodaOpis" TextWrapping="Wrap" FontStyle="Italic" Margin="0,4,0,10"/>
+                        <Grid x:Name="AlgorytmGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="280"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                        <Button Content="Przywróć domyślne" HorizontalAlignment="Left" Padding="10,4" Margin="0,8,0,0"
+                                Click="AlgorytmDomyslne_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ================= SIECI ================= -->
+            <TabItem Header="Sieci NN-A / NN-B" x:Name="TabSieci">
+                <StackPanel Margin="12">
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,10"
+                               Text="NN-A buduje plany startowe dla algorytmu genetycznego (wybiera miejsce dla kolejnych zajęć), NN-B poprawia najlepszy plan po algorytmie genetycznym. Modele zapisuje się jako nn_a.pt i nn_b.pt (TorchScript). Gdy pliku nie ma, silnik używa polityki zastępczej: zachłannej konstrukcji zamiast NN-A i przeszukiwania lokalnego zamiast NN-B."/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Katalog modeli:" Style="{StaticResource Etykieta}" Width="120"/>
+                        <TextBox x:Name="KatalogModeli" Width="440" TextChanged="KatalogModeli_TextChanged" AutomationProperties.Name="Katalog modeli"/>
+                        <Button Content="Wybierz..." Margin="8,3,0,3" Padding="8,2" Click="WybierzKatalog_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="StatusNnA" Margin="0,12,0,4" TextWrapping="Wrap" FontWeight="Bold"/>
+                    <TextBlock x:Name="StatusNnB" Margin="0,4" TextWrapping="Wrap" FontWeight="Bold"/>
+                    <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" Foreground="#2C3E50"
+                               Text="Wybór, czy sieci są używane, robi się w zakładce „Algorytm” (Metoda). Do porównań w pracy: „Sam algorytm genetyczny”, „Sama sieć NN-A”, „Hybryda” oraz „NN-A → AG → przeszukiwanie lokalne” (NN-B kontra przeszukiwanie lokalne). Wynik każdej metody (naruszenia, kara, czas) jest w zakładce Błędy okna Plany."/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Zapisz" Width="110" Height="34" Background="#3498DB" Foreground="White" FontWeight="Bold"
+                    Click="Zapisz_Click" Margin="0,0,10,0"/>
+            <Button Content="Anuluj" Width="110" Height="34" Click="Anuluj_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

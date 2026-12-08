@@ -153,6 +153,11 @@ def raport(inst: Instancja, profil: Profil, zd, kg, kn, geny, alg=None) -> dict:
     }
     if alg is not None:
         wynik["czas_s"] = round(getattr(alg, "czas", 0.0), 2)
+        from .algorytm import METODY
+        wynik["metoda"] = alg.par.metoda
+        wynik["metoda_opis"] = METODY.get(alg.par.metoda, alg.par.metoda)
+        wynik["nn_a"] = alg.nn_a.opis
+        wynik["nn_b"] = alg.nn_b.opis
         wynik["historia"] = alg.historia
     return wynik
 

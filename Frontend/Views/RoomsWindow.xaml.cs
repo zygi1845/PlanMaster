@@ -121,5 +121,10 @@ private void TextBox_LostFocus(object sender, RoutedEventArgs e)
             window.Show();
             this.Close();
         }
+
+        private void SettingsWindow_Click(object sender, RoutedEventArgs e)
+        {
+            Frontend.Services.UstawieniaSzkoly.Otworz(this);
+        }
     }
 }

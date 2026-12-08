@@ -36,6 +36,71 @@ namespace Frontend.Models
             }
         }
 
+        // ---- preferencje 0–5 i ustawienia dla silnika ----
+        private List<List<int>> preferences = new List<List<int>>();
+        private string gapMode = "default";
+        private bool compactDays;
+        private double? pensum;
+        private double etat = 1.0;
+        private double? annualPensum;
+
+        /// <summary>Preferencje [godzina][dzień]: 0 = niedostępny, 1 = bardzo niechętnie … 5 = chętnie.</summary>
+        [JsonInclude]
+        public List<List<int>> Preferences
+        {
+            get => preferences;
+            set { preferences = value ?? new List<List<int>>(); OnPropertyChanged(); }
+        }
+
+        /// <summary>Okienka: default / avoid (unikaj) / allowed (nie przeszkadzają).</summary>
+        public string GapMode
+        {
+            get => gapMode;
+            set { gapMode = string.IsNullOrEmpty(value) ? "default" : value; OnPropertyChanged(); OnPropertyChanged(nameof(DetailsSummary)); }
+        }
+
+        /// <summary>Woli mieć zajęcia w jak najmniejszej liczbie dni.</summary>
+        public bool CompactDays
+        {
+            get => compactDays;
+            set { compactDays = value; OnPropertyChanged(); OnPropertyChanged(nameof(DetailsSummary)); }
+        }
+
+        /// <summary>Pensum tygodniowe (godziny przy pełnym etacie).</summary>
+        public double? Pensum
+        {
+            get => pensum;
+            set { pensum = value; OnPropertyChanged(); OnPropertyChanged(nameof(DetailsSummary)); }
+        }
+
+        public double Etat
+        {
+            get => etat;
+            set { etat = value <= 0 ? 1.0 : value; OnPropertyChanged(); OnPropertyChanged(nameof(DetailsSummary)); }
+        }
+
+        /// <summary>Pensum roczne (uczelnie).</summary>
+        public double? AnnualPensum
+        {
+            get => annualPensum;
+            set { annualPensum = value; OnPropertyChanged(); OnPropertyChanged(nameof(DetailsSummary)); }
+        }
+
+        [JsonIgnore]
+        public string DetailsSummary
+        {
+            get
+            {
+                var p = new List<string>();
+                if (GapMode == "avoid") p.Add("bez okienek");
+                if (GapMode == "allowed") p.Add("okienka OK");
+                if (CompactDays) p.Add("zwarte dni");
+                if (Pensum.HasValue) p.Add($"pensum {Pensum}" + (Etat != 1.0 ? $" × {Etat}" : ""));
+                if (AnnualPensum.HasValue) p.Add($"rocznie {AnnualPensum}");
+                return p.Count == 0 ? "" : string.Join(", ", p);
+            }
+        }
+
         // NOWE: Lista wszystkich przedmiotów które uczy ten nauczyciel
         [JsonInclude]
         public List<SubjectModel> TaughtSubjects

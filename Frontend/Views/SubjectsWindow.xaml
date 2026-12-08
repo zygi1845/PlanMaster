@@ -72,7 +72,12 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
                                 <ComboBox Grid.Column="0"
                                         Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
@@ -109,7 +114,17 @@
                                           HorizontalAlignment="Center" 
                                           VerticalAlignment="Center"/>
 
-                                <Button Grid.Column="3" Content="🗑" 
+                                <Button Grid.Column="3" Content="⚙"
+                                        Click="SubjectDetails_Click" Tag="{Binding}"
+                                        ToolTip="Szczegóły: rodzaj zajęć, bloki, grupy, tydzień A/B, limit dzienny"
+                                        Width="30" Height="30" Margin="5"
+                                        VerticalAlignment="Center" Background="#3498DB" Foreground="White"/>
+
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="5" Margin="8,2,0,0"
+                                           Text="{Binding DetailsSummary, StringFormat='Ustawienia: {0}'}"
+                                           FontStyle="Italic" Foreground="#2C3E50"/>
+
+                                <Button Grid.Column="4" Content="🗑" 
                                         Command="{Binding DataContext.RemoveSubjectCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                         CommandParameter="{Binding}" 
                                         Width="30" 
@@ -142,6 +157,7 @@
                 <Button Content="Sale" Style="{StaticResource NavigationButtonStyle}" Click="RoomsWindow_Click"/>
                 <Button Content="Nauczyciele" Style="{StaticResource NavigationButtonStyle}" Click="TeachersWindow_Click"/>
                 <Button Content="Wagi" Style="{StaticResource NavigationButtonStyle}" Click="WeightsWindow_Click"/>
+                <Button Content="Ustawienia" Style="{StaticResource NavigationButtonStyle}" Click="SettingsWindow_Click" ToolTip="Typ szkoły, ograniczenia, metoda (AG / NN-A / hybryda), parametry"/>
                 <Button Content="Generowanie" Style="{StaticResource NavigationButtonStyle}" Click="GenerationWindow_Click"/>
                 <Button Content="Plany" Style="{StaticResource NavigationButtonStyle}" Click="PlansWindow_Click"/>
             </StackPanel>

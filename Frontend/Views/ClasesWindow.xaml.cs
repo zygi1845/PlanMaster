@@ -101,5 +101,10 @@ namespace Frontend.Views
             window.Show();
             this.Close();
         }
+
+        private void SettingsWindow_Click(object sender, RoutedEventArgs e)
+        {
+            Frontend.Services.UstawieniaSzkoly.Otworz(this);
+        }
     }
 }

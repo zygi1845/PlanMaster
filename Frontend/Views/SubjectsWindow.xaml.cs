@@ -12,6 +12,12 @@ namespace Frontend.Views
             InitializeComponent();
             DataContext = new SubjectsViewModel();
         }
+
+        private void SubjectDetails_Click(object sender, RoutedEventArgs e)
+        {
+            if ((sender as Button)?.Tag is Frontend.Models.SubjectModel subject)
+                new SubjectDetailsWindow(subject) { Owner = this }.ShowDialog();
+        }
         private void HourPlanWindow_Click(object sender, RoutedEventArgs e)
         {
             var window = new Frontend.Views.HourPlanWindow();
@@ -61,5 +67,9 @@ namespace Frontend.Views
             this.Close();
         }
 
+        private void SettingsWindow_Click(object sender, RoutedEventArgs e)
+        {
+            Frontend.Services.UstawieniaSzkoly.Otworz(this);
+        }
     }
 }

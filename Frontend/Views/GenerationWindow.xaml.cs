@@ -279,5 +279,16 @@ namespace Frontend.Views
                 MessageBox.Show($"❌ Błąd nawigacji:\n{ex.Message}", "BŁĄD", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void LogBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            LogBox.ScrollToEnd();
+        }
+
+        private void SettingsWindow_Click(object sender, RoutedEventArgs e)
+        {
+            if (Frontend.Services.UstawieniaSzkoly.Otworz(this) == true && DataContext is Frontend.ViewModels.GenerationViewModel vm)
+                vm.ReloadSchoolConfig();
+        }
     }
 }

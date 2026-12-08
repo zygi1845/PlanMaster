@@ -169,9 +169,32 @@ namespace Frontend.ViewModels
             }
         }
 
+        /// <summary>Liczba grup, na które dzielona jest klasa w tym przedmiocie (z okna Przedmioty).</summary>
+        private int GroupsOf(SubjectModel subject)
+        {
+            if (subject?.ClassTypes == null || subject.ClassTypes.Count == 0) return 1;
+            var current = AllSubjects.FirstOrDefault(s =>
+                string.Equals(s.Name, subject.Name, StringComparison.OrdinalIgnoreCase) &&
+                s.ClassTypes != null && s.ClassTypes.Count > 0 &&
+                string.Equals(s.ClassTypes[0], subject.ClassTypes[0], StringComparison.OrdinalIgnoreCase));
+            return Math.Max(1, (current ?? subject).Groups);
+        }
+
         // ✅ Znajdź nauczyciela z konfliktem
         private TeacherModel FindConflictingTeacher(TeacherModel currentTeacher, SubjectModel newSubject)
         {
+            // przedmiot dzielony na grupy: każdą grupę może prowadzić inny nauczyciel
+            if (GroupsOf(newSubject) > 1)
+            {
+                int already = Teachers.Count(t => t.Nr_pracownika != currentTeacher.Nr_pracownika &&
+                    t.TaughtSubjects.Any(s => s.ClassTypes != null && s.ClassTypes.Count > 0 &&
+                        newSubject.ClassTypes != null && newSubject.ClassTypes.Count > 0 &&
+                        s.Name.Equals(newSubject.Name, StringComparison.OrdinalIgnoreCase) &&
+                        s.ClassTypes[0].Equals(newSubject.ClassTypes[0], StringComparison.OrdinalIgnoreCase)));
+                if (already < GroupsOf(newSubject))
+                    return null;
+            }
+
             // Jeśli przedmiot nie ma klasy - brak konfliktu
             if (newSubject.ClassTypes == null || !newSubject.ClassTypes.Any())
                 return null;
@@ -355,7 +378,7 @@ namespace Frontend.ViewModels
             }
 
             // Znajdź klucze gdzie jest więcej niż 1 nauczyciel
-            foreach (var kvp in assignments.Where(x => x.Value.Count > 1))
+            foreach (var kvp in assignments.Where(x => x.Value.Count > GroupsOf(x.Value[0].subject)))
             {
                 var list = kvp.Value;
                 
@@ -383,6 +406,12 @@ namespace Frontend.ViewModels
                         Nr_pracownika = teacher.Nr_pracownika,
                         Nazwisko = teacher.Nazwisko,
                         Availability = teacher.Availability,
+                        Preferences = teacher.Preferences != null && teacher.Preferences.Count > 0 ? teacher.Preferences : null,
+                        GapMode = teacher.GapMode,
+                        CompactDays = teacher.CompactDays,
+                        Pensum = teacher.Pensum,
+                        Etat = teacher.Etat,
+                        AnnualPensum = teacher.AnnualPensum,
                         SelectedSubject = subject
                     });
                 }
@@ -411,6 +440,12 @@ namespace Frontend.ViewModels
                                 Nr_pracownika = g.Key,
                                 Nazwisko = g.First().Nazwisko,
                                 Availability = g.First().Availability ?? new List<List<bool>>(),
+                                Preferences = g.First().Preferences ?? new List<List<int>>(),
+                                GapMode = g.First().GapMode,
+                                CompactDays = g.First().CompactDays,
+                                Pensum = g.First().Pensum,
+                                Etat = g.First().Etat,
+                                AnnualPensum = g.First().AnnualPensum,
                                 TaughtSubjects = g.Select(t => t.SelectedSubject).Where(s => s != null).ToList()
                             });
 
@@ -443,6 +478,12 @@ namespace Frontend.ViewModels
         public int Nr_pracownika { get; set; }
         public string Nazwisko { get; set; }
         public List<List<bool>> Availability { get; set; }
+        public List<List<int>> Preferences { get; set; }
+        public string GapMode { get; set; }
+        public bool CompactDays { get; set; }
+        public double? Pensum { get; set; }
+        public double Etat { get; set; } = 1.0;
+        public double? AnnualPensum { get; set; }
         public SubjectModel SelectedSubject { get; set; }
     }
 }

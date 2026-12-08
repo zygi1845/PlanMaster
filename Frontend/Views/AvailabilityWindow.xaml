@@ -1,48 +1,35 @@
 <Window x:Class="Frontend.Views.AvailabilityWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Dostępność" Height="450" Width="650">
+        Title="Dostępność i preferencje" Height="560" Width="820"
+        WindowStartupLocation="CenterOwner">
     <Grid Margin="10">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Nagłówki dni -->
-        <Grid Grid.Row="0" Margin="0,0,0,5">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="80"/>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition Width="100"/>
-            </Grid.ColumnDefinitions>
-            
-            <TextBlock Grid.Column="0" Text="Godzina" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="1" Text="Poniedziałek" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="2" Text="Wtorek" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="3" Text="Środa" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="4" Text="Czwartek" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="5" Text="Piątek" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </Grid>
+        <TextBlock x:Name="Tytul" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
 
-        <!-- Główna siatka -->
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <Grid x:Name="AvailabilityGrid">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="80"/>
-                    <ColumnDefinition Width="100"/>
-                    <ColumnDefinition Width="100"/>
-                    <ColumnDefinition Width="100"/>
-                    <ColumnDefinition Width="100"/>
-                    <ColumnDefinition Width="100"/>
-                </Grid.ColumnDefinitions>
-            </Grid>
+        <!-- pędzel 0–5 -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,6">
+            <TextBlock Text="Pędzel:" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,8,0"/>
+            <StackPanel x:Name="Pedzle" Orientation="Horizontal"/>
+            <Button Content="Wypełnij wszystko" Margin="16,0,0,0" Padding="8,2" Click="WypelnijWszystko_Click"/>
+        </StackPanel>
+        <TextBlock Grid.Row="2" TextWrapping="Wrap" Foreground="#2C3E50" Margin="0,0,0,6"
+                   Text="Kliknij albo przeciągnij po komórkach. 0 = niedostępny (ograniczenie twarde), 1–4 = może, ale im mniej, tym bardziej niechętnie (kara w ocenie planu), 5 = chętnie."/>
+
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <Grid x:Name="AvailabilityGrid"/>
         </ScrollViewer>
 
-        <Button Grid.Row="2" Content="Zapisz" Width="100" Height="30" Margin="0,10"
-                HorizontalAlignment="Center" Click="Save_Click"/>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Content="Zapisz" Width="100" Height="30" Margin="0,0,10,0" Click="Save_Click"/>
+            <Button Content="Anuluj" Width="100" Height="30" IsCancel="True"/>
+        </StackPanel>
     </Grid>
 </Window>

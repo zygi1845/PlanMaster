@@ -45,6 +45,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
 
                                     <TextBlock Grid.Column="0" Text="Nr:" FontWeight="Bold" 
@@ -67,13 +68,20 @@
                                              TextAlignment="Center" Foreground="White" FontWeight="Bold"
                                              Margin="150,0,0,0"/>
 
-                                    <Button Grid.Column="2" Content="📅 Dostępność" 
-                                            Width="120" Height="30" Margin="10,0"
+                                    <Button Grid.Column="2" Content="📅 Dostępność 0–5" 
+                                            Width="130" Height="30" Margin="10,0"
                                             Background="#3498DB" Foreground="White"
                                             Click="SetAvailability_Click"
                                             Tag="{Binding}"/>
 
-                                    <Button Grid.Column="3" Content="🗑 Usuń" 
+                                    <Button Grid.Column="3" Content="⚙ Szczegóły"
+                                            Width="100" Height="30" Margin="0,0,10,0"
+                                            Background="#3498DB" Foreground="White"
+                                            Click="TeacherDetails_Click"
+                                            ToolTip="{Binding DetailsSummary}"
+                                            Tag="{Binding}"/>
+
+                                    <Button Grid.Column="4" Content="🗑 Usuń" 
                                             Command="{Binding DataContext.RemoveTeacherCommand, 
                                                       RelativeSource={RelativeSource AncestorType=Window}}"
                                             CommandParameter="{Binding}"
@@ -84,6 +92,8 @@
                                 <Border BorderBrush="#2C3E50" BorderThickness="1" 
                                         Background="#ECF0F1" CornerRadius="3" Padding="10">
                                     <StackPanel>
+                                        <TextBlock Text="{Binding DetailsSummary}" FontStyle="Italic"
+                                                   Foreground="#2C3E50" Margin="0,0,0,5"/>
                                         <TextBlock Text="📚 Nauczane przedmioty:" FontWeight="Bold" 
                                                    Foreground="#2C3E50" Margin="0,0,0,5"/>
                                         
@@ -158,6 +168,7 @@
                 <Button Content="Sale" Style="{StaticResource NavigationButtonStyle}" Click="RoomsWindow_Click"/>
                 <Button Content="Nauczyciele" Style="{StaticResource NavigationButtonStyle}" Click="TeachersWindow_Click" Background="#2980B9"/>
                 <Button Content="Wagi" Style="{StaticResource NavigationButtonStyle}" Click="WeightsWindow_Click"/>
+                <Button Content="Ustawienia" Style="{StaticResource NavigationButtonStyle}" Click="SettingsWindow_Click" ToolTip="Typ szkoły, ograniczenia, metoda (AG / NN-A / hybryda), parametry"/>
                 <Button Content="Generowanie" Style="{StaticResource NavigationButtonStyle}" Click="GenerationWindow_Click"/>
                 <Button Content="Plany" Style="{StaticResource NavigationButtonStyle}" Click="PlansWindow_Click"/>
             </StackPanel>

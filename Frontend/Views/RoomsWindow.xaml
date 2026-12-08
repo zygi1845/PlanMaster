@@ -42,6 +42,7 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
                                 <TextBox Grid.Column="0"
@@ -62,7 +63,20 @@
                                           Background="LightBlue" Width="150" Height="30"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-                                <Button Grid.Column="2" Content="🗑" 
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="5,0">
+                                    <TextBlock Text="Miejsc:" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                                    <TextBox Width="40" Height="30" TextAlignment="Center" VerticalContentAlignment="Center"
+                                             Text="{Binding Capacity, UpdateSourceTrigger=PropertyChanged}"
+                                             ToolTip="Liczba miejsc; 0 = bez limitu"
+                                             AutomationProperties.Name="Liczba miejsc"/>
+                                    <TextBlock Text="Grup naraz:" VerticalAlignment="Center" Margin="8,0,3,0"/>
+                                    <TextBox Width="30" Height="30" TextAlignment="Center" VerticalContentAlignment="Center"
+                                             Text="{Binding MaxGroups, UpdateSourceTrigger=PropertyChanged}"
+                                             ToolTip="Ile grup może mieć tu zajęcia jednocześnie (np. sala gimnastyczna: 3)"
+                                             AutomationProperties.Name="Grup naraz"/>
+                                </StackPanel>
+
+                                <Button Grid.Column="3" Content="🗑" 
                                         Command="{Binding DataContext.RemoveRoomCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                         CommandParameter="{Binding}" Width="30" Height="30" Margin="5"
                                         VerticalAlignment="Center" Background="Red" Foreground="White"/>
@@ -90,6 +104,7 @@
                 <Button Content="Sale" Style="{StaticResource NavigationButtonStyle}" Click="RoomsWindow_Click" Background="#2980B9"/>
                 <Button Content="Nauczyciele" Style="{StaticResource NavigationButtonStyle}" Click="TeachersWindow_Click"/>
                 <Button Content="Wagi" Style="{StaticResource NavigationButtonStyle}" Click="WeightsWindow_Click"/>
+                <Button Content="Ustawienia" Style="{StaticResource NavigationButtonStyle}" Click="SettingsWindow_Click" ToolTip="Typ szkoły, ograniczenia, metoda (AG / NN-A / hybryda), parametry"/>
                 <Button Content="Generowanie" Style="{StaticResource NavigationButtonStyle}" Click="GenerationWindow_Click"/>
                 <Button Content="Plany" Style="{StaticResource NavigationButtonStyle}" Click="PlansWindow_Click"/>
             </StackPanel>
