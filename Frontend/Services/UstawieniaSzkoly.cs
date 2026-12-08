@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -11,7 +11,7 @@ namespace Frontend.Services
 {
     /// <summary>
     /// Plik school_config.json: typ szkoły, dni, zjazdy, nadpisania profilu ograniczeń
-    /// i parametry algorytmu (AG / NN-A / NN-B). Czytany przez silnik (Backend/silnik).
+    /// i parametry algorytmu genetycznego. Czytany przez silnik (Backend/silnik).
     /// </summary>
     public static class UstawieniaSzkoly
     {
@@ -76,6 +76,33 @@ namespace Frontend.Services
             return v == null ? domyslnie : v.ToString();
         }
 
+        /// <summary>
+        /// Typy sal użyte w rooms.json i subjects.json (np. z przykładów generatora: ogolna, informatyczna...),
+        /// dopisywane do list wyboru w oknach Sale i Przedmioty.
+        /// </summary>
+        public static void DopiszTypySal(List<string> lista)
+        {
+            void Dodaj(string plik, string pole)
+            {
+                try
+                {
+                    if (!File.Exists(plik)) return;
+                    if (JsonNode.Parse(File.ReadAllText(plik)) is not JsonArray arr) return;
+                    foreach (var el in arr)
+                    {
+                        string t = el?[pole]?.ToString();
+                        if (!string.IsNullOrWhiteSpace(t) && !lista.Contains(t)) lista.Add(t);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"DopiszTypySal({plik}): {ex.Message}");
+                }
+            }
+            Dodaj("rooms.json", "RoomType");
+            Dodaj("subjects.json", "SubjectType");
+        }
+
         /// <summary>Otwiera okno "Ustawienia szkoły i algorytmu" (modalnie).</summary>
         public static bool? Otworz(Window wlasciciel)
         {
@@ -83,21 +110,5 @@ namespace Frontend.Services
             return okno.ShowDialog();
         }
 
-        /// <summary>Katalog modeli sieci (nn_a.pt, nn_b.pt): z ustawień albo Backend/models.</summary>
-        public static string KatalogModeli(JsonObject konf)
-        {
-            string k = Algorytm(konf, "katalog_modeli");
-            if (!string.IsNullOrWhiteSpace(k)) return k;
-            var root = Sciezki.KatalogGlowny();
-            return root == null ? "" : Path.Combine(root.FullName, "Backend", "models");
-        }
-
-        public static string StatusSieci(string katalog, string plik, string nazwa)
-        {
-            string p = string.IsNullOrWhiteSpace(katalog) ? "" : Path.Combine(katalog, plik);
-            if (p != "" && File.Exists(p))
-                return $"{nazwa}: znaleziono {plik} – zostanie użyty (wymaga PyTorch)";
-            return $"{nazwa}: brak {plik} – używana polityka zastępcza (heurystyka zachłanna / przeszukiwanie lokalne)";
-        }
     }
 }

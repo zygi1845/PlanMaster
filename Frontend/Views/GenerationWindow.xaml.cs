@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Input;
 using System;
 using System.Diagnostics;
@@ -27,13 +27,51 @@ namespace Frontend.Views
             }
         }
 
+        private void ImportExample_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is not ViewModels.GenerationViewModel vm) return;
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = "Przykład z generatora (szkolny-kreator) – wczytaj do okien aplikacji",
+                Filter = "Dane z generatora (*.json)|*.json",
+                InitialDirectory = ViewModels.GenerationViewModel.ExamplesFolder()
+            };
+            if (dialog.ShowDialog(this) != true) return;
+            if (dialog.FileName.EndsWith(".plan.json", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("To jest plik z gotowym planem (.plan.json). Wybierz plik z danymi (bez .plan).",
+                    "Wczytaj przykład", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (MessageBox.Show("Dane w oknach Klasy, Przedmioty, Nauczyciele, Sale i Plan godzinowy zostaną zastąpione danymi z pliku:\n\n" +
+                                System.IO.Path.GetFileName(dialog.FileName) +
+                                "\n\nObecne dane zostaną najpierw skopiowane do folderu kopie_danych. Kontynuować?",
+                                "Wczytaj przykład z generatora", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+            try
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+                string summary = vm.ImportExampleToWindows(dialog.FileName);
+                Mouse.OverrideCursor = null;
+                MessageBox.Show(summary + "\n\nDane możesz teraz przejrzeć i zmienić w oknach, a potem kliknąć „Generuj plan”.",
+                    "Przykład wczytany", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                Mouse.OverrideCursor = null;
+                MessageBox.Show($"Nie udało się wczytać przykładu:\n{ex.Message}\n\nSprawdź, czy Python 3.10+ jest zainstalowany.",
+                    "Wczytaj przykład", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void ImportFile_Click(object sender, RoutedEventArgs e)
         {
             if (DataContext is not ViewModels.GenerationViewModel vm) return;
             var dialog = new Microsoft.Win32.OpenFileDialog
             {
-                Title = "Dane szkoły (format szkolny-kreator / ScheduleRequest)",
-                Filter = "Pliki JSON (*.json)|*.json"
+                Title = "Układaj prosto z pliku (szkolny-kreator / ScheduleRequest), bez zmiany danych w oknach",
+                Filter = "Pliki JSON (*.json)|*.json",
+                InitialDirectory = ViewModels.GenerationViewModel.ExamplesFolder()
             };
             if (dialog.ShowDialog() != true) return;
             if (dialog.FileName.EndsWith(".plan.json", StringComparison.OrdinalIgnoreCase))

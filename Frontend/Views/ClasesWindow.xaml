@@ -1,4 +1,4 @@
-<Window x:Class="Frontend.Views.ClasesWindow"
+﻿<Window x:Class="Frontend.Views.ClasesWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Klasy" Height="600" Width="800"
@@ -85,6 +85,7 @@
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBox Width="45" Height="30" Margin="5"
                                          Text="{Binding LiczbaUczniow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Background="#3498DB" Foreground="White"
                                          TextAlignment="Center" VerticalContentAlignment="Center"
                                          ToolTip="Liczba uczniów w klasie (pojemność sal, wielkość grup); 0 = nie sprawdzaj"
                                          AutomationProperties.Name="Liczba uczniów"/>

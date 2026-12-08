@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -16,7 +16,7 @@ namespace Frontend.Views
     /// <summary>
     /// Ustawienia zapisywane w school_config.json: typ szkoły, dni, zjazdy, nadpisania profilu
     /// ograniczeń (lista parametrów z Backend/silnik/profile_ui.json) i parametry algorytmu
-    /// (metoda AG / NN-A / hybryda, parametry AG, katalog modeli NN-A/NN-B).
+    /// (parametry algorytmu genetycznego).
     /// </summary>
     public partial class SettingsWindow : Window
     {
@@ -29,21 +29,6 @@ namespace Frontend.Views
             new("zaoczne", "Studia zaoczne"),
         };
 
-        public static readonly List<KeyValuePair<string, string>> Metody = new()
-        {
-            new("ag", "Algorytm genetyczny (domyślnie)"),
-            new("hybryda", "Do porównań: NN-A → AG → NN-B"),
-            new("hybryda_ls", "Do porównań: NN-A → AG → przesz. lokalne"),
-            new("nn_a", "Do porównań: sama sieć NN-A"),
-        };
-
-        static readonly Dictionary<string, string> OpisyMetod = new()
-        {
-            ["hybryda"] = "Populację startową budują wielokrotne przebiegi NN-A, potem algorytm genetyczny (selekcja turniejowa, krzyżowanie, mutacja, naprawa), na końcu NN-B poprawia najlepszy plan. Wariant tylko do porównania w pracy.",
-            ["hybryda_ls"] = "Jak hybryda, ale końcowe poprawianie robi klasyczne przeszukiwanie lokalne zamiast NN-B (do porównania NN-B z przeszukiwaniem lokalnym).",
-            ["ag"] = "Sam algorytm genetyczny, bez sieci: losowa populacja startowa, selekcja turniejowa, krzyżowanie, mutacja i naprawa konfliktów. Metoda domyślna.",
-            ["nn_a"] = "Bez algorytmu genetycznego: NN-A buduje plan wiele razy w limicie czasu, wynikiem jest najlepszy.",
-        };
 
         /// <summary>(klucz w Parametry silnika, etykieta, wartość domyślna, opis)</summary>
         static readonly (string Klucz, string Etykieta, string Domyslnie, string Opis)[] ParametryAlgorytmu =
@@ -56,8 +41,8 @@ namespace Frontend.Views
             ("turniej", "Rozmiar turnieju", "3", "Selekcja turniejowa"),
             ("elita", "Elita", "2", "Najlepsze plany przechodzące bez zmian do następnego pokolenia"),
             ("kroki_naprawy", "Kroki naprawy (min-conflict)", "40", "Ile przesunięć naprawczych na potomka"),
-            ("kandydatow", "Kandydatów na miejsce", "24", "Ile miejsc ocenia konstrukcja / NN-A przy wstawianiu zajęć"),
-            ("udzial_szlifu", "Udział czasu na NN-B / przesz. lokalne", "0,25", "Część limitu czasu na końcowe poprawianie"),
+            ("kandydatow", "Kandydatów na miejsce", "24", "Ile miejsc ocenia budowa planu startowego i naprawa przy wstawianiu zajęć"),
+            ("udzial_szlifu", "Udział czasu na szlifowanie", "0,25", "Część limitu czasu na końcowe poprawianie"),
             ("bez_poprawy_stop", "Stop po pokoleniach bez poprawy", "80", "Gdy nie ma naruszeń twardych"),
             ("seed", "Ziarno losowania", "", "Puste = losowe; ta sama liczba = powtarzalny wynik"),
         };
@@ -77,7 +62,6 @@ namespace Frontend.Views
             _profileUi = WczytajProfileUi();
 
             TypCombo.ItemsSource = Typy;
-            MetodaCombo.ItemsSource = Metody;
             ZbudujProfil();
             ZbudujAlgorytm();
             Wypelnij();
@@ -176,7 +160,7 @@ namespace Frontend.Views
                 ProfilGrid.Children.Add(pole);
                 _polaProfilu[klucz] = pole;
 
-                var dom = new TextBlock { Foreground = Brushes.Gray, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0), TextWrapping = TextWrapping.Wrap };
+                var dom = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0x1B, 0x4F, 0x72)), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0), TextWrapping = TextWrapping.Wrap };
                 Grid.SetRow(dom, r);
                 Grid.SetColumn(dom, 2);
                 ProfilGrid.Children.Add(dom);
@@ -199,7 +183,7 @@ namespace Frontend.Views
                 Grid.SetRow(tb, r);
                 Grid.SetColumn(tb, 1);
                 AlgorytmGrid.Children.Add(tb);
-                var d = new TextBlock { Text = (domyslnie == "" ? "domyślnie: losowe" : $"domyślnie: {domyslnie}") + "  · " + opis, Foreground = Brushes.Gray, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0), TextWrapping = TextWrapping.Wrap };
+                var d = new TextBlock { Text = (domyslnie == "" ? "domyślnie: losowe" : $"domyślnie: {domyslnie}") + "  · " + opis, Foreground = new SolidColorBrush(Color.FromRgb(0x1B, 0x4F, 0x72)), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0), TextWrapping = TextWrapping.Wrap };
                 Grid.SetRow(d, r);
                 Grid.SetColumn(d, 2);
                 AlgorytmGrid.Children.Add(d);
@@ -248,15 +232,11 @@ namespace Frontend.Views
             }
 
             var alg = _konf["Algorytm"] as JsonObject ?? new JsonObject();
-            MetodaCombo.SelectedValue = alg["metoda"]?.ToString() ?? "ag";
-            if (MetodaCombo.SelectedIndex < 0) MetodaCombo.SelectedValue = "ag";
             foreach (var (klucz, tb) in _polaAlgorytmu)
                 tb.Text = Tekst(alg[klucz]);
             if (string.IsNullOrEmpty(_polaAlgorytmu["limit_czasu"].Text) && _konf["LimitCzasu"] != null)
                 _polaAlgorytmu["limit_czasu"].Text = Tekst(_konf["LimitCzasu"]);
 
-            KatalogModeli.Text = UstawieniaSzkoly.KatalogModeli(_konf);
-            OdswiezSieci();
         }
 
         // ------------------------------------------------------------ reakcje
@@ -285,32 +265,6 @@ namespace Frontend.Views
 
         private void TypCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => OdswiezTyp();
 
-        private void MetodaCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            string m = MetodaCombo.SelectedValue as string ?? "ag";
-            MetodaOpis.Text = OpisyMetod.TryGetValue(m, out var o) ? o : "";
-        }
-
-        private void OdswiezSieci()
-        {
-            string k = KatalogModeli.Text.Trim();
-            StatusNnA.Text = UstawieniaSzkoly.StatusSieci(k, "nn_a.pt", "NN-A");
-            StatusNnB.Text = UstawieniaSzkoly.StatusSieci(k, "nn_b.pt", "NN-B");
-        }
-
-        private void KatalogModeli_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            if (StatusNnA != null) OdswiezSieci();
-        }
-
-        private void WybierzKatalog_Click(object sender, RoutedEventArgs e)
-        {
-            var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Katalog z modelami nn_a.pt / nn_b.pt" };
-            if (Directory.Exists(KatalogModeli.Text)) dlg.InitialDirectory = KatalogModeli.Text;
-            if (dlg.ShowDialog(this) == true)
-                KatalogModeli.Text = dlg.FolderName;
-        }
-
         private void ProfilDomyslne_Click(object sender, RoutedEventArgs e)
         {
             foreach (var pole in _polaProfilu.Values)
@@ -323,7 +277,6 @@ namespace Frontend.Views
         private void AlgorytmDomyslne_Click(object sender, RoutedEventArgs e)
         {
             foreach (var tb in _polaAlgorytmu.Values) tb.Text = "";
-            MetodaCombo.SelectedValue = "ag";
         }
 
         // ------------------------------------------------------------ zapis
@@ -379,7 +332,7 @@ namespace Frontend.Views
             }
 
             // algorytm
-            var alg = new JsonObject { ["metoda"] = MetodaCombo.SelectedValue as string ?? "ag" };
+            var alg = new JsonObject();
             foreach (var (klucz, tb) in _polaAlgorytmu)
             {
                 string w = tb.Text.Trim();
@@ -394,13 +347,6 @@ namespace Frontend.Views
                 }
                 alg[klucz] = Liczba(w);
             }
-            string katalog = KatalogModeli.Text.Trim();
-            var root = Sciezki.KatalogGlowny();
-            string domyslnyKatalog = root == null ? "" : Path.Combine(root.FullName, "Backend", "models");
-            if (katalog != "" && !string.Equals(katalog, domyslnyKatalog, StringComparison.OrdinalIgnoreCase))
-                alg["katalog_modeli"] = katalog;
-            else if (domyslnyKatalog != "")
-                alg["katalog_modeli"] = domyslnyKatalog;
 
             // zjazdy
             var zj = new JsonObject();
@@ -448,14 +394,12 @@ namespace Frontend.Views
             if (!UstawieniaSzkoly.KolumnyDni(_konf).SequenceEqual(staraKolumny))
                 MessageBox.Show("Zmieniły się dni zajęć – sprawdź dostępność nauczycieli w oknie „Nauczyciele”.",
                     "Ustawienia zapisane", MessageBoxButton.OK, MessageBoxImage.Information);
-            DialogResult = true;
-            Close();
+            DialogResult = true;  // zamyka okno modalne
         }
 
         private void Anuluj_Click(object sender, RoutedEventArgs e)
         {
-            DialogResult = false;
-            Close();
+            DialogResult = false;  // zamyka okno modalne
         }
     }
 }

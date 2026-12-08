@@ -1,4 +1,4 @@
-using Frontend.Models;
+﻿using Frontend.Models;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -68,6 +68,7 @@ namespace Frontend.ViewModels
 
         public SubjectsViewModel()
         {
+            Frontend.Services.UstawieniaSzkoly.DopiszTypySal(SubjectTypes);
             LoadClassTypes();
             LoadSubjects();
             UpdateAllSubjectNames(); // NOWE

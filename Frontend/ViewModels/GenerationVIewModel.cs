@@ -1,4 +1,4 @@
-using Frontend.Models;
+﻿using Frontend.Models;
 using System.Windows;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -128,31 +128,11 @@ namespace Frontend.ViewModels
         }
 
         public string DataSourceDescription => string.IsNullOrEmpty(_importFile)
-            ? "Źródło danych: dane wprowadzone w aplikacji"
-            : $"Źródło danych: {Path.GetFileName(_importFile)}";
+            ? "Źródło danych: dane z okien aplikacji"
+            : $"Źródło danych: prosto z pliku {Path.GetFileName(_importFile)}";
 
-        // ---------------- metoda (AG / NN-A / hybryda) i log ----------------
 
-        public List<KeyValuePair<string, string>> Methods { get; } = Frontend.Views.SettingsWindow.Metody;
-
-        private string _selectedMethod = "ag";
-        public string SelectedMethod
-        {
-            get => _selectedMethod;
-            set
-            {
-                _selectedMethod = value ?? "ag";
-                OnPropertyChanged();
-                SaveSchoolConfig();
-            }
-        }
-
-        private string _networkStatus = "";
-        public string NetworkStatus
-        {
-            get => _networkStatus;
-            set { _networkStatus = value; OnPropertyChanged(); }
-        }
+        // ---------------- log silnika ----------------
 
         private readonly StringBuilder _log = new StringBuilder();
         public string EngineLog
@@ -179,7 +159,6 @@ namespace Frontend.ViewModels
             OnPropertyChanged(nameof(SelectedSchoolType));
             OnPropertyChanged(nameof(SchoolTypeDescription));
             OnPropertyChanged(nameof(TimeLimit));
-            OnPropertyChanged(nameof(SelectedMethod));
         }
 
         private bool _loading;
@@ -194,12 +173,6 @@ namespace Frontend.ViewModels
                     _selectedSchoolType = t;
                 if (int.TryParse(konf["LimitCzasu"]?.ToString(), out int l))
                     _timeLimit = Math.Max(10, l);
-                string m = UstawieniaSzkoly.Algorytm(konf, "metoda", "ag");
-                if (Methods.Exists(x => x.Key == m))
-                    _selectedMethod = m;
-                string katalog = UstawieniaSzkoly.KatalogModeli(konf);
-                NetworkStatus = UstawieniaSzkoly.StatusSieci(katalog, "nn_a.pt", "NN-A") + Environment.NewLine +
-                                UstawieniaSzkoly.StatusSieci(katalog, "nn_b.pt", "NN-B");
             }
             catch (Exception ex)
             {
@@ -220,7 +193,6 @@ namespace Frontend.ViewModels
                     alg = new System.Text.Json.Nodes.JsonObject();
                     konf["Algorytm"] = alg;
                 }
-                alg["metoda"] = _selectedMethod;
                 alg["limit_czasu"] = _timeLimit;
                 UstawieniaSzkoly.Zapisz(konf);
             }
@@ -228,6 +200,70 @@ namespace Frontend.ViewModels
             {
                 Debug.WriteLine($"Nie udało się zapisać school_config.json: {ex.Message}");
             }
+        }
+
+        // ---------------- przykład z generatora -> okna aplikacji ----------------
+
+        /// <summary>Folder z przykładami: szkolny-kreator/wyniki obok repozytorium albo Backend/silnik/przyklady.</summary>
+        public static string ExamplesFolder()
+        {
+            var root = Sciezki.KatalogGlowny();
+            if (root == null) return Directory.GetCurrentDirectory();
+            string kreator = Path.Combine(root.Parent?.FullName ?? root.FullName, "szkolny-kreator", "wyniki");
+            return Directory.Exists(kreator) ? kreator : Path.Combine(root.FullName, "Backend", "silnik", "przyklady");
+        }
+
+        /// <summary>
+        /// Zamienia plik z generatora na dane okien (class.json, subjects.json, teachers.json, rooms.json,
+        /// hourplan.json, school_config.json) w bieżącym katalogu danych; poprzednie pliki trafiają do kopie_danych.
+        /// Zwraca podsumowanie do pokazania użytkownikowi.
+        /// </summary>
+        public string ImportExampleToWindows(string file)
+        {
+            var root = Sciezki.KatalogGlowny() ?? throw new InvalidOperationException("Nie znaleziono katalogu projektu (z plikiem Inzynierka.sln).");
+            string target = Directory.GetCurrentDirectory();
+            var psi = new ProcessStartInfo
+            {
+                FileName = "python",
+                Arguments = $"-m silnik --do-aplikacji \"{file}\" --katalog \"{target}\"",
+                WorkingDirectory = Path.Combine(root.FullName, "Backend"),
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                StandardOutputEncoding = Encoding.UTF8,
+                StandardErrorEncoding = Encoding.UTF8,
+            };
+            psi.Environment["PYTHONIOENCODING"] = "utf-8";
+            using var p = Process.Start(psi)!;
+            var stdout = p.StandardOutput.ReadToEndAsync();
+            var stderr = p.StandardError.ReadToEndAsync();
+            if (!p.WaitForExit(60000)) { p.Kill(true); throw new TimeoutException("Wczytywanie przykładu trwało zbyt długo."); }
+            if (p.ExitCode != 0)
+                throw new InvalidOperationException(stderr.Result.Trim().Split('\n').LastOrDefault() ?? $"kod {p.ExitCode}");
+
+            string json = stdout.Result.Trim().Split('\n').Last();
+            using var doc = JsonDocument.Parse(json);
+            var r = doc.RootElement;
+            ImportFile = null;  // od teraz generujemy z danych w oknach
+            _model.LoadData();
+            OnPropertyChanged(nameof(TeacherCount));
+            OnPropertyChanged(nameof(RoomCount));
+            OnPropertyChanged(nameof(ClassCount));
+            OnPropertyChanged(nameof(ClassTypeCount));
+            ReloadSchoolConfig();
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"Wczytano {Path.GetFileName(file)} ({UkladPlanu.NazwaTypu(r.GetProperty("typ").GetString())}):");
+            sb.AppendLine($"klasy: {r.GetProperty("klas").GetInt32()}, przedmioty: {r.GetProperty("przedmiotow").GetInt32()}, " +
+                          $"nauczyciele: {r.GetProperty("nauczycieli").GetInt32()}, sale: {r.GetProperty("sal").GetInt32()}, " +
+                          $"godzin lekcyjnych: {r.GetProperty("godzin_lekcyjnych").GetInt32()}");
+            if (r.TryGetProperty("kopia", out var k) && k.ValueKind == JsonValueKind.String)
+                sb.AppendLine($"\nPoprzednie dane zapisano w: {k.GetString()}");
+            var ostrz = r.GetProperty("ostrzezenia").EnumerateArray().Select(x => "• " + x.GetString()).ToList();
+            if (ostrz.Count > 0)
+                sb.AppendLine("\nUwagi:\n" + string.Join("\n", ostrz));
+            return sb.ToString();
         }
 
         // ---------------- generowanie ----------------
@@ -277,7 +313,7 @@ namespace Frontend.ViewModels
             {
                 FileName = "python",
                 Arguments = $"-m silnik --wejscie \"{input}\" --typ {typ} --wyjscie \"{plansPath}\" --czas {limit}" +
-                            $" --metoda {_selectedMethod} --konfiguracja \"{UstawieniaSzkoly.Sciezka}\"",
+                            $" --konfiguracja \"{UstawieniaSzkoly.Sciezka}\"",
                 WorkingDirectory = backend,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -292,7 +328,7 @@ namespace Frontend.ViewModels
             using var process = new Process { StartInfo = startInfo };
             process.OutputDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); AppendLog(e.Data); } };
             process.ErrorDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); AppendLog(e.Data); } };
-            AppendLog($"Start: {UkladPlanu.NazwaTypu(typ)}, metoda: {Methods.Find(x => x.Key == _selectedMethod).Value}, limit {limit} s");
+            AppendLog($"Start: {UkladPlanu.NazwaTypu(typ)}, algorytm genetyczny, limit {limit} s");
             process.Start();
             process.BeginOutputReadLine();
             process.BeginErrorReadLine();
