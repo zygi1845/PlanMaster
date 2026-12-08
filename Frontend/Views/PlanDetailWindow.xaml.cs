@@ -23,6 +23,7 @@ namespace Frontend.Views
         private bool _hasChanges = false;
         private PlansModel _draggedLesson;
         private Point _startPoint;
+        private string _zjazd; // " · Zn" dla studiów zaocznych: konflikty liczymy tylko w obrębie zjazdu
 
         public PlanDetailWindow(string itemName, string title, Dictionary<string, List<PlansModel>> scheduleData)
         {
@@ -30,6 +31,8 @@ namespace Frontend.Views
             UstawNaglowkiDni();
 
             this.Title = title;
+            var zjazd = System.Text.RegularExpressions.Regex.Match(itemName ?? "", @" · Z\d+$");
+            _zjazd = zjazd.Success ? zjazd.Value : null;
             this.PlanTitle = title;
             Hours = new ObservableCollection<HourRow>();
 
@@ -72,6 +75,9 @@ namespace Frontend.Views
             var naglowki = new[] { DayHeader0, DayHeader1, DayHeader2, DayHeader3, DayHeader4 };
             for (int i = 0; i < naglowki.Length; i++)
                 naglowki[i].Text = i < UkladPlanu.Dni.Count ? UkladPlanu.Dni[i] : "";
+            // nieużywane kolumny (np. studia zaoczne: tylko sobota i niedziela) chowamy
+            for (int i = 0; i < naglowki.Length; i++)
+                Resources["KolDnia" + i] = i < UkladPlanu.Dni.Count ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
         }
 
         private Dictionary<string, List<PlansModel>> DeepCopySchedule(Dictionary<string, List<PlansModel>> original)
@@ -225,6 +231,8 @@ namespace Frontend.Views
                     foreach (JsonProperty planProperty in document.RootElement.EnumerateObject())
                     {
                         string planName = planProperty.Name;
+                        if (_zjazd != null && !planName.EndsWith(_zjazd))
+                            continue;
 
                         if (planProperty.Value.ValueKind != JsonValueKind.Array)
                             continue;

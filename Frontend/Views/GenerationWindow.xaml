@@ -127,7 +127,7 @@
         <Border Grid.Column="1" Grid.Row="1" Grid.RowSpan="3"
                 Background="#85C1E9" CornerRadius="10" Padding="10" Margin="10,0,0,0"
                 VerticalAlignment="Top" HorizontalAlignment="Right"
-                Width="120">
+                Width="135">
             <StackPanel Orientation="Vertical">
                 <TextBlock Text="Nawigacja" FontWeight="Bold" FontSize="16" Margin="0,0,0,10" Foreground="White"/>
                 <Button Content="Plan godzinowy" Style="{StaticResource NavigationButtonStyle}" Click="HourPlanWindow_Click"/>
