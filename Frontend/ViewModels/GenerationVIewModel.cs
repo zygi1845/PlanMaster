@@ -1,4 +1,4 @@
-using Frontend.Models;
+﻿using Frontend.Models;
 using System.Windows;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -135,17 +135,10 @@ namespace Frontend.ViewModels
 
         public List<KeyValuePair<string, string>> Methods { get; } = Frontend.Views.SettingsWindow.Metody;
 
-        private string _selectedMethod = "ag";
-        public string SelectedMethod
-        {
-            get => _selectedMethod;
-            set
-            {
-                _selectedMethod = value ?? "ag";
-                OnPropertyChanged();
-                SaveSchoolConfig();
-            }
-        }
+        // PlanMaster NN: metoda na stałe, bez wyboru w oknie
+        private readonly string _selectedMethod = "hybryda";
+        public string SelectedMethod => _selectedMethod;
+        public string MethodName => Methods.Find(x => x.Key == _selectedMethod).Value;
 
         private string _networkStatus = "";
         public string NetworkStatus
@@ -194,9 +187,6 @@ namespace Frontend.ViewModels
                     _selectedSchoolType = t;
                 if (int.TryParse(konf["LimitCzasu"]?.ToString(), out int l))
                     _timeLimit = Math.Max(10, l);
-                string m = UstawieniaSzkoly.Algorytm(konf, "metoda", "ag");
-                if (Methods.Exists(x => x.Key == m))
-                    _selectedMethod = m;
                 string katalog = UstawieniaSzkoly.KatalogModeli(konf);
                 NetworkStatus = UstawieniaSzkoly.StatusSieci(katalog, "nn_a.pt", "NN-A") + Environment.NewLine +
                                 UstawieniaSzkoly.StatusSieci(katalog, "nn_b.pt", "NN-B");

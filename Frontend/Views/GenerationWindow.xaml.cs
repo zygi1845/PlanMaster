@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Input;
 using System;
 using System.Diagnostics;
@@ -283,6 +283,13 @@ namespace Frontend.Views
         private void LogBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
         {
             LogBox.ScrollToEnd();
+        }
+
+        private void NetworkWindow_Click(object sender, RoutedEventArgs e)
+        {
+            new NetworkWindow { Owner = this }.ShowDialog();
+            if (DataContext is Frontend.ViewModels.GenerationViewModel vm)
+                vm.ReloadSchoolConfig();
         }
 
         private void SettingsWindow_Click(object sender, RoutedEventArgs e)

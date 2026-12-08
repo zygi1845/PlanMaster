@@ -14,6 +14,7 @@ import time
 from dataclasses import dataclass
 
 from .model import Instancja, Zdarzenie
+from .nn import cechy_kandydatow
 from .ocena import Gen, Stan, konflikty_rodzin, miekkie, zbuduj_stan
 from .profile import WAGA_TWARDA, Profil
 from .zdarzenia import zbuduj_zdarzenia
@@ -44,15 +45,16 @@ class Parametry:
     udzial_szlifu: float = 0.25          # część czasu na szlifowanie najlepszego planu
     seed: int | None = None
     bez_poprawy_stop: int = 80           # pokolenia bez poprawy (przy zerze naruszeń twardych)
-    metoda: str = "ag"                   # ag (domyślnie) / nn_a / hybryda / hybryda_ls
+    metoda: str = "hybryda"              # PlanMaster NN: hybryda (domyślnie) / nn_a / hybryda_ls / ag
     katalog_modeli: str | None = None    # nn_a.pt, nn_b.pt
+    temperatura_nn: float = 0.0          # 0 = NN-A wybiera najlepszego kandydata, > 0 = losuje (różnorodność)
 
 
 METODY = {
-    "ag": "Sam algorytm genetyczny (losowa populacja startowa)",
-    "nn_a": "Sama sieć NN-A (budowa planu, najlepsza z wielu prób)",
     "hybryda": "Hybryda: NN-A → algorytm genetyczny → NN-B",
+    "nn_a": "Sama sieć NN-A (budowa planu, najlepsza z wielu prób)",
     "hybryda_ls": "NN-A → algorytm genetyczny → przeszukiwanie lokalne (zamiast NN-B)",
+    "ag": "Sam algorytm genetyczny (losowa populacja startowa)",
 }
 
 
@@ -70,7 +72,8 @@ class AlgorytmGenetyczny:
             self.rodziny.setdefault(e.rodzina, []).append(e.idx)
         self.historia: list[dict] = []
         from .nn import wczytaj_polityki
-        self.nn_a, self.nn_b = wczytaj_polityki(self.par.katalog_modeli)
+        self.nn_a, self.nn_b = wczytaj_polityki(self.par.katalog_modeli, self.par.temperatura_nn, self.par.seed)
+        self.postep = 1.0                 # część ułożonych zdarzeń (cecha dla NN-A)
 
     # ------------------------------------------------------------------
     def _ocen(self, o: Osobnik, stan: Stan | None = None) -> Osobnik:
@@ -89,7 +92,7 @@ class AlgorytmGenetyczny:
             kand = list(starty)
         if obecne is not None:
             kand.append((obecne[0], obecne[1]))
-        geny, koszty, cechy = [], [], []
+        geny, koszty, surowe = [], [], []
         D, S = self.inst.siatka.D, self.inst.siatka.S
         for d, s in kand:
             obecny = obecne is not None and (d, s) == (obecne[0], obecne[1])
@@ -98,17 +101,22 @@ class AlgorytmGenetyczny:
             ks = e.koszt_startu.get((d, s), 0.0)
             geny.append((d, s, sale))
             koszty.append(WAGA_TWARDA * h + ks + self.rng.random())
-            if polityka is not None and polityka.jest_siecia:
-                cechy.append([h, ks, d / max(1, D), s / max(1, S), e.dl, len(e.kursy), float(obecny)])
+            surowe.append((h, ks, d, s, obecny))
         if polityka is None:
             return geny[min(range(len(koszty)), key=koszty.__getitem__)]
+        cechy = []
+        if polityka.jest_siecia:
+            cechy = cechy_kandydatow(surowe, [WAGA_TWARDA * h + ks for h, ks, *_ in surowe], D, S, e.dl,
+                                     len(e.kursy), self.postep if obecne is None else 1.0, len(starty))
         return geny[polityka.wybierz(cechy, koszty)]
 
     def _konstrukcja(self) -> Osobnik:
         st = Stan(self.inst, self.zd, self.kg, self.kn)
         kolejnosc = sorted(self.zd, key=lambda e: -(e.priorytet + 3 * self.rng.random()))
-        for e in kolejnosc:
+        for i, e in enumerate(kolejnosc):
+            self.postep = i / len(kolejnosc)
             st.wstaw(e, self._najlepsze_miejsce(st, e, polityka=self.nn_a))
+        self.postep = 1.0
         o = Osobnik([st.poz[e.idx] for e in self.zd])
         self._napraw(o, st, self.par.kroki_naprawy * 3)
         return self._ocen(o, st)
@@ -222,7 +230,7 @@ class AlgorytmGenetyczny:
         if not self.zd:
             return Osobnik([], 0.0)
 
-        metoda = par.metoda if par.metoda in METODY else "ag"
+        metoda = par.metoda if par.metoda in METODY else "hybryda"
         self.log(f"Metoda: {METODY[metoda]}")
         if metoda != "ag":
             self.log(self.nn_a.opis)

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -31,17 +31,15 @@ namespace Frontend.Views
 
         public static readonly List<KeyValuePair<string, string>> Metody = new()
         {
-            new("ag", "Algorytm genetyczny (domyślnie)"),
-            new("hybryda", "Do porównań: NN-A → AG → NN-B"),
-            new("hybryda_ls", "Do porównań: NN-A → AG → przesz. lokalne"),
-            new("nn_a", "Do porównań: sama sieć NN-A"),
+            // PlanMaster NN: metoda ustalona na stałe (inne aplikacje porównania mają własne metody)
+            new("hybryda", "Sieci neuronowe: NN-A → AG → NN-B"),
         };
 
         static readonly Dictionary<string, string> OpisyMetod = new()
         {
-            ["hybryda"] = "Populację startową budują wielokrotne przebiegi NN-A, potem algorytm genetyczny (selekcja turniejowa, krzyżowanie, mutacja, naprawa), na końcu NN-B poprawia najlepszy plan. Wariant tylko do porównania w pracy.",
+            ["hybryda"] = "Populację startową budują wielokrotne przebiegi NN-A, potem algorytm genetyczny (selekcja turniejowa, krzyżowanie, mutacja, naprawa), na końcu NN-B poprawia najlepszy plan. Metoda ustalona na stałe w PlanMaster NN; sieci trenujesz w oknie „Sieć neuronowa”.",
             ["hybryda_ls"] = "Jak hybryda, ale końcowe poprawianie robi klasyczne przeszukiwanie lokalne zamiast NN-B (do porównania NN-B z przeszukiwaniem lokalnym).",
-            ["ag"] = "Sam algorytm genetyczny, bez sieci: losowa populacja startowa, selekcja turniejowa, krzyżowanie, mutacja i naprawa konfliktów. Metoda domyślna.",
+            ["ag"] = "Sam algorytm genetyczny, bez sieci: losowa populacja startowa, selekcja turniejowa, krzyżowanie, mutacja i naprawa konfliktów. Te same ograniczenia i ta sama funkcja oceny – wariant do porównania z sieciami.",
             ["nn_a"] = "Bez algorytmu genetycznego: NN-A buduje plan wiele razy w limicie czasu, wynikiem jest najlepszy.",
         };
 
@@ -57,6 +55,7 @@ namespace Frontend.Views
             ("elita", "Elita", "2", "Najlepsze plany przechodzące bez zmian do następnego pokolenia"),
             ("kroki_naprawy", "Kroki naprawy (min-conflict)", "40", "Ile przesunięć naprawczych na potomka"),
             ("kandydatow", "Kandydatów na miejsce", "24", "Ile miejsc ocenia konstrukcja / NN-A przy wstawianiu zajęć"),
+            ("temperatura_nn", "Temperatura NN-A", "0", "0 = NN-A zawsze wybiera najlepszy termin wg sieci; > 0 (np. 0,5) = losuje, populacja startowa bardziej zróżnicowana"),
             ("udzial_szlifu", "Udział czasu na NN-B / przesz. lokalne", "0,25", "Część limitu czasu na końcowe poprawianie"),
             ("bez_poprawy_stop", "Stop po pokoleniach bez poprawy", "80", "Gdy nie ma naruszeń twardych"),
             ("seed", "Ziarno losowania", "", "Puste = losowe; ta sama liczba = powtarzalny wynik"),
@@ -248,8 +247,8 @@ namespace Frontend.Views
             }
 
             var alg = _konf["Algorytm"] as JsonObject ?? new JsonObject();
-            MetodaCombo.SelectedValue = alg["metoda"]?.ToString() ?? "ag";
-            if (MetodaCombo.SelectedIndex < 0) MetodaCombo.SelectedValue = "ag";
+            MetodaCombo.SelectedValue = alg["metoda"]?.ToString() ?? "hybryda";
+            if (MetodaCombo.SelectedIndex < 0) MetodaCombo.SelectedValue = "hybryda";
             foreach (var (klucz, tb) in _polaAlgorytmu)
                 tb.Text = Tekst(alg[klucz]);
             if (string.IsNullOrEmpty(_polaAlgorytmu["limit_czasu"].Text) && _konf["LimitCzasu"] != null)
@@ -287,7 +286,7 @@ namespace Frontend.Views
 
         private void MetodaCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            string m = MetodaCombo.SelectedValue as string ?? "ag";
+            string m = MetodaCombo.SelectedValue as string ?? "hybryda";
             MetodaOpis.Text = OpisyMetod.TryGetValue(m, out var o) ? o : "";
         }
 
@@ -323,7 +322,7 @@ namespace Frontend.Views
         private void AlgorytmDomyslne_Click(object sender, RoutedEventArgs e)
         {
             foreach (var tb in _polaAlgorytmu.Values) tb.Text = "";
-            MetodaCombo.SelectedValue = "ag";
+            MetodaCombo.SelectedValue = "hybryda";
         }
 
         // ------------------------------------------------------------ zapis
@@ -379,7 +378,7 @@ namespace Frontend.Views
             }
 
             // algorytm
-            var alg = new JsonObject { ["metoda"] = MetodaCombo.SelectedValue as string ?? "ag" };
+            var alg = new JsonObject { ["metoda"] = MetodaCombo.SelectedValue as string ?? "hybryda" };
             foreach (var (klucz, tb) in _polaAlgorytmu)
             {
                 string w = tb.Text.Trim();
