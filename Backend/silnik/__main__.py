@@ -20,11 +20,9 @@ def main(argv=None):
                     help="typ szkoły (domyślnie: z school_config.json / meta pliku / lo)")
     ap.add_argument("--wyjscie", default="plany", help="katalog na wyniki")
     ap.add_argument("--czas", type=float, default=None, help="limit czasu w sekundach")
-    ap.add_argument("--populacja", type=int, default=None)
-    ap.add_argument("--pokolenia", type=int, default=None)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--metoda", choices=sorted(METODY), default=None,
-                    help="PlanMaster NN: hybryda (NN-A→AG→NN-B, domyślnie); pozostałe tylko do testów z wiersza poleceń")
+                    help="PlanMaster NN ma jedną metodę: siec (NN-A buduje plan, NN-B go poprawia, bez AG)")
     ap.add_argument("--modele", default=None, help="katalog z nn_a.pt / nn_b.pt")
     ap.add_argument("--konfiguracja", default=None,
                     help="school_config.json z okna Ustawienia (typ, profil, parametry algorytmu)")
@@ -59,7 +57,7 @@ def main(argv=None):
             konf = json.load(f)
     par = parametry_z_konfiguracji(konf or {})
     par.limit_czasu = a.czas if a.czas is not None else par.limit_czasu
-    for k in ("populacja", "pokolenia", "seed", "metoda"):
+    for k in ("seed", "metoda"):
         if getattr(a, k) is not None:
             setattr(par, k, getattr(a, k))
     if a.modele:

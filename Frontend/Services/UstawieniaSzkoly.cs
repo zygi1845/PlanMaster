@@ -11,7 +11,7 @@ namespace Frontend.Services
 {
     /// <summary>
     /// Plik school_config.json: typ szkoły, dni, zjazdy, nadpisania profilu ograniczeń
-    /// i parametry algorytmu genetycznego. Czytany przez silnik (Backend/silnik).
+    /// i parametry układania planu siecią. Czytany przez silnik (Backend/silnik).
     /// </summary>
     public static class UstawieniaSzkoly
     {

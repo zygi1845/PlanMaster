@@ -135,7 +135,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="12">
                         <TextBlock TextWrapping="Wrap" Margin="0,0,0,10" FontStyle="Italic"
-                                   Text="PlanMaster NN układa plan na stałe metodą z sieciami: NN-A buduje populację startową, algorytm genetyczny ją ulepsza (selekcja turniejowa, krzyżowanie, mutacja, naprawa konfliktów), NN-B poprawia najlepszy plan. Ograniczenia, wagi i funkcja oceny są te same co w wersji z samym AG. Sieci trenujesz w oknie „Sieć neuronowa”. Puste pole = wartość domyślna."/>
+                                   Text="PlanMaster NN układa plan wyłącznie siecią neuronową, bez algorytmu genetycznego: NN-A wielokrotnie buduje plan (zostaje najlepszy), potem NN-B go poprawia. Ograniczenia, wagi i funkcja oceny są te same co w programie z samym AG. Sieci trenujesz w oknie „Sieć neuronowa”. Puste pole = wartość domyślna."/>
                         <Grid x:Name="AlgorytmGrid">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="280"/>

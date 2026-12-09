@@ -76,11 +76,10 @@ class Zadanie:
         self.start_b: list | None = None          # plan startowy NN-B (walidacja, stały)
 
     def ocena(self, geny, st=None) -> tuple[float, int, float]:
-        a = self.alg
-        if st is None:
-            st = zbuduj_stan(a.inst, a.zd, a.kg, a.kn, geny)
-        m, _ = miekkie(a.inst, a.profil, a.zd, geny)
-        return -(WAGA_TWARDA * st.twarde + m), st.twarde, m
+        """Ta sama funkcja oceny co przy układaniu planu (ocena.py / profile.py)."""
+        from .algorytm import Osobnik
+        o = self.alg._ocen(Osobnik(list(geny)), st)
+        return o.fitness, o.twarde, o.miekkie
 
 
 def _z_generatora(d: dict, ile: int, seed0: int, kandydatow: int, log) -> list[Zadanie]:
@@ -208,33 +207,28 @@ def epizod_a(z: Zadanie, polityka, seed: int) -> tuple[list[float], float, int, 
     geny = [st.poz[e.idx] for e in a.zd]
     fit, tw, m = z.ocena(geny, st)
     if nagrody:
-        nagrody[-1] += -(m - suma_ks) / z.n          # suma nagród = fitness / liczba zdarzeń
+        # nagrody w krokach to tylko przybliżenie (nowe kolizje i kara startu); poprawka na końcu
+        # sprawia, że suma nagród = funkcja oceny planu / liczba zdarzeń
+        nagrody[-1] += fit / z.n - sum(nagrody)
     return nagrody, fit, tw, m
 
 
 def plan_startowy_b(z: Zadanie, seed: int) -> list:
-    """Plan do poprawiania: zachłanna budowa z naprawą (jak populacja startowa hybrydy)."""
+    """Plan do poprawiania przez NN-B: budowa jak NN-A, tu polityką zastępczą (zachłanną) bez naprawy,
+    więc w planie mogą zostać kolizje – NN-B uczy się je usuwać."""
     a = z.alg
     a.rng.seed(seed)
-    zapas, a.nn_a = a.nn_a, None
-    try:
-        st = Stan(a.inst, a.zd, a.kg, a.kn)
-        kolejnosc = sorted(a.zd, key=lambda e: -(e.priorytet + 3 * a.rng.random()))
-        for e in kolejnosc:
-            st.wstaw(e, a._najlepsze_miejsce(st, e))
-        geny = [st.poz[e.idx] for e in a.zd]
-        from .algorytm import Osobnik
-        o = Osobnik(geny)
-        a._napraw(o, st, a.par.kroki_naprawy * 3)
-        return o.geny
-    finally:
-        a.nn_a = zapas
+    st = Stan(a.inst, a.zd, a.kg, a.kn)
+    kolejnosc = sorted(a.zd, key=lambda e: -(e.priorytet + 3 * a.rng.random()))
+    for e in kolejnosc:
+        st.wstaw(e, a._najlepsze_miejsce(st, e))
+    return [st.poz[e.idx] for e in a.zd]
 
 
 def epizod_b(z: Zadanie, geny: list, polityka, kroki: int, seed: int) -> tuple[list[float], float, float]:
-    """Poprawianie planu: losowe zdarzenie -> polityka wybiera miejsce; ruch gorszy jest cofany.
-    polityka None = przeszukiwanie lokalne (losowe miejsce), jak w aplikacji bez NN-B.
-    Zwraca (nagrody, fitness na starcie, fitness na końcu)."""
+    """Poprawianie planu tak jak w programie: zdarzenie (przy kolizjach częściej kolidujące) ->
+    polityka wybiera miejsce; ruch gorszy jest cofany. polityka None = losowe przesunięcia
+    (polityka zastępcza bez NN-B). Zwraca (nagrody, fitness na starcie, fitness na końcu)."""
     a = z.alg
     a.rng.seed(seed)
     st = zbuduj_stan(a.inst, a.zd, a.kg, a.kn, geny)
@@ -242,8 +236,11 @@ def epizod_b(z: Zadanie, geny: list, polityka, kroki: int, seed: int) -> tuple[l
     fit = fit0
     nagrody: list[float] = []
     lista = getattr(polityka, "kroki", None)
-    for _ in range(kroki):
-        e = a.rng.choice(a.zd)
+    konfl = a.kolidujace(st)
+    for k in range(kroki):
+        if k % 50 == 49:
+            konfl = a.kolidujace(st)
+        e = a.wybierz_zdarzenie(st, konfl)
         stare = st.poz[e.idx]
         st.usun(e)
         przed = len(lista) if lista is not None else 0
@@ -260,9 +257,7 @@ def epizod_b(z: Zadanie, geny: list, polityka, kroki: int, seed: int) -> tuple[l
                 nagrody.append(0.0)
             continue
         st.wstaw(e, nowy)
-        g = [st.poz[x.idx] for x in a.zd]
-        m, _ = miekkie(a.inst, a.profil, a.zd, g)
-        f2 = -(WAGA_TWARDA * st.twarde + m)
+        f2, _, _ = z.ocena([st.poz[x.idx] for x in a.zd], st)
         if zapisany:
             nagrody.append((f2 - fit) / z.n)
         if f2 >= fit:

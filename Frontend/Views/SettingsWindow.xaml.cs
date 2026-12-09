@@ -16,7 +16,7 @@ namespace Frontend.Views
     /// <summary>
     /// Ustawienia zapisywane w school_config.json: typ szkoły, dni, zjazdy, nadpisania profilu
     /// ograniczeń (lista parametrów z Backend/silnik/profile_ui.json) i parametry algorytmu
-    /// (parametry algorytmu genetycznego).
+    /// (parametry układania planu siecią NN-A / NN-B).
     /// </summary>
     public partial class SettingsWindow : Window
     {
@@ -34,17 +34,10 @@ namespace Frontend.Views
         static readonly (string Klucz, string Etykieta, string Domyslnie, string Opis)[] ParametryAlgorytmu =
         {
             ("limit_czasu", "Limit czasu [s]", "120", "Czas na całe układanie planu"),
-            ("populacja", "Wielkość populacji", "24", "Liczba planów w populacji AG (dla dużych instancji zmniejszana automatycznie)"),
-            ("pokolenia", "Maks. liczba pokoleń", "400", "AG kończy się też po limicie czasu"),
-            ("p_krzyzowania", "Prawdopodobieństwo krzyżowania", "0,8", "0–1"),
-            ("p_mutacji", "Prawdopodobieństwo mutacji", "0,4", "0–1"),
-            ("turniej", "Rozmiar turnieju", "3", "Selekcja turniejowa"),
-            ("elita", "Elita", "2", "Najlepsze plany przechodzące bez zmian do następnego pokolenia"),
-            ("kroki_naprawy", "Kroki naprawy (min-conflict)", "40", "Ile przesunięć naprawczych na potomka"),
-            ("kandydatow", "Kandydatów na miejsce", "24", "Ile miejsc ocenia budowa planu startowego i naprawa przy wstawianiu zajęć"),
-            ("temperatura_nn", "Temperatura NN-A", "0", "0 = NN-A zawsze wybiera najlepszy termin wg sieci; > 0 (np. 0,5) = losuje, populacja startowa bardziej zróżnicowana"),
-            ("udzial_szlifu", "Udział czasu na NN-B", "0,25", "Część limitu czasu na końcowe poprawianie planu przez NN-B"),
-            ("bez_poprawy_stop", "Stop po pokoleniach bez poprawy", "80", "Gdy nie ma naruszeń twardych"),
+            ("udzial_szlifu", "Udział czasu na NN-B", "0,5", "Część limitu czasu na poprawianie planu przez NN-B; reszta to budowy planu przez NN-A"),
+            ("kandydatow", "Kandydatów na miejsce", "24", "Ile terminów ocenia sieć przy jednym wyborze"),
+            ("temperatura_nn", "Temperatura NN-A", "0,3", "0 = NN-A zawsze wybiera najlepszy termin wg sieci; > 0 = losuje, kolejne budowy planu się różnią"),
+            ("udzial_kolizji_nn_b", "NN-B: udział zajęć w kolizji", "0,5", "Jak często NN-B przesuwa zajęcia biorące udział w kolizji (gdy kolizje są)"),
             ("seed", "Ziarno losowania", "", "Puste = losowe; ta sama liczba = powtarzalny wynik"),
         };
 

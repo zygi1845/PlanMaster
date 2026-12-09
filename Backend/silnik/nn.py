@@ -1,9 +1,9 @@
 """Sieci NN-A i NN-B (PlanMaster NN).
 
-NN-A wybiera termin dla kolejnego zdarzenia przy budowie planu (populacja startowa AG albo
-sama budowa planu), NN-B wybiera ruchy poprawiające najlepszy plan z AG. Obie sieci są
+NN-A buduje plan (wybiera termin dla kolejnych zajęć), NN-B wybiera ruchy poprawiające
+najlepszy zbudowany plan. Algorytmu genetycznego w tym programie nie ma. Obie sieci są
 trenowane w aplikacji (okno „Sieć neuronowa”, moduł silnik.trening) uczeniem ze wzmocnieniem:
-nagroda = −kara z funkcji oceny AG, dane treningowe z generatora szkolny-kreator.
+nagroda = −kara ze wspólnej funkcji oceny (ta sama co w programie AG), dane treningowe z generatora szkolny-kreator.
 
 Modele zapisywane są jako TorchScript (nn_a.pt, nn_b.pt) z opisem w nn_meta.json.
 Gdy pliku albo PyTorcha nie ma, używana jest polityka zastępcza (NN-A: zachłanna,

@@ -134,8 +134,8 @@ namespace Frontend.ViewModels
 
         // ---------------- metoda (PlanMaster NN: na stałe) i stan sieci ----------------
 
-        public const string Method = "hybryda";
-        public string MethodName => "Sieci neuronowe: NN-A → AG → NN-B";
+        public const string Method = "siec";
+        public string MethodName => "Sama sieć neuronowa: NN-A buduje, NN-B poprawia";
 
         private string _networkStatus = "";
         public string NetworkStatus
@@ -345,7 +345,7 @@ namespace Frontend.ViewModels
             using var process = new Process { StartInfo = startInfo };
             process.OutputDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); AppendLog(e.Data); } };
             process.ErrorDataReceived += (s, e) => { if (e.Data != null) { lock (output) output.AppendLine(e.Data); AppendLog(e.Data); } };
-            AppendLog($"Start: {UkladPlanu.NazwaTypu(typ)}, algorytm genetyczny, limit {limit} s");
+            AppendLog($"Start: {UkladPlanu.NazwaTypu(typ)}, sama sieć neuronowa (NN-A, NN-B), limit {limit} s");
             process.Start();
             process.BeginOutputReadLine();
             process.BeginErrorReadLine();

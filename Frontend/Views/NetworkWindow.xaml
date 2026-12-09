@@ -44,8 +44,8 @@
             <StackPanel x:Name="PanelUstawien">
                 <Border Style="{StaticResource PmPanel}" Margin="0,0,0,10">
                     <TextBlock TextWrapping="Wrap" Foreground="#1B2631">
-                        NN-A buduje plan (wybiera termin dla kolejnych zajęć), NN-B poprawia najlepszy plan z algorytmu
-                        genetycznego. Obie uczą się ze wzmocnieniem: nagrodą jest ta sama funkcja oceny co w samym AG
+                        NN-A buduje plan (wybiera termin dla kolejnych zajęć), NN-B poprawia najlepszy zbudowany plan.
+                        Algorytmu genetycznego tu nie ma. Obie sieci uczą się ze wzmocnieniem: nagrodą jest ta sama funkcja oceny co w programie AG
                         (te same ograniczenia twarde, wagi i kary miękkie). Dane treningowe tworzy generator szkolny-kreator,
                         bez zewnętrznych zbiorów danych.
                     </TextBlock>
