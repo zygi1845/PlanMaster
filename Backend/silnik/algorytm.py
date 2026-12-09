@@ -2,8 +2,12 @@
 
 - osobnik: dla każdego zdarzenia gen (dzień, slot startu, sale),
 - populacja startowa: losowo-zachłanna konstrukcja (zdarzenia najtrudniejsze najpierw),
-- selekcja turniejowa, krzyżowanie równomierne po kursach (wszystkie wystąpienia kursu
-  od jednego rodzica), mutacja przesuwająca zdarzenie albo zmieniająca salę,
+- ocena wg katalogu: kara = 1000 × kolizje + 10 × średnie + lekkie (fitness = −kara),
+- selekcja turniejowa, krzyżowanie równomierne (każdy gen (termin, sale) od jednego z rodziców
+  z prawdopodobieństwem 0,5),
+- mutacja: dziecko mutowane z p = 0,2; każdy gen z p = 2/G (co najmniej jeden), jeden z trzech
+  ruchów po 1/3: przeniesienie terminu, zmiana sali, zamiana terminów dwóch zajęć,
+- koniec po S = 50 pokoleniach bez poprawy (albo po limicie czasu),
 - naprawa: kilkanaście kroków min-konfliktów na każdym potomku,
 - na końcu szlifowanie najlepszego planu pod kątem ograniczeń miękkich.
 """
@@ -14,8 +18,8 @@ import time
 from dataclasses import dataclass
 
 from .model import Instancja, Zdarzenie
-from .ocena import Gen, Stan, konflikty_rodzin, miekkie, zbuduj_stan
-from .profile import WAGA_TWARDA, Profil
+from .ocena import Gen, Stan, konflikty_rodzin, ocen, zbuduj_stan
+from .profile import MNOZNIK_SREDNICH, WAGA_TWARDA, Profil
 from .zdarzenia import zbuduj_zdarzenia
 
 
@@ -23,11 +27,20 @@ from .zdarzenia import zbuduj_zdarzenia
 class Osobnik:
     geny: list[Gen]
     fitness: float = float("-inf")
-    twarde: int = 0
-    miekkie: float = 0.0
+    twarde: float = 0          # kolizje (H1, H2, H3, H13)
+    srednie: float = 0.0       # punkty średnie (przed mnożnikiem 10)
+    lekkie: float = 0.0        # punkty lekkie
+
+    @property
+    def miekkie(self) -> float:
+        return MNOZNIK_SREDNICH * self.srednie + self.lekkie
+
+    def opis(self) -> str:
+        return (f"kolizje={self.twarde:g}, średnie={self.srednie:.1f}, lekkie={self.lekkie:.1f}, "
+                f"kara={-self.fitness:.1f}")
 
     def kopia(self) -> "Osobnik":
-        return Osobnik(list(self.geny), self.fitness, self.twarde, self.miekkie)
+        return Osobnik(list(self.geny), self.fitness, self.twarde, self.srednie, self.lekkie)
 
 
 @dataclass
@@ -35,7 +48,8 @@ class Parametry:
     populacja: int = 24
     pokolenia: int = 400
     p_krzyzowania: float = 0.8
-    p_mutacji: float = 0.4
+    p_mutacji: float = 0.2               # p_dziecko: prawdopodobieństwo mutacji potomka
+    p_genu: float | None = None          # None = 2/G (G = liczba genów), co najmniej jeden gen
     turniej: int = 3
     elita: int = 2
     kroki_naprawy: int = 40
@@ -43,7 +57,7 @@ class Parametry:
     limit_czasu: float = 120.0           # sekundy na całość
     udzial_szlifu: float = 0.25          # część czasu na szlifowanie najlepszego planu
     seed: int | None = None
-    bez_poprawy_stop: int = 80           # pokolenia bez poprawy (przy zerze naruszeń twardych)
+    bez_poprawy_stop: int = 50           # stagnacja S: pokolenia bez poprawy
 
 
 
@@ -61,14 +75,13 @@ class AlgorytmGenetyczny:
         for e in self.zd:
             self.rodziny.setdefault(e.rodzina, []).append(e.idx)
         self.historia: list[dict] = []
+        self._domena = [set(e.starty) for e in self.zd]
+        self.okienka = profil.tryb in ("SP", "LO")   # H13 liczone też przyrostowo w Stanie
 
     # ------------------------------------------------------------------
     def _ocen(self, o: Osobnik, stan: Stan | None = None) -> Osobnik:
-        if stan is None:
-            stan = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, o.geny)
-        m, _ = miekkie(self.inst, self.profil, self.zd, o.geny)
-        o.twarde, o.miekkie = stan.twarde, m
-        o.fitness = -(WAGA_TWARDA * stan.twarde + m)
+        o.fitness, o.twarde, o.srednie, o.lekkie = ocen(self.inst, self.profil, self.zd, self.kg, self.kn,
+                                                        o.geny, stan)
         return o
 
     def _najlepsze_miejsce(self, st: Stan, e: Zdarzenie, obecne: Gen | None = None) -> Gen:
@@ -90,7 +103,7 @@ class AlgorytmGenetyczny:
         return geny[min(range(len(koszty)), key=koszty.__getitem__)]
 
     def _konstrukcja(self) -> Osobnik:
-        st = Stan(self.inst, self.zd, self.kg, self.kn)
+        st = Stan(self.inst, self.zd, self.kg, self.kn, self.okienka)
         kolejnosc = sorted(self.zd, key=lambda e: -(e.priorytet + 3 * self.rng.random()))
         for e in kolejnosc:
             st.wstaw(e, self._najlepsze_miejsce(st, e))
@@ -134,30 +147,54 @@ class AlgorytmGenetyczny:
         return max(self.rng.sample(pop, min(self.par.turniej, len(pop))), key=lambda o: o.fitness)
 
     def _krzyzuj(self, a: Osobnik, b: Osobnik) -> Osobnik:
+        """Krzyżowanie równomierne: każdy gen (termin, sale) od rodzica b z p = 0,5."""
         if self.rng.random() > self.par.p_krzyzowania:
             return a.kopia()
-        geny = list(a.geny)
-        for idxs in self.rodziny.values():
-            if self.rng.random() < 0.5:
-                for i in idxs:
-                    geny[i] = b.geny[i]
-        return Osobnik(geny)
+        losuj = self.rng.random
+        return Osobnik([gb if losuj() < 0.5 else ga for ga, gb in zip(a.geny, b.geny)])
 
     def _mutuj(self, o: Osobnik) -> None:
+        """Mutacja dziecka (p_dziecko); każdy gen z p_gen = 2/G, co najmniej jeden.
+        Ruchy po 1/3: przeniesienie terminu, zmiana sali, zamiana terminów dwóch zajęć."""
         if self.rng.random() > self.par.p_mutacji:
             return
-        for _ in range(self.rng.randint(1, 3)):
-            e = self.rng.choice(self.zd)
-            d, s, sale = o.geny[e.idx]
-            if self.rng.random() < 0.7 or not any(len(k) > 1 for k in e.sale_kandydaci):
-                d, s = self.rng.choice(e.starty)
-            sale = tuple(self.rng.choice(k) if k else -1 for k in e.sale_kandydaci)
-            o.geny[e.idx] = (d, s, sale)
+        G = len(self.zd)
+        p_gen = self.par.p_genu if self.par.p_genu else 2.0 / G
+        wybrane = [i for i in range(G) if self.rng.random() < p_gen] or [self.rng.randrange(G)]
+        for i in wybrane:
+            e = self.zd[i]
+            d, s, sale = o.geny[i]
+            ruch = self.rng.randrange(3)
+            if ruch == 1 and any(len(k) > 1 for k in e.sale_kandydaci):
+                ci = self.rng.choice([c for c, k in enumerate(e.sale_kandydaci) if len(k) > 1])
+                sale = tuple(self.rng.choice(e.sale_kandydaci[ci]) if c == ci else r for c, r in enumerate(sale))
+                o.geny[i] = (d, s, sale)
+                continue
+            if ruch == 2 and self._zamien_terminy(o, e):
+                continue
+            d, s = self.rng.choice(e.starty)
+            o.geny[i] = (d, s, sale)
+
+    def _zamien_terminy(self, o: Osobnik, e: Zdarzenie) -> bool:
+        """Zamiana terminów z losowym zdarzeniem tej samej długości, jeśli oba terminy są w domenach."""
+        for _ in range(8):
+            f = self.rng.choice(self.zd)
+            if f is e or f.dl != e.dl:
+                continue
+            de, se, sale_e = o.geny[e.idx]
+            df, sf, sale_f = o.geny[f.idx]
+            if (de, se) == (df, sf):
+                continue
+            if (df, sf) in self._domena[e.idx] and (de, se) in self._domena[f.idx]:
+                o.geny[e.idx] = (df, sf, sale_e)
+                o.geny[f.idx] = (de, se, sale_f)
+                return True
+        return False
 
     # -- szlifowanie -------------------------------------------------------
     def _szlifuj(self, o: Osobnik, do_kiedy: float) -> Osobnik:
         """Przesunięcia pojedynczych zdarzeń bez nowych naruszeń twardych, przyjmowane gdy nie pogarszają oceny."""
-        st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, o.geny)
+        st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, o.geny, self.okienka)
         najl = self._ocen(o.kopia(), st)
         proby = 0
         while time.time() < do_kiedy:
@@ -173,10 +210,9 @@ class AlgorytmGenetyczny:
                 continue
             st.wstaw(e, (d, s, sale))
             geny = [st.poz[x.idx] for x in self.zd]
-            m, _ = miekkie(self.inst, self.profil, self.zd, geny)
-            fit = -(WAGA_TWARDA * st.twarde + m)
+            fit, kol, sr, lk = ocen(self.inst, self.profil, self.zd, self.kg, self.kn, geny, st)
             if fit >= najl.fitness:
-                najl = Osobnik(geny, fit, st.twarde, m)
+                najl = Osobnik(geny, fit, kol, sr, lk)
             else:
                 st.usun(e)
                 st.wstaw(e, stare)
@@ -203,7 +239,7 @@ class AlgorytmGenetyczny:
             if time.time() > koniec_ga and len(pop) >= 2:
                 break
         najl = max(pop, key=lambda o: o.fitness).kopia()
-        self.log(f"Populacja startowa: {len(pop)}, najlepszy: twarde={najl.twarde}, miękkie={najl.miekkie:.1f}")
+        self.log(f"Populacja startowa: {len(pop)}, najlepszy: {najl.opis()}")
 
         bez_poprawy = 0
         for gen in range(par.pokolenia):
@@ -214,7 +250,7 @@ class AlgorytmGenetyczny:
             while len(nowa) < len(pop):
                 dziecko = self._krzyzuj(self._turniej(pop), self._turniej(pop))
                 self._mutuj(dziecko)
-                st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, dziecko.geny)
+                st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, dziecko.geny, self.okienka)
                 self._napraw(dziecko, st, par.kroki_naprawy)
                 nowa.append(self._ocen(dziecko, st))
             pop = nowa
@@ -222,26 +258,27 @@ class AlgorytmGenetyczny:
             if biezacy.fitness > najl.fitness + 1e-9:
                 najl = biezacy.kopia()
                 bez_poprawy = 0
-                self.log(f"Pokolenie {gen}: twarde={najl.twarde}, miękkie={najl.miekkie:.1f}")
+                self.log(f"Pokolenie {gen}: {najl.opis()}")
             else:
                 bez_poprawy += 1
             if gen % 10 == 0:
-                self.historia.append({"pokolenie": gen, "twarde": najl.twarde, "miekkie": round(najl.miekkie, 2),
+                self.historia.append({"pokolenie": gen, "kolizje": najl.twarde, "srednie": round(najl.srednie, 2),
+                                      "lekkie": round(najl.lekkie, 2), "kara": round(-najl.fitness, 2),
                                       "czas": round(time.time() - t0, 2)})
-            if najl.twarde == 0 and bez_poprawy >= par.bez_poprawy_stop:
+            if bez_poprawy >= par.bez_poprawy_stop:
                 break
 
         # jeśli zostały naruszenia twarde: długa naprawa najlepszego planu
-        if najl.twarde > 0:
-            st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, najl.geny)
+        if najl.twarde > 0:  # naprawa usuwa kolizje H1–H3 (H13 poprawia szlifowanie)
+            st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, najl.geny, self.okienka)
             kand = najl.kopia()
             self._napraw(kand, st, 10 ** 7, do_kiedy=time.time() + par.limit_czasu * par.udzial_szlifu / 2)
             kand = self._ocen(kand, st)
             if kand.fitness > najl.fitness:
                 najl = kand
-            self.log(f"Naprawa końcowa: twarde={najl.twarde}")
+            self.log(f"Naprawa końcowa: kolizje={najl.twarde:g}")
         # szlifowanie: swój udział czasu (albo mniej, jeśli limit się kończy)
         najl = self._szlifuj(najl, min(t0 + par.limit_czasu, time.time() + par.limit_czasu * par.udzial_szlifu))
         self.czas = time.time() - t0
-        self.log(f"Koniec po {self.czas:.1f} s: twarde={najl.twarde}, miękkie={najl.miekkie:.1f}")
+        self.log(f"Koniec po {self.czas:.1f} s: {najl.opis()}")
         return najl

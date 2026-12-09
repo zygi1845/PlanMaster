@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -36,14 +36,15 @@ namespace Frontend.Views
             ("limit_czasu", "Limit czasu [s]", "120", "Czas na całe układanie planu"),
             ("populacja", "Wielkość populacji", "24", "Liczba planów w populacji AG (dla dużych instancji zmniejszana automatycznie)"),
             ("pokolenia", "Maks. liczba pokoleń", "400", "AG kończy się też po limicie czasu"),
-            ("p_krzyzowania", "Prawdopodobieństwo krzyżowania", "0,8", "0–1"),
-            ("p_mutacji", "Prawdopodobieństwo mutacji", "0,4", "0–1"),
+            ("p_krzyzowania", "Prawdopodobieństwo krzyżowania", "0,8", "Krzyżowanie równomierne: każdy gen od drugiego rodzica z p = 0,5"),
+            ("p_mutacji", "Prawdopodobieństwo mutacji dziecka", "0,2", "p_dziecko; ruchy po 1/3: przeniesienie terminu, zmiana sali, zamiana terminów"),
+            ("p_genu", "Prawdopodobieństwo mutacji genu", "", "Puste = 2/G (G = liczba genów), co najmniej jeden gen"),
             ("turniej", "Rozmiar turnieju", "3", "Selekcja turniejowa"),
             ("elita", "Elita", "2", "Najlepsze plany przechodzące bez zmian do następnego pokolenia"),
             ("kroki_naprawy", "Kroki naprawy (min-conflict)", "40", "Ile przesunięć naprawczych na potomka"),
             ("kandydatow", "Kandydatów na miejsce", "24", "Ile miejsc ocenia budowa planu startowego i naprawa przy wstawianiu zajęć"),
             ("udzial_szlifu", "Udział czasu na szlifowanie", "0,25", "Część limitu czasu na końcowe poprawianie"),
-            ("bez_poprawy_stop", "Stop po pokoleniach bez poprawy", "80", "Gdy nie ma naruszeń twardych"),
+            ("bez_poprawy_stop", "Stagnacja S (pokolenia bez poprawy)", "50", "AG kończy się po S pokoleniach bez poprawy"),
             ("seed", "Ziarno losowania", "", "Puste = losowe; ta sama liczba = powtarzalny wynik"),
         };
 

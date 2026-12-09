@@ -6,7 +6,8 @@ import os
 from collections import defaultdict
 
 from .model import NAZWA_TYGODNIA, Instancja, Zdarzenie
-from .ocena import Gen, miekkie, zbuduj_stan
+from .ocena import Gen, kary, zbuduj_stan
+from .profile import MNOZNIK_KOLIZJI, MNOZNIK_SREDNICH
 from .profile import Profil
 
 PELNE_NAZWY = {"Pn": "Poniedziałek", "Wt": "Wtorek", "Sr": "Środa", "Cz": "Czwartek",
@@ -103,7 +104,7 @@ def przydzialy(inst: Instancja, zd: list[Zdarzenie], geny: list[Gen]) -> list[di
 
 def raport(inst: Instancja, profil: Profil, zd, kg, kn, geny, alg=None) -> dict:
     st = zbuduj_stan(inst, zd, kg, kn, geny)
-    m, szcz = miekkie(inst, profil, zd, geny, szczegoly=True)
+    h13, sr, lk, szcz = kary(inst, profil, zd, geny, szczegoly=True)
     # rozbicie naruszeń twardych (pary liczone z obu stron, stąd // 2)
     twarde = defaultdict(int)
     for e in zd:
@@ -118,6 +119,8 @@ def raport(inst: Instancja, profil: Profil, zd, kg, kn, geny, alg=None) -> dict:
     twarde["kolizje_grup"] //= 2
     twarde["kolizje_nauczycieli"] //= 2
     twarde["sale_i_dostepnosc"] = st.twarde - twarde["kolizje_grup"] - twarde["kolizje_nauczycieli"]
+    twarde["okienka_uczniow_H13"] = round(h13, 2)
+    kolizje = st.twarde + h13
 
     # obciążenie nauczycieli vs pensum
     godz = defaultdict(float)
@@ -142,10 +145,15 @@ def raport(inst: Instancja, profil: Profil, zd, kg, kn, geny, alg=None) -> dict:
     wynik = {
         "typ_szkoly": inst.typ,
         "profil": profil.opis,
-        "naruszenia_twarde": st.twarde,
+        "naruszenia_twarde": round(kolizje),
         "naruszenia_twarde_rozbicie": dict(twarde),
-        "kara_miekka": round(m, 2),
-        "kara_miekka_rozbicie": szcz,
+        "kara_miekka": round(MNOZNIK_SREDNICH * sr + lk, 2),
+        "kara_miekka_rozbicie": {**szcz["srednie_pkt"], **szcz["lekkie_pkt"]},
+        "ocena": {
+            "wzor": f"{MNOZNIK_KOLIZJI} × kolizje + {MNOZNIK_SREDNICH} × średnie + lekkie",
+            "kolizje": round(kolizje, 2), "srednie_pkt": round(sr, 2), "lekkie_pkt": round(lk, 2),
+            "kara": round(MNOZNIK_KOLIZJI * kolizje + MNOZNIK_SREDNICH * sr + lk, 2),
+        },
         "zdarzen": len(zd),
         "kursow": len(inst.kursy),
         "ostrzezenia": sorted(set(inst.ostrzezenia)),

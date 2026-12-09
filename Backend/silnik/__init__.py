@@ -22,7 +22,7 @@ def parametry_z_konfiguracji(konf: dict, baza: Parametry | None = None) -> Param
                 v = v if isinstance(v, bool) else str(v).lower() in ("1", "true", "tak")
             elif isinstance(akt, int) or k == "seed":
                 v = int(float(str(v).replace(",", ".")))
-            elif isinstance(akt, float):
+            elif isinstance(akt, float) or k == "p_genu":
                 v = float(str(v).replace(",", "."))
             else:
                 v = str(v)

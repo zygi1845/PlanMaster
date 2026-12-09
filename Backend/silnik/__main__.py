@@ -62,7 +62,10 @@ def main(argv=None):
     najl, rap = uloz(a.wejscie, a.typ, a.wyjscie, par, log=log,
                      konfiguracja=konf if a.konfiguracja else None)
     print(f"Naruszenia twarde: {rap['naruszenia_twarde']} {rap['naruszenia_twarde_rozbicie']}")
-    print(f"Kara miękka: {rap['kara_miekka']} {rap['kara_miekka_rozbicie']}")
+    oc = rap["ocena"]
+    print(f"Ocena: kara {oc['kara']} = {oc['wzor']} (kolizje {oc['kolizje']}, średnie {oc['srednie_pkt']}, "
+          f"lekkie {oc['lekkie_pkt']})")
+    print(f"Kary średnie i lekkie [pkt]: { {k: v for k, v in rap['kara_miekka_rozbicie'].items() if v} }")
     for o in rap["ostrzezenia"][:10]:
         print("Ostrzeżenie:", o)
     print(f"Wyniki zapisane w: {a.wyjscie}")
