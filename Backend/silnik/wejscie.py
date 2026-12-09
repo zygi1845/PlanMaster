@@ -301,10 +301,7 @@ def z_plikow_planmaster(katalog: str, typ: str | None = None) -> tuple[Instancja
     if wagi:
         if not konf.get("TypSzkoly") and wagi.get("MaxHoursPerDay"):
             nadpisania["max_dziennie"] = int(wagi["MaxHoursPerDay"])
-        if wagi.get("MaxHoursWeight"):
-            nadpisania["waga_max_dziennie"] = max(float(wagi["MaxHoursWeight"]), 1.0) * 20
-        if wagi.get("BreaksWeight"):
-            nadpisania["waga_okienek_uczniow"] = float(wagi["BreaksWeight"]) * 8
+        # wagi kar są stałe (katalog ograniczeń); zmienia się je w oknie Ustawienia
     for k, v in (konf.get("Profil") or {}).items():
         nadpisania[k] = v
     return inst, nadpisania

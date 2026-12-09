@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from .model import BITY_TYGODNIA, Instancja, Kurs, Zdarzenie
-from .profile import Profil
+from .profile import MNOZNIK_SREDNICH, Profil
 
 RODZAJE_PRAKTYCZNE = ("prakty", "zawod")
 
@@ -12,6 +12,11 @@ RODZAJE_PRAKTYCZNE = ("prakty", "zawod")
 def czy_praktyczne(kurs: Kurs) -> bool:
     r = (kurs.rodzaj or "").lower()
     return any(p in r for p in RODZAJE_PRAKTYCZNE)
+
+
+def czy_wyklad(kurs: Kurs) -> bool:
+    r = (kurs.rodzaj or "").lower()
+    return r.startswith("wyk") or r in ("w", "lecture")
 
 
 def podziel_na_bloki(godziny: int, dozwolone: tuple[int, ...]) -> list[int]:
@@ -102,7 +107,8 @@ def _sale_dla_kursu(inst: Instancja, k: Kurs, rozmiar: int) -> list[int]:
     if not typu:
         inst.ostrzezenia.append(f"Kurs {k.id}: brak sali typu '{k.typ_sali}' – dopuszczono dowolną salę")
         typu = list(range(len(inst.sale)))
-    pasujace = [i for i in typu if inst.sale[i].pojemnosc >= rozmiar]
+    # poziom 1: sale przepełnione o ponad 20% odsiane z domeny (mniejsze przepełnienie = M1/S1)
+    pasujace = [i for i in typu if inst.sale[i].pojemnosc * 1.2 >= rozmiar]
     if not pasujace:
         inst.ostrzezenia.append(f"Kurs {k.id}: grupa {rozmiar} os. większa od sal typu '{k.typ_sali}'")
         pasujace = typu
@@ -110,49 +116,68 @@ def _sale_dla_kursu(inst: Instancja, k: Kurs, rozmiar: int) -> list[int]:
 
 
 def _policz_starty(inst: Instancja, profil: Profil, e: Zdarzenie, D: int, S: int, dni_tyg: list[str]) -> None:
+    """Domena startów (poziom 1) i stałe kary za sam termin: M10 (średnia), S2, S13, S15, S16
+    i okno miękkie niedzieli (lekkie)."""
     siatka = inst.siatka
     naucz = [inst.naucz_po_id[t] for t in e.nauczyciele]
+    wyklad = all(czy_wyklad(k) for k in e.kursy)
+    zjazdy = profil.tryb == "Z"
     starty: list[tuple[int, int]] = []
     koszty: dict[tuple[int, int], float] = {}
-    awaryjne: dict[tuple[int, int], float] = {}
+    sr_d: dict[tuple[int, int], float] = {}
+    lk_d: dict[tuple[int, int], float] = {}
     awaryjne_t: dict[tuple[int, int], int] = {}
+    s2 = {2: profil.s2_dost2, 3: profil.s2_dost3, 4: profil.s2_dost4}
     for d in range(D):
-        okno_t = profil.okna_twarde.get(dni_tyg[d])
-        okno_m = profil.okna_miekkie.get(dni_tyg[d])
+        dt = dni_tyg[d]
+        okno_t = profil.okna_twarde.get(dt)
+        okno_m = profil.okna_miekkie.get(dt)
+        czw_pt = zjazdy and dt in ("Cz", "Pt")
         for s in range(0, S - e.dl + 1):
             if profil.bloki_od_parzystych and e.dl % 2 == 0 and s % 2:
                 continue
             twarde = 0
-            miekkie = 0.0
+            sr = 0.0
+            lk = 0.0
+            if czw_pt and not wyklad:
+                twarde += 1                         # H11: w czw/pt tylko wykłady
+            if czw_pt and wyklad and siatka.sloty[s][0] < "17:00":
+                lk += profil.s16_wyklad             # S16
             for x in range(s, s + e.dl):
                 start, koniec = siatka.sloty[x]
                 if okno_t and not _w_oknie(start, koniec, okno_t):
                     twarde += 1
                 if okno_m and not _w_oknie(start, koniec, okno_m):
-                    miekkie += profil.waga_okna_miekkiego
-                if profil.prog_poznych is not None and x >= profil.prog_poznych:
-                    miekkie += profil.waga_poznych
+                    lk += profil.waga_okna_miekkiego
+                if profil.tryb in ("SP", "LO") and profil.pasmo_dnia and not _w_oknie(start, koniec, profil.pasmo_dnia):
+                    lk += profil.s13_godzina        # S13
+                if czw_pt and wyklad:
+                    lk += profil.s15_czw if dt == "Cz" else profil.s15_pt   # S15
                 for n in naucz:
                     pref = _pref(n.dostepnosc, d, x)
                     if pref <= 0:
                         twarde += 1
-                    else:
-                        miekkie += (5 - min(5, pref)) * profil.waga_preferencji
+                    elif pref == 1:
+                        sr += profil.m10_godzina    # M10
+                    elif pref < 5:
+                        lk += s2.get(pref, 0.0)      # S2
             if twarde == 0:
                 starty.append((d, s))
-                koszty[(d, s)] = miekkie
             else:
-                awaryjne[(d, s)] = miekkie
                 awaryjne_t[(d, s)] = twarde
+            sr_d[(d, s)] = sr
+            lk_d[(d, s)] = lk
+            koszty[(d, s)] = MNOZNIK_SREDNICH * sr + lk
     if not starty:
         inst.ostrzezenia.append(
             f"Zajęcia {e.kursy[0].id}: brak terminu zgodnego z dostępnością – plan będzie miał naruszenia")
         najm = min(awaryjne_t.values())
         starty = [p for p, t in awaryjne_t.items() if t == najm]
-        koszty = awaryjne
         e.twarde_startu = awaryjne_t
     e.starty = starty
     e.koszt_startu = koszty
+    e.koszt_sredni_startu = sr_d
+    e.koszt_lekki_startu = lk_d
 
 
 def _pref(dost: list[list[int]], d: int, s: int) -> int:

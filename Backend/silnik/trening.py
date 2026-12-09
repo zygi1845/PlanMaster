@@ -31,7 +31,7 @@ import time
 
 from .algorytm import AlgorytmGenetyczny, Parametry
 from .nn import CECHY, zbuduj_siec
-from .ocena import Stan, miekkie, zbuduj_stan
+from .ocena import Stan, zbuduj_stan
 from .profile import PROFILE, WAGA_TWARDA, pobierz_profil
 
 DOMYSLNE = {
@@ -189,7 +189,7 @@ def epizod_a(z: Zadanie, polityka, seed: int) -> tuple[list[float], float, int, 
     """Budowa planu (bez naprawy). Zwraca (nagrody w krokach polityki, fitness, twarde, miękkie)."""
     a = z.alg
     a.rng.seed(seed)
-    st = Stan(a.inst, a.zd, a.kg, a.kn)
+    st = Stan(a.inst, a.zd, a.kg, a.kn, a.okienka)
     kolejnosc = sorted(a.zd, key=lambda e: -(e.priorytet + 3 * a.rng.random()))
     nagrody: list[float] = []
     suma_ks = 0.0
@@ -218,7 +218,7 @@ def plan_startowy_b(z: Zadanie, seed: int) -> list:
     więc w planie mogą zostać kolizje – NN-B uczy się je usuwać."""
     a = z.alg
     a.rng.seed(seed)
-    st = Stan(a.inst, a.zd, a.kg, a.kn)
+    st = Stan(a.inst, a.zd, a.kg, a.kn, a.okienka)
     kolejnosc = sorted(a.zd, key=lambda e: -(e.priorytet + 3 * a.rng.random()))
     for e in kolejnosc:
         st.wstaw(e, a._najlepsze_miejsce(st, e))
@@ -231,7 +231,7 @@ def epizod_b(z: Zadanie, geny: list, polityka, kroki: int, seed: int) -> tuple[l
     (polityka zastępcza bez NN-B). Zwraca (nagrody, fitness na starcie, fitness na końcu)."""
     a = z.alg
     a.rng.seed(seed)
-    st = zbuduj_stan(a.inst, a.zd, a.kg, a.kn, geny)
+    st = zbuduj_stan(a.inst, a.zd, a.kg, a.kn, geny, a.okienka)
     fit0, _, _ = z.ocena(geny, st)
     fit = fit0
     nagrody: list[float] = []

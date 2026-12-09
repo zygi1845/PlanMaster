@@ -4,7 +4,8 @@
   spośród kandydatów; budowa powtarzana w limicie czasu, zostaje najlepszy plan,
 - NN-B poprawia najlepszy plan: dla wylosowanego zdarzenia (przy kolizjach częściej
   zdarzenia w kolizji) sieć wybiera nowe miejsce; ruch, który pogarsza ocenę, jest cofany,
-- ocena planu (ograniczenia, wagi, kary) jest ta sama co w programie z samym AG.
+- ocena planu jest ta sama co w programie z samym AG (ocena.ocen): kara = 1000 × kolizje
+  + 10 × punkty średnie + punkty lekkie wg katalogu ograniczeń, fitness = −kara.
 Bez wytrenowanych plików nn_a.pt / nn_b.pt działają polityki zastępcze (heurystyka
 zachłanna / losowe przesunięcia) – log i raport mówią, która wersja zadziałała.
 """
@@ -16,8 +17,8 @@ from dataclasses import dataclass
 
 from .model import Instancja, Zdarzenie
 from .nn import cechy_kandydatow
-from .ocena import Gen, Stan, konflikty_rodzin, miekkie, zbuduj_stan
-from .profile import WAGA_TWARDA, Profil
+from .ocena import Gen, Stan, konflikty_rodzin, ocen, zbuduj_stan
+from .profile import MNOZNIK_SREDNICH, WAGA_TWARDA, Profil
 from .zdarzenia import zbuduj_zdarzenia
 
 
@@ -25,11 +26,20 @@ from .zdarzenia import zbuduj_zdarzenia
 class Osobnik:
     geny: list[Gen]
     fitness: float = float("-inf")
-    twarde: int = 0
-    miekkie: float = 0.0
+    twarde: float = 0          # kolizje (H1, H2, H3, H13)
+    srednie: float = 0.0       # punkty średnie (przed mnożnikiem 10)
+    lekkie: float = 0.0        # punkty lekkie
+
+    @property
+    def miekkie(self) -> float:
+        return MNOZNIK_SREDNICH * self.srednie + self.lekkie
+
+    def opis(self) -> str:
+        return (f"kolizje={self.twarde:g}, średnie={self.srednie:.1f}, lekkie={self.lekkie:.1f}, "
+                f"kara={-self.fitness:.1f}")
 
     def kopia(self) -> "Osobnik":
-        return Osobnik(list(self.geny), self.fitness, self.twarde, self.miekkie)
+        return Osobnik(list(self.geny), self.fitness, self.twarde, self.srednie, self.lekkie)
 
 
 @dataclass
@@ -59,17 +69,16 @@ class UkladanieSiecia:
         self.zd: list[Zdarzenie] = zbuduj_zdarzenia(inst, profil)
         self.kg, self.kn = konflikty_rodzin(self.zd)
         self.historia: list[dict] = []
+        self.okienka = profil.tryb in ("SP", "LO")   # H13 liczone też przyrostowo w Stanie
         from .nn import wczytaj_polityki
         self.nn_a, self.nn_b = wczytaj_polityki(self.par.katalog_modeli, self.par.temperatura_nn, self.par.seed)
         self.postep = 1.0                 # część ułożonych zdarzeń (cecha dla NN-A)
 
     # ------------------------------------------------------------------
     def _ocen(self, o: Osobnik, stan: Stan | None = None) -> Osobnik:
-        if stan is None:
-            stan = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, o.geny)
-        m, _ = miekkie(self.inst, self.profil, self.zd, o.geny)
-        o.twarde, o.miekkie = stan.twarde, m
-        o.fitness = -(WAGA_TWARDA * stan.twarde + m)
+        """Wspólna ocena (ocena.ocen): kara = 1000 × kolizje + 10 × średnie + lekkie, fitness = −kara."""
+        o.fitness, o.twarde, o.srednie, o.lekkie = ocen(self.inst, self.profil, self.zd, self.kg, self.kn,
+                                                        o.geny, stan)
         return o
 
     def _najlepsze_miejsce(self, st: Stan, e: Zdarzenie, obecne: Gen | None = None, polityka=None) -> Gen:
@@ -100,7 +109,7 @@ class UkladanieSiecia:
 
     def _konstrukcja(self) -> Osobnik:
         """NN-A buduje cały plan (bez naprawy heurystycznej)."""
-        st = Stan(self.inst, self.zd, self.kg, self.kn)
+        st = Stan(self.inst, self.zd, self.kg, self.kn, self.okienka)
         kolejnosc = sorted(self.zd, key=lambda e: -(e.priorytet + 3 * self.rng.random()))
         for i, e in enumerate(kolejnosc):
             self.postep = i / len(kolejnosc)
@@ -119,7 +128,7 @@ class UkladanieSiecia:
 
     def _popraw(self, o: Osobnik, do_kiedy: float) -> Osobnik:
         """NN-B: przesunięcia pojedynczych zdarzeń; ruch gorszy od obecnego planu jest cofany."""
-        st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, o.geny)
+        st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, o.geny, self.okienka)
         najl = self._ocen(o.kopia(), st)
         siec = self.nn_b.jest_siecia
         proby = 0
@@ -143,16 +152,16 @@ class UkladanieSiecia:
             kand = self._ocen(Osobnik([st.poz[x.idx] for x in self.zd]), st)
             if kand.fitness >= najl.fitness:
                 if kand.fitness > najl.fitness and kand.twarde < najl.twarde:
-                    self.log(f"NN-B: twarde={kand.twarde}, miękkie={kand.miekkie:.1f}")
+                    self.log(f"NN-B: {kand.opis()}")
                 najl = kand
             else:
                 st.usun(e)
                 st.wstaw(e, stare)
             if proby % 500 == 0:
-                self.historia.append({"etap": "NN-B", "proba": proby, "twarde": najl.twarde,
-                                      "miekkie": round(najl.miekkie, 2), "czas": round(time.time() - self.t0, 2)})
+                self.historia.append({"etap": "NN-B", "proba": proby, "kolizje": najl.twarde, "srednie": round(najl.srednie, 2),
+                                      "lekkie": round(najl.lekkie, 2), "kara": round(-najl.fitness, 2), "czas": round(time.time() - self.t0, 2)})
         self.log(f"{'NN-B' if siec else 'Polityka zastępcza NN-B (losowe przesunięcia)'}: "
-                 f"{proby} prób, twarde={najl.twarde}, miękkie={najl.miekkie:.1f}")
+                 f"{proby} prób, {najl.opis()}")
         return najl
 
     # ------------------------------------------------------------------
@@ -175,14 +184,14 @@ class UkladanieSiecia:
             prob += 1
             if najl is None or o.fitness > najl.fitness:
                 najl = o
-                self.log(f"NN-A, budowa {prob}: twarde={o.twarde}, miękkie={o.miekkie:.1f}")
-                self.historia.append({"etap": "NN-A", "proba": prob, "twarde": o.twarde,
-                                      "miekkie": round(o.miekkie, 2), "czas": round(time.time() - t0, 2)})
-        self.log(f"NN-A: {prob} budów planu, najlepszy: twarde={najl.twarde}, miękkie={najl.miekkie:.1f}")
+                self.log(f"NN-A, budowa {prob}: {o.opis()}")
+                self.historia.append({"etap": "NN-A", "proba": prob, "kolizje": o.twarde, "srednie": round(o.srednie, 2),
+                                      "lekkie": round(o.lekkie, 2), "kara": round(-o.fitness, 2), "czas": round(time.time() - t0, 2)})
+        self.log(f"NN-A: {prob} budów planu, najlepszy: {najl.opis()}")
 
         najl = self._popraw(najl, t0 + par.limit_czasu)
         self.czas = time.time() - t0
-        self.log(f"Koniec po {self.czas:.1f} s: twarde={najl.twarde}, miękkie={najl.miekkie:.1f}")
+        self.log(f"Koniec po {self.czas:.1f} s: {najl.opis()}")
         return najl
 
 

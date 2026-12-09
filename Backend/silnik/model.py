@@ -134,7 +134,9 @@ class Zdarzenie:
     grupy: list[Grupa]
     sale_kandydaci: list[list[int]] = field(default_factory=list)  # dla każdego kursu: indeksy sal
     starty: list[tuple[int, int]] = field(default_factory=list)    # dozwolone (dzień, slot)
-    koszt_startu: dict[tuple[int, int], float] = field(default_factory=dict)  # kara miękka za start
+    koszt_startu: dict[tuple[int, int], float] = field(default_factory=dict)  # 10 × średnie + lekkie za sam termin
+    koszt_sredni_startu: dict[tuple[int, int], float] = field(default_factory=dict)  # M10
+    koszt_lekki_startu: dict[tuple[int, int], float] = field(default_factory=dict)   # S2, S13, S15, S16
     twarde_startu: dict[tuple[int, int], int] = field(default_factory=dict)   # tylko gdy brak legalnych terminów
     priorytet: float = 0.0
     rodzina: int = 0                    # zdarzenia jednego kursu/paczki (dla krzyżowania)
