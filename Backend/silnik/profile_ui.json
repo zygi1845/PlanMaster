@@ -55,6 +55,12 @@
       "opis": "Poziom średni (× 10)"
     },
     {
+      "klucz": "h13_godzina",
+      "etykieta": "H13: okienko uczniów w szkole [pkt/h]",
+      "typ": "float",
+      "opis": "Poziom średni (× 10)"
+    },
+    {
       "klucz": "s1_osoba",
       "etykieta": "S1: za mało miejsc na wykładzie [pkt/os.]",
       "typ": "float",
@@ -254,6 +260,7 @@
         "m3_dzien": 15,
         "m10_godzina": 10,
         "m11_godzina": 15,
+        "h13_godzina": 20,
         "s1_osoba": 2,
         "s2_dost2": 5,
         "s2_dost3": 3,
@@ -299,6 +306,7 @@
         "m3_dzien": 15,
         "m10_godzina": 10,
         "m11_godzina": 15,
+        "h13_godzina": 20,
         "s1_osoba": 2,
         "s2_dost2": 5,
         "s2_dost3": 3,
@@ -344,6 +352,7 @@
         "m3_dzien": 15,
         "m10_godzina": 10,
         "m11_godzina": 15,
+        "h13_godzina": 20,
         "s1_osoba": 2,
         "s2_dost2": 5,
         "s2_dost3": 3,
@@ -389,6 +398,7 @@
         "m3_dzien": 15,
         "m10_godzina": 10,
         "m11_godzina": 15,
+        "h13_godzina": 20,
         "s1_osoba": 2,
         "s2_dost2": 5,
         "s2_dost3": 3,
@@ -434,6 +444,7 @@
         "m3_dzien": 15,
         "m10_godzina": 10,
         "m11_godzina": 15,
+        "h13_godzina": 20,
         "s1_osoba": 2,
         "s2_dost2": 5,
         "s2_dost3": 3,

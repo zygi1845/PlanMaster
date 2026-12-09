@@ -119,7 +119,6 @@ def raport(inst: Instancja, profil: Profil, zd, kg, kn, geny, alg=None) -> dict:
     twarde["kolizje_grup"] //= 2
     twarde["kolizje_nauczycieli"] //= 2
     twarde["sale_i_dostepnosc"] = st.twarde - twarde["kolizje_grup"] - twarde["kolizje_nauczycieli"]
-    twarde["okienka_uczniow_H13"] = round(h13, 2)
     kolizje = st.twarde + h13
 
     # obciążenie nauczycieli vs pensum

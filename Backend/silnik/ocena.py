@@ -2,8 +2,8 @@
 
     kara = 1000 × kolizje + 10 × średnie + lekkie,  fitness = −kara
 
-Kolizje H1–H3 liczone są przyrostowo w Stanie, H13 (okienka uczniów w SP/LO) oraz
-kary średnie i lekkie – z całego planu w funkcji `kary`."""
+Kolizje H1–H3 liczone są przyrostowo w Stanie, kary średnie (w tym H13 – okienka uczniów
+w SP/LO) i lekkie – z całego planu w funkcji `kary`."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -320,7 +320,8 @@ def _pref_n(dost, d: int, x: int) -> int:
 
 def kary(inst: Instancja, profil: Profil, zd: list[Zdarzenie], geny: list[Gen],
          szczegoly: bool = False) -> tuple[float, float, float, dict]:
-    """Zwraca (H13 – kolizje okienek uczniów, punkty średnie, punkty lekkie, rozbicie)."""
+    """Zwraca (kolizje spoza Stanu – obecnie 0, punkty średnie, punkty lekkie, rozbicie).
+    H13 (okienka uczniów w SP/LO) jest na poziomie średnim: h13_godzina pkt za godzinę."""
     st = _statyczne(inst, profil, zd)
     S = inst.siatka.S
     tryb = profil.tryb
@@ -515,15 +516,15 @@ def kary(inst: Instancja, profil: Profil, zd: list[Zdarzenie], geny: list[Gen],
                 if any(d * S + s < pierwszy_wyklad[kl] for kl in st["s21"][e.idx] if kl in pierwszy_wyklad):
                     s21 += profil.s21_zajecia
 
-    srednie = (m1 * profil.m1_osoba + m3 + m10 + m11)
+    srednie = (m1 * profil.m1_osoba + m3 + m10 + m11 + h13 * profil.h13_godzina)
     lekkie = (s1 * profil.s1_osoba + terminy + s3 + s4 + s5 + s6 + s9 + s11 + s17 + s18
               + s19 + s21 + s22 + s23)
     if not szczegoly:
-        return h13, srednie, lekkie, {}
+        return 0.0, srednie, lekkie, {}
     r = lambda v: round(v, 2)
     rozbicie = {
-        "kolizje": {"H13_okienka_uczniow_h": r(h13)},
         "srednie_pkt": {
+            "H13_okienka_uczniow": r(h13 * profil.h13_godzina),
             "M1_za_malo_miejsc_w_sali": r(m1 * profil.m1_osoba), "M3_okienka_nauczycieli": r(m3),
             "M10_dostepnosc_1": r(m10), "M11_przedmiot_ponad_limit_dzienny": r(m11),
         },
@@ -538,7 +539,7 @@ def kary(inst: Instancja, profil: Profil, zd: list[Zdarzenie], geny: list[Gen],
             "S23_dni_z_1_2_zajeciami": r(s23),
         },
     }
-    return h13, srednie, lekkie, rozbicie
+    return 0.0, srednie, lekkie, rozbicie
 
 
 def miekkie(inst: Instancja, profil: Profil, zd: list[Zdarzenie], geny: list[Gen],

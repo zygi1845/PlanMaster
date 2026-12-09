@@ -7,8 +7,8 @@ Algorytm jest jeden; typ szkoły wybiera tylko zestaw ograniczeń. Ocena planu:
 - poziom 1 (blokowane z automatu): domeny genów – dostępność 0, typ sali, okna zjazdów,
   sale przepełnione o ponad 20%, bloki od nieparzystej godziny,
 - poziom 2 (kolizje, sztuki): H1 nauczyciel, H2 grupa, H3 za dużo grup w sali,
-  H13 okienka uczniów (SP, LO),
-- poziom 3 (średnie, punkty × 10): M1, M3, M10, M11,
+- poziom 3 (średnie, punkty × 10): M1, M3, M10, M11 oraz H13 – okienka uczniów w SP/LO
+  (przeniesione z kolizji 9.12: na realnych danych plan bez okienek zwykle nie istnieje),
 - poziom 4 (lekkie, punkty × 1): S1–S23.
 
 Tryby katalogu: SP, LO (także technikum), U (studia stacjonarne), Z (zjazdy).
@@ -37,6 +37,7 @@ class Profil:
     m3_dzien: float = 15                 # M3 (U) dzień z okienkiem ponad 3 w tygodniu
     m10_godzina: float = 10              # M10 termin z dostępnością 1, za godzinę
     m11_godzina: float = 15              # M11 (SP, LO) przedmiot ponad limit dzienny, za godzinę
+    h13_godzina: float = 20              # H13 (SP, LO) okienko uczniów, za godzinę (poziom średni)
     limit_przedmiotu_domyslny: int = 2   # M11, gdy przy przedmiocie nie wpisano limitu
     # --- poziom 4: lekkie (punkty) ---
     s1_osoba: float = 2                  # S1 (U) za mało miejsc na wykładzie
@@ -152,6 +153,7 @@ PARAMETRY_UI = [
     ("m3_dzien", "M3: dzień z okienkiem ponad 3 w tygodniu [pkt]", "float", "Poziom średni (× 10)"),
     ("m10_godzina", "M10: termin z dostępnością 1 [pkt/h]", "float", "Poziom średni (× 10)"),
     ("m11_godzina", "M11: przedmiot ponad limit dzienny [pkt/h]", "float", "Poziom średni (× 10)"),
+    ("h13_godzina", "H13: okienko uczniów w szkole [pkt/h]", "float", "Poziom średni (× 10)"),
     ("s1_osoba", "S1: za mało miejsc na wykładzie [pkt/os.]", "float", "Uczelnia"),
     ("s2_dost2", "S2: termin z dostępnością 2 [pkt/h]", "float", ""),
     ("s2_dost3", "S2: termin z dostępnością 3 [pkt/h]", "float", ""),

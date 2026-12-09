@@ -26,7 +26,7 @@ from .zdarzenia import zbuduj_zdarzenia
 class Osobnik:
     geny: list[Gen]
     fitness: float = float("-inf")
-    twarde: float = 0          # kolizje (H1, H2, H3, H13)
+    twarde: float = 0          # kolizje (H1, H2, H3)
     srednie: float = 0.0       # punkty średnie (przed mnożnikiem 10)
     lekkie: float = 0.0        # punkty lekkie
 
@@ -69,7 +69,8 @@ class UkladanieSiecia:
         self.zd: list[Zdarzenie] = zbuduj_zdarzenia(inst, profil)
         self.kg, self.kn = konflikty_rodzin(self.zd)
         self.historia: list[dict] = []
-        self.okienka = profil.tryb in ("SP", "LO")   # H13 liczone też przyrostowo w Stanie
+        # H13 jest karą średnią, więc Stan (kolizje) nie liczy okienek (jak w programie AG)
+        self.okienka = False
         from .nn import wczytaj_polityki
         self.nn_a, self.nn_b = wczytaj_polityki(self.par.katalog_modeli, self.par.temperatura_nn, self.par.seed)
         self.postep = 1.0                 # część ułożonych zdarzeń (cecha dla NN-A)
