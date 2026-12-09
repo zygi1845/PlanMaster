@@ -51,7 +51,8 @@ class Parametry:
     metoda: str = "siec"                 # jedyna metoda tego programu
     katalog_modeli: str | None = None    # nn_a.pt, nn_b.pt
     temperatura_nn: float = 0.3          # 0 = NN-A zawsze najlepszy kandydat, > 0 = losuje (różne plany)
-    udzial_kolizji_nn_b: float = 0.5     # jak często NN-B bierze zdarzenie w kolizji (gdy są kolizje)
+    udzial_kolizji_nn_b: float = 0.8     # jak często NN-B bierze zdarzenie w kolizji (gdy są kolizje)
+    maskowanie: bool = True              # sieć wybiera tylko spośród terminów z najmniejszą liczbą kolizji
 
 
 METODY = {
@@ -82,29 +83,42 @@ class UkladanieSiecia:
                                                         o.geny, stan)
         return o
 
-    def _najlepsze_miejsce(self, st: Stan, e: Zdarzenie, obecne: Gen | None = None, polityka=None) -> Gen:
+    def _najlepsze_miejsce(self, st: Stan, e: Zdarzenie, obecne: Gen | None = None, polityka=None,
+                           maska: bool = True) -> Gen:
         starty = e.starty
         if len(starty) > self.par.kandydatow:
             kand = self.rng.sample(starty, self.par.kandydatow)
         else:
             kand = list(starty)
-        if obecne is not None:
+        if obecne is not None and (obecne[0], obecne[1]) not in kand:
             kand.append((obecne[0], obecne[1]))
-        geny, koszty, surowe = [], [], []
         D, S = self.inst.siatka.D, self.inst.siatka.S
-        for d, s in kand:
-            obecny = obecne is not None and (d, s) == (obecne[0], obecne[1])
-            sale = obecne[2] if obecny else st.dobierz_sale(e, d, s, self.rng)
-            h = st.koszt(e, d, s, sale)
-            ks = e.koszt_startu.get((d, s), 0.0)
-            geny.append((d, s, sale))
-            koszty.append(WAGA_TWARDA * h + ks + self.rng.random())
-            surowe.append((h, ks, d, s, obecny))
+
+        def ocen_kandydatow(lista):
+            wyn = []
+            for d, s in lista:
+                obecny = obecne is not None and (d, s) == (obecne[0], obecne[1])
+                sale = obecne[2] if obecny else st.dobierz_sale(e, d, s, self.rng)
+                wyn.append(((d, s, sale), st.koszt(e, d, s, sale), e.koszt_startu.get((d, s), 0.0), obecny))
+            return wyn
+
+        oc = ocen_kandydatow(kand)
+        if self.par.maskowanie and maska:
+            # wszystkie wylosowane terminy kolidują: sprawdź pozostałe możliwe terminy
+            if min(h for _, h, _, _ in oc) > 0 and len(starty) > len(kand):
+                juz = set(kand)
+                oc += ocen_kandydatow([t for t in starty if t not in juz])
+            # maska: sieć wybiera tylko spośród terminów z najmniejszą liczbą kolizji
+            hmin = min(h for _, h, _, _ in oc)
+            oc = [x for x in oc if x[1] == hmin]
+        geny = [g for g, _, _, _ in oc]
+        koszty = [WAGA_TWARDA * h + ks + self.rng.random() for _, h, ks, _ in oc]
         if polityka is None:
             return geny[min(range(len(koszty)), key=koszty.__getitem__)]
         cechy = []
         if polityka.jest_siecia:
-            cechy = cechy_kandydatow(surowe, [WAGA_TWARDA * h + ks for h, ks, *_ in surowe], D, S, e.dl,
+            surowe = [(h, ks, g[0], g[1], ob) for g, h, ks, ob in oc]
+            cechy = cechy_kandydatow(surowe, [WAGA_TWARDA * h + ks for _, h, ks, _ in oc], D, S, e.dl,
                                      len(e.kursy), self.postep if obecne is None else 1.0, len(starty))
         return geny[polityka.wybierz(cechy, koszty)]
 
@@ -127,6 +141,32 @@ class UkladanieSiecia:
     def kolidujace(self, st: Stan) -> list[int]:
         return [e.idx for e in self.zd if st.konflikty(e) > 0] if st.twarde > 0 else []
 
+    def _wyrzucanie(self, st: Stan, e: Zdarzenie, polityka) -> dict[int, Gen]:
+        """Naprawa kolizji łańcuchem ruchów sieci: e idzie w termin wybrany przez sieć (bez maski),
+        zajęcia, z którymi tam koliduje, są przenoszone przez sieć (z maską). Zwraca stare położenia."""
+        zapis = {e.idx: st.poz[e.idx]}
+        st.usun(e)
+        g = self._najlepsze_miejsce(st, e, None, polityka=polityka, maska=False)
+        st.wstaw(e, g)
+        d, s, _ = g
+        ofiary = []
+        for x in range(s, s + e.dl):
+            for f in st.komorki.get((d, x), ()):
+                if f != e.idx and f not in zapis and f not in ofiary and st.konflikty(self.zd[f]) > 0:
+                    ofiary.append(f)
+        for f in ofiary[:6]:
+            zf = self.zd[f]
+            zapis[f] = st.poz[f]
+            st.usun(zf)
+            st.wstaw(zf, self._najlepsze_miejsce(st, zf, None, polityka=polityka))
+        return zapis
+
+    def _cofnij(self, st: Stan, zapis: dict[int, Gen]) -> None:
+        for i in zapis:
+            st.usun(self.zd[i])
+        for i, g in zapis.items():
+            st.wstaw(self.zd[i], g)
+
     def _popraw(self, o: Osobnik, do_kiedy: float) -> Osobnik:
         """NN-B: przesunięcia pojedynczych zdarzeń; ruch gorszy od obecnego planu jest cofany."""
         st = zbuduj_stan(self.inst, self.zd, self.kg, self.kn, o.geny, self.okienka)
@@ -139,6 +179,19 @@ class UkladanieSiecia:
             if proby % 50 == 0:
                 konfl = self.kolidujace(st)
             e = self.wybierz_zdarzenie(st, konfl)
+            if self.par.maskowanie and st.twarde > 0 and self.rng.random() < 0.5 and st.konflikty(e) > 0:
+                zapis = self._wyrzucanie(st, e, self.nn_b if siec else None)
+                if st.twarde > najl.twarde:
+                    self._cofnij(st, zapis)
+                    continue
+                kand = self._ocen(Osobnik([st.poz[x.idx] for x in self.zd]), st)
+                if kand.fitness >= najl.fitness:
+                    if kand.twarde < najl.twarde:
+                        self.log(f"NN-B (łańcuch): {kand.opis()}")
+                    najl = kand
+                else:
+                    self._cofnij(st, zapis)
+                continue
             stare = st.poz[e.idx]
             st.usun(e)
             if siec:
@@ -150,6 +203,11 @@ class UkladanieSiecia:
                 st.wstaw(e, stare)
                 continue
             st.wstaw(e, (d, s, sale))
+            if self.par.maskowanie and st.twarde > najl.twarde:
+                # ruch dodał kolizję – odrzucony bez liczenia pełnej oceny
+                st.usun(e)
+                st.wstaw(e, stare)
+                continue
             kand = self._ocen(Osobnik([st.poz[x.idx] for x in self.zd]), st)
             if kand.fitness >= najl.fitness:
                 if kand.fitness > najl.fitness and kand.twarde < najl.twarde:
