@@ -37,7 +37,7 @@ from .profile import PROFILE, WAGA_TWARDA, pobierz_profil
 DOMYSLNE = {
     "siec": {"warstwy": [64, 64], "aktywacja": "relu", "dropout": 0.0, "kontekst": True, "prior": 8.0},
     "trening": {"sieci": "obie", "epoki": 30, "epizody": 8, "lr": 0.001, "gamma": 1.0,
-                "entropia": 0.01, "temperatura": 1.0, "kroki_nn_b": 200, "kandydatow": 24,
+                "entropia": 0.01, "temperatura": 1.0, "kroki_nn_b": 300, "polerowanie_s": 4.0, "kandydatow": 24,
                 "urzadzenie": "auto", "seed": 0, "limit_minut": 60, "kontynuuj": False},
     "dane": {"zrodlo": "generator", "typy": ["lo"], "liczba_instancji": 24, "walidacja": 4,
              "trudnosc_od": 0.2, "trudnosc_do": 0.7, "oddzialy_od": 4, "oddzialy_do": 12,
@@ -225,6 +225,24 @@ def plan_startowy_b(z: Zadanie, seed: int) -> list:
     return [st.poz[e.idx] for e in a.zd]
 
 
+def plan_wypolerowany(z: Zadanie, seed: int, sekundy: float) -> list:
+    """Plan podobny do tych, które NN-B dostaje w programie: zbudowany i już poprawiany przez
+    kilka sekund (tu losowymi przesunięciami). Na takich planach łatwe ruchy są już wykorzystane,
+    więc sieć uczy się ruchów, które pomagają dopiero na dopracowanym planie."""
+    from .algorytm import Osobnik
+    a = z.alg
+    geny = plan_startowy_b(z, seed)
+    if sekundy <= 0:
+        return geny
+    a.t0 = time.time()
+    siec_b, a.nn_b = a.nn_b, type(a.nn_b)("NN-B", None)   # polityka zastępcza
+    try:
+        o = a._popraw(Osobnik(geny), time.time() + sekundy)
+    finally:
+        a.nn_b = siec_b
+    return o.geny
+
+
 def epizod_b(z: Zadanie, geny: list, polityka, kroki: int, seed: int) -> tuple[list[float], float, float]:
     """Poprawianie planu tak jak w programie: zdarzenie (przy kolizjach częściej kolidujące) ->
     polityka wybiera miejsce; ruch gorszy jest cofany. polityka None = losowe przesunięcia
@@ -353,6 +371,7 @@ def trenuj(konf: dict, log=print) -> dict:
         f"sieć {siec_k['warstwy']} {siec_k['aktywacja']}, kontekst kandydatów: {'tak' if siec_k['kontekst'] else 'nie'}")
     postep(etap="dane", opis="Przygotowanie danych treningowych")
     trening, walid = przygotuj_dane(konf, log)
+    polerowanie = float(tr.get("polerowanie_s", 4.0) or 0.0)
     if not trening:
         raise SystemExit("Brak instancji treningowych.")
 
@@ -385,9 +404,13 @@ def trenuj(konf: dict, log=print) -> dict:
     for i, z in enumerate(walid):
         _, z.zachlanny_a, _, _ = epizod_a(z, None, 777 + i)
         if "nn_b" in sieci:
-            z.start_b = plan_startowy_b(z, 555 + i)
+            z.start_b = plan_wypolerowany(z, 555 + i, polerowanie)
     kroki_b = int(tr["kroki_nn_b"])
     ls_wal = {}
+    if "nn_b" in sieci and polerowanie > 0:
+        postep(etap="dane", opis="Plany dopracowane dla NN-B")
+        for i, z in enumerate(trening):
+            z.polerowany = plan_wypolerowany(z, 999 + i, polerowanie)
     if "nn_b" in sieci:
         for i, z in enumerate(walid):
             _, f0, f1 = epizod_b(z, z.start_b, None, kroki_b, 333 + i)
@@ -424,7 +447,8 @@ def trenuj(konf: dict, log=print) -> dict:
                     kroki_all += pol.kroki
                     fity.append(fit / z.n)
                 else:
-                    geny = plan_startowy_b(z, sd)
+                    polerowany = getattr(z, "polerowany", None)
+                    geny = polerowany if polerowany is not None and k % 2 == 1 else plan_startowy_b(z, sd)
                     pol = PolitykaTreningowa(cpu, temp, random.Random(sd))
                     nag, f0, f1 = epizod_b(z, geny, pol, kroki_b, sd)
                     adv_all += nag
@@ -444,6 +468,8 @@ def trenuj(konf: dict, log=print) -> dict:
                     ref = z.zachlanny_a
                     przew.append((fit - ref) / max(1.0, abs(ref)) * 100)
                 else:
+                    # NN-B w programie losuje z rozkładu sieci, więc tak samo na walidacji
+                    pol = PolitykaTreningowa(cpu, 1.0, random.Random(i), losuj=True)
                     _, f0, f1 = epizod_b(z, z.start_b, pol, kroki_b, 333 + i)
                     lf0, lf1 = ls_wal[z.nazwa]
                     # o ile procent kary startowej poprawiła sieć względem przeszukiwania lokalnego

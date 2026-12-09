@@ -34,10 +34,12 @@ namespace Frontend.Views
         static readonly (string Klucz, string Etykieta, string Domyslnie, string Opis)[] ParametryAlgorytmu =
         {
             ("limit_czasu", "Limit czasu [s]", "120", "Czas na całe układanie planu"),
-            ("udzial_szlifu", "Udział czasu na NN-B", "0,5", "Część limitu czasu na poprawianie planu przez NN-B; reszta to budowy planu przez NN-A"),
+            ("udzial_szlifu", "Udział czasu na NN-B", "0,8", "Część limitu czasu na poprawianie planu przez NN-B; reszta to budowy planu przez NN-A"),
             ("kandydatow", "Kandydatów na miejsce", "24", "Ile terminów ocenia sieć przy jednym wyborze"),
             ("temperatura_nn", "Temperatura NN-A", "0,3", "0 = NN-A zawsze wybiera najlepszy termin wg sieci; > 0 = losuje, kolejne budowy planu się różnią"),
-            ("udzial_kolizji_nn_b", "NN-B: udział zajęć w kolizji", "0,5", "Jak często NN-B przesuwa zajęcia biorące udział w kolizji (gdy kolizje są)"),
+            ("temperatura_nn_b", "Temperatura NN-B", "1", "0 = NN-B zawsze wybiera najlepszy ruch wg sieci; > 0 = losuje z rozkładu sieci (więcej różnych ruchów)"),
+            ("udzial_kolizji_nn_b", "NN-B: udział zajęć w kolizji", "0,8", "Jak często NN-B przesuwa zajęcia biorące udział w kolizji (gdy kolizje są)"),
+            ("wiazka", "Beam search NN-A (szerokość)", "1", "Ile planów NN-A buduje równolegle; co 5% zajęć zostaje lepsza połowa. 1 = bez wiązki"),
             ("seed", "Ziarno losowania", "", "Puste = losowe; ta sama liczba = powtarzalny wynik"),
         };
 

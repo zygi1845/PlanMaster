@@ -11,8 +11,11 @@ zachłanna / losowe przesunięcia) – log i raport mówią, która wersja zadzi
 """
 from __future__ import annotations
 
+import copy
+import math
 import random
 import time
+from collections import defaultdict
 from dataclasses import dataclass
 
 from .model import Instancja, Zdarzenie
@@ -45,14 +48,17 @@ class Osobnik:
 @dataclass
 class Parametry:
     kandydatow: int = 24
+    kandydatow_nn_b: int = 6             # NN-B ocenia mniej terminów na ruch, więc robi więcej ruchów w limicie
     limit_czasu: float = 120.0           # sekundy na całość
-    udzial_szlifu: float = 0.5           # część czasu na poprawianie planu przez NN-B
+    udzial_szlifu: float = 0.8           # część czasu na poprawianie planu przez NN-B
     seed: int | None = None
     metoda: str = "siec"                 # jedyna metoda tego programu
     katalog_modeli: str | None = None    # nn_a.pt, nn_b.pt
     temperatura_nn: float = 0.3          # 0 = NN-A zawsze najlepszy kandydat, > 0 = losuje (różne plany)
+    temperatura_nn_b: float = 1.0        # NN-B losuje ruch z rozkładu sieci (0 = zawsze najlepszy wg sieci)
     udzial_kolizji_nn_b: float = 0.8     # jak często NN-B bierze zdarzenie w kolizji (gdy są kolizje)
     maskowanie: bool = True              # sieć wybiera tylko spośród terminów z najmniejszą liczbą kolizji
+    wiazka: int = 1                      # beam search NN-A: liczba planów budowanych równolegle (1 = bez wiązki)
 
 
 METODY = {
@@ -74,6 +80,8 @@ class UkladanieSiecia:
         self.okienka = False
         from .nn import wczytaj_polityki
         self.nn_a, self.nn_b = wczytaj_polityki(self.par.katalog_modeli, self.par.temperatura_nn, self.par.seed)
+        self.nn_b.temperatura = max(0.0, float(self.par.temperatura_nn_b or 0.0))
+        self.nn_b.rng = random.Random(None if self.par.seed is None else self.par.seed + 1)
         self.postep = 1.0                 # część ułożonych zdarzeń (cecha dla NN-A)
 
     # ------------------------------------------------------------------
@@ -86,12 +94,14 @@ class UkladanieSiecia:
     def _najlepsze_miejsce(self, st: Stan, e: Zdarzenie, obecne: Gen | None = None, polityka=None,
                            maska: bool = True) -> Gen:
         starty = e.starty
-        if len(starty) > self.par.kandydatow:
-            kand = self.rng.sample(starty, self.par.kandydatow)
+        ile = self.par.kandydatow if obecne is None else self.par.kandydatow_nn_b
+        if len(starty) > ile:
+            kand = self.rng.sample(starty, ile)
         else:
             kand = list(starty)
-        if obecne is not None and (obecne[0], obecne[1]) not in kand:
-            kand.append((obecne[0], obecne[1]))
+        if obecne is not None:
+            # NN-B zawsze przesuwa: obecne miejsce nie jest kandydatem (ruch „zostań” marnował czas)
+            kand = [t for t in kand if t != (obecne[0], obecne[1])] or [(obecne[0], obecne[1])]
         D, S = self.inst.siatka.D, self.inst.siatka.S
 
         def ocen_kandydatow(lista):
@@ -119,8 +129,88 @@ class UkladanieSiecia:
         if polityka.jest_siecia:
             surowe = [(h, ks, g[0], g[1], ob) for g, h, ks, ob in oc]
             cechy = cechy_kandydatow(surowe, [WAGA_TWARDA * h + ks for _, h, ks, _ in oc], D, S, e.dl,
-                                     len(e.kursy), self.postep if obecne is None else 1.0, len(starty))
+                                     len(e.kursy), self.postep if obecne is None else 1.0, len(starty),
+                                     self._cechy_planu(st, e, geny))
         return geny[polityka.wybierz(cechy, koszty)]
+
+    def _cechy_planu(self, st: Stan, e: Zdarzenie, geny: list[Gen]) -> list[list[float]]:
+        """Cechy zależne od reszty planu: obciążenie nauczyciela i uczniów w danym dniu,
+        zmiana luki (okienka) uczniów i zapas miejsc w sali."""
+        S = self.inst.siatka.S
+        naucz = set(e.nauczyciele)
+        uczn = self.kg[e.rodzina]
+        dni: dict[int, tuple[int, list[int]]] = {}
+        for d in {g[0] for g in geny}:
+            ln, zaj = 0, []
+            for x in range(S):
+                t = u = False
+                for oi in st.komorki.get((d, x), ()):
+                    if oi == e.idx:
+                        continue
+                    o = self.zd[oi]
+                    if not t and naucz.intersection(o.nauczyciele):
+                        t = True
+                    if not u and o.rodzina in uczn:
+                        u = True
+                ln += t
+                if u:
+                    zaj.append(x)
+            dni[d] = (ln, zaj)
+        wyn = []
+        for d, s, sale in geny:
+            ln, zaj = dni[d]
+            if zaj:
+                przed = zaj[-1] - zaj[0] + 1 - len(zaj)
+                nowe = set(zaj).union(range(s, s + e.dl))
+                luka = (max(nowe) - min(nowe) + 1 - len(nowe)) - przed
+            else:
+                luka = 0
+            zapas = []
+            for ci, r in enumerate(sale):
+                if r < 0:
+                    continue
+                poj = self.inst.sale[r].pojemnosc
+                if poj < 10 ** 6:
+                    zapas.append(max(-1.0, min(1.0, (poj - st.rozm[e.idx][ci]) / max(1, poj))))
+            wyn.append([ln / S, len(zaj) / S, luka / S, sum(zapas) / len(zapas) if zapas else 1.0])
+        return wyn
+
+    @staticmethod
+    def _kopia_stanu(st: Stan) -> Stan:
+        n = copy.copy(st)
+        n.komorki = defaultdict(list, {k: v[:] for k, v in st.komorki.items() if v})
+        n.sale = defaultdict(list, {k: v[:] for k, v in st.sale.items() if v})
+        n.atomy = {k: v[:] for k, v in st.atomy.items()}
+        n.poz = st.poz[:]
+        return n
+
+    def _konstrukcja_wiazka(self, W: int) -> Osobnik:
+        """Beam search NN-A: W planów budowanych równolegle tą samą siecią (z losowaniem
+        z jej rozkładu); co ok. 5% zdarzeń zostaje lepsza połowa planów (wg dotychczasowej
+        kary: 1000 × kolizje + koszt terminów), która jest powielana. Na końcu wybór całego
+        najlepszego planu wspólną funkcją oceny."""
+        kolejnosc = sorted(self.zd, key=lambda e: -(e.priorytet + 3 * self.rng.random()))
+        n = len(kolejnosc)
+        wiazka = [[Stan(self.inst, self.zd, self.kg, self.kn, self.okienka), 0.0] for _ in range(W)]
+        co = max(1, n // 20)
+        for i, e in enumerate(kolejnosc):
+            self.postep = i / n
+            for b in wiazka:
+                g = self._najlepsze_miejsce(b[0], e, polityka=self.nn_a)
+                b[0].wstaw(e, g)
+                b[1] += e.koszt_startu.get((g[0], g[1]), 0.0)
+            if (i + 1) % co == 0 and i + 1 < n and W > 1:
+                wiazka.sort(key=lambda b: WAGA_TWARDA * b[0].twarde + b[1])
+                zost = wiazka[:math.ceil(W / 2)]
+                wiazka = zost + [[self._kopia_stanu(zost[j % len(zost)][0]), zost[j % len(zost)][1]]
+                                 for j in range(W - len(zost))]
+        self.postep = 1.0
+        najl = None
+        for st, _ in wiazka:
+            o = self._ocen(Osobnik([st.poz[e.idx] for e in self.zd]), st)
+            if najl is None or o.fitness > najl.fitness:
+                najl = o
+        return najl
 
     def _konstrukcja(self) -> Osobnik:
         """NN-A buduje cały plan (bez naprawy heurystycznej)."""
@@ -239,13 +329,15 @@ class UkladanieSiecia:
         koniec_a = t0 + par.limit_czasu * (1 - par.udzial_szlifu)
         najl, prob = None, 0
         while prob == 0 or time.time() < koniec_a:
-            o = self._konstrukcja()
+            o = self._konstrukcja_wiazka(par.wiazka) if par.wiazka > 1 else self._konstrukcja()
             prob += 1
             if najl is None or o.fitness > najl.fitness:
                 najl = o
                 self.log(f"NN-A, budowa {prob}: {o.opis()}")
                 self.historia.append({"etap": "NN-A", "proba": prob, "kolizje": o.twarde, "srednie": round(o.srednie, 2),
                                       "lekkie": round(o.lekkie, 2), "kara": round(-o.fitness, 2), "czas": round(time.time() - t0, 2)})
+        if par.wiazka > 1:
+            self.log(f"Beam search NN-A: wiązka {par.wiazka} planów")
         self.log(f"NN-A: {prob} budów planu, najlepszy: {najl.opis()}")
 
         najl = self._popraw(najl, t0 + par.limit_czasu)
