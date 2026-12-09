@@ -76,7 +76,8 @@ class AlgorytmGenetyczny:
             self.rodziny.setdefault(e.rodzina, []).append(e.idx)
         self.historia: list[dict] = []
         self._domena = [set(e.starty) for e in self.zd]
-        self.okienka = profil.tryb in ("SP", "LO")   # H13 liczone też przyrostowo w Stanie
+        # H13 jest karą średnią, więc Stan (kolizje) nie liczy okienek; opcja zostaje do badań
+        self.okienka = False
 
     # ------------------------------------------------------------------
     def _ocen(self, o: Osobnik, stan: Stan | None = None) -> Osobnik:
